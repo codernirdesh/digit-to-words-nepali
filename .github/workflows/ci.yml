@@ -10,6 +10,10 @@ permissions:
   contents: read
   pull-requests: write
 
+defaults:
+  run:
+    working-directory: packages/typescript
+
 jobs:
   test:
     name: Test & Build
@@ -24,6 +28,7 @@ jobs:
         with:
           node-version: 18
           cache: 'npm'
+          cache-dependency-path: packages/typescript/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -48,7 +53,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const fs = require('fs');
-            const testOutput = fs.readFileSync('test-output.txt', 'utf8');
+            const testOutput = fs.readFileSync('packages/typescript/test-output.txt', 'utf8');
             const passed = testOutput.includes('passed') && !testOutput.includes('failed');
 
             const body = `### 🧪 Test Results
