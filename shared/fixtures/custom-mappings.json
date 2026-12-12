@@ -1,0 +1,456 @@
+{
+  "$schema": "../schema/fixtures.schema.json",
+  "description": "Custom unit and scale words. Fixture scale keys are exponents (see specification §12).",
+  "cases": [
+    {
+      "name": "custom unit 1",
+      "input": "1",
+      "config": {
+        "units": {
+          "1": {
+            "en": "a",
+            "ne": "एउटा"
+          }
+        }
+      },
+      "expected": {
+        "ne": "एउटा",
+        "en": "a"
+      }
+    },
+    {
+      "name": "custom unit 1 inside a scale",
+      "input": "100000",
+      "config": {
+        "units": {
+          "1": {
+            "en": "a",
+            "ne": "एउटा"
+          }
+        }
+      },
+      "expected": {
+        "ne": "एउटा लाख",
+        "en": "a lakh"
+      }
+    },
+    {
+      "name": "custom unit 1 as hundreds digit",
+      "input": "100",
+      "config": {
+        "units": {
+          "1": {
+            "en": "a",
+            "ne": "एउटा"
+          }
+        }
+      },
+      "expected": {
+        "ne": "एउटा सय",
+        "en": "a hundred"
+      }
+    },
+    {
+      "name": "custom unit 21",
+      "input": "21021",
+      "config": {
+        "units": {
+          "21": {
+            "en": "twenty-one",
+            "ne": "एक्काइस!"
+          }
+        }
+      },
+      "expected": {
+        "ne": "एक्काइस! हजार एक्काइस!",
+        "en": "twenty-one thousand twenty-one"
+      }
+    },
+    {
+      "name": "custom zero",
+      "input": "0",
+      "config": {
+        "units": {
+          "0": {
+            "en": "nil",
+            "ne": "सुन्ना"
+          }
+        }
+      },
+      "expected": {
+        "ne": "सुन्ना",
+        "en": "nil"
+      }
+    },
+    {
+      "name": "custom unit in decimal digits",
+      "input": "1.05",
+      "config": {
+        "units": {
+          "0": {
+            "en": "oh",
+            "ne": "सुन्ना"
+          },
+          "5": {
+            "en": "FIVE",
+            "ne": "पाँच!"
+          }
+        }
+      },
+      "expected": {
+        "ne": "एक दशमलव सुन्ना पाँच!",
+        "en": "one point oh FIVE"
+      }
+    },
+    {
+      "name": "custom unit in combined decimal",
+      "input": "1.5",
+      "config": {
+        "individualDecimalDigits": false,
+        "units": {
+          "50": {
+            "en": "half",
+            "ne": "आधा"
+          }
+        }
+      },
+      "expected": {
+        "ne": "एक दशमलव आधा",
+        "en": "one point half"
+      }
+    },
+    {
+      "name": "custom lakh",
+      "input": "250000",
+      "config": {
+        "scales": {
+          "5": {
+            "en": "lac",
+            "ne": "लाख!"
+          }
+        }
+      },
+      "expected": {
+        "ne": "दुई लाख! पचास हजार",
+        "en": "two lac fifty thousand"
+      }
+    },
+    {
+      "name": "custom hundred",
+      "input": "300",
+      "config": {
+        "scales": {
+          "2": {
+            "en": "HUNDRED",
+            "ne": "सय!"
+          }
+        }
+      },
+      "expected": {
+        "ne": "तीन सय!",
+        "en": "three HUNDRED"
+      }
+    },
+    {
+      "name": "custom ank (1e21)",
+      "input": "3000000000000000000000",
+      "config": {
+        "scales": {
+          "21": {
+            "en": "ANK",
+            "ne": "अङ्क!"
+          }
+        }
+      },
+      "expected": {
+        "ne": "तीन अङ्क!",
+        "en": "three ANK"
+      }
+    },
+    {
+      "name": "custom adanta singhar",
+      "input": "5000000000000000000000000000000000000000",
+      "config": {
+        "scales": {
+          "39": {
+            "en": "AS",
+            "ne": "अ.सि."
+          }
+        }
+      },
+      "expected": {
+        "ne": "पाँच अ.सि.",
+        "en": "five AS"
+      }
+    },
+    {
+      "name": "all scales custom",
+      "input": "99999999999999999999999999999999999999999",
+      "config": {
+        "scales": {
+          "2": {
+            "en": "HUNDRED",
+            "ne": "सय!"
+          },
+          "3": {
+            "en": "THOUSAND",
+            "ne": "हजार!"
+          },
+          "5": {
+            "en": "LAKH",
+            "ne": "लाख!"
+          },
+          "7": {
+            "en": "CRORE",
+            "ne": "करोड!"
+          },
+          "9": {
+            "en": "ARAB",
+            "ne": "अरब!"
+          },
+          "11": {
+            "en": "KHARAB",
+            "ne": "खरब!"
+          },
+          "13": {
+            "en": "NEEL",
+            "ne": "नील!"
+          },
+          "15": {
+            "en": "PADMA",
+            "ne": "पद्म!"
+          },
+          "17": {
+            "en": "SHANKHA",
+            "ne": "शंख!"
+          },
+          "19": {
+            "en": "UDPADH",
+            "ne": "उपाध!"
+          },
+          "21": {
+            "en": "ANK",
+            "ne": "अङ्क!"
+          },
+          "23": {
+            "en": "JALD",
+            "ne": "जल्द!"
+          },
+          "25": {
+            "en": "MADH",
+            "ne": "मध!"
+          },
+          "27": {
+            "en": "PARAARDHA",
+            "ne": "परार्ध!"
+          },
+          "29": {
+            "en": "ANT",
+            "ne": "अन्त!"
+          },
+          "31": {
+            "en": "MAHA ANT",
+            "ne": "महाअन्त!"
+          },
+          "33": {
+            "en": "SHISHANT",
+            "ne": "शिशान्त!"
+          },
+          "35": {
+            "en": "SINGHAR",
+            "ne": "सिंघर!"
+          },
+          "37": {
+            "en": "MAHA SINGHAR",
+            "ne": "महासिंघर!"
+          },
+          "39": {
+            "en": "ADANTA SINGHAR",
+            "ne": "अदन्त सिंघर!"
+          }
+        }
+      },
+      "expected": {
+        "ne": "उनान्सय अदन्त सिंघर! उनान्सय महासिंघर! उनान्सय सिंघर! उनान्सय शिशान्त! उनान्सय महाअन्त! उनान्सय अन्त! उनान्सय परार्ध! उनान्सय मध! उनान्सय जल्द! उनान्सय अङ्क! उनान्सय उपाध! उनान्सय शंख! उनान्सय पद्म! उनान्सय नील! उनान्सय खरब! उनान्सय अरब! उनान्सय करोड! उनान्सय लाख! उनान्सय हजार! नौ सय! उनान्सय",
+        "en": "ninety nine ADANTA SINGHAR ninety nine MAHA SINGHAR ninety nine SINGHAR ninety nine SHISHANT ninety nine MAHA ANT ninety nine ANT ninety nine PARAARDHA ninety nine MADH ninety nine JALD ninety nine ANK ninety nine UDPADH ninety nine SHANKHA ninety nine PADMA ninety nine NEEL ninety nine KHARAB ninety nine ARAB ninety nine CRORE ninety nine LAKH ninety nine THOUSAND nine HUNDRED ninety nine"
+      }
+    },
+    {
+      "name": "empty custom unit falls back",
+      "input": "7",
+      "config": {
+        "units": {
+          "7": {
+            "en": "",
+            "ne": ""
+          }
+        }
+      },
+      "expected": {
+        "ne": "सात",
+        "en": "seven"
+      }
+    },
+    {
+      "name": "empty custom scale falls back",
+      "input": "1000",
+      "config": {
+        "scales": {
+          "3": {
+            "en": "",
+            "ne": ""
+          }
+        }
+      },
+      "expected": {
+        "ne": "एक हजार",
+        "en": "one thousand"
+      }
+    },
+    {
+      "name": "custom word with inner whitespace collapses",
+      "input": "2",
+      "config": {
+        "units": {
+          "2": {
+            "en": "two   too",
+            "ne": "दुई  दुइ"
+          }
+        }
+      },
+      "expected": {
+        "ne": "दुई दुइ",
+        "en": "two too"
+      }
+    },
+    {
+      "name": "custom word of only whitespace vanishes",
+      "input": "102",
+      "config": {
+        "units": {
+          "1": {
+            "en": " ",
+            "ne": " "
+          }
+        }
+      },
+      "expected": {
+        "ne": "सय दुई",
+        "en": "hundred two"
+      }
+    },
+    {
+      "name": "one language customised",
+      "input": "9",
+      "config": {
+        "units": {
+          "9": {
+            "en": "NINE",
+            "ne": "नौ"
+          }
+        }
+      },
+      "expected": {
+        "ne": "नौ",
+        "en": "NINE"
+      }
+    },
+    {
+      "name": "custom with currency",
+      "input": "1.01",
+      "config": {
+        "isCurrency": true,
+        "units": {
+          "1": {
+            "en": "a",
+            "ne": "एउटा"
+          }
+        }
+      },
+      "expected": {
+        "ne": "रुपैयाँ एउटा पैसा एउटा",
+        "en": "Dollars a cents a"
+      }
+    },
+    {
+      "name": "invalid unit key 100",
+      "input": "5",
+      "config": {
+        "units": {
+          "100": {
+            "en": "a",
+            "ne": "एउटा"
+          }
+        }
+      },
+      "expected": {
+        "ne": {
+          "error": "invalid_custom_mapping"
+        },
+        "en": {
+          "error": "invalid_custom_mapping"
+        }
+      }
+    },
+    {
+      "name": "invalid scale exponent 4",
+      "input": "5",
+      "config": {
+        "scales": {
+          "4": {
+            "en": "a",
+            "ne": "एउटा"
+          }
+        }
+      },
+      "expected": {
+        "ne": {
+          "error": "invalid_custom_mapping"
+        },
+        "en": {
+          "error": "invalid_custom_mapping"
+        }
+      }
+    },
+    {
+      "name": "invalid scale exponent 41",
+      "input": "5",
+      "config": {
+        "scales": {
+          "41": {
+            "en": "a",
+            "ne": "एउटा"
+          }
+        }
+      },
+      "expected": {
+        "ne": {
+          "error": "invalid_custom_mapping"
+        },
+        "en": {
+          "error": "invalid_custom_mapping"
+        }
+      }
+    },
+    {
+      "name": "invalid mapping reported before invalid input",
+      "input": "abc",
+      "config": {
+        "units": {
+          "100": {
+            "en": "a",
+            "ne": "एउटा"
+          }
+        }
+      },
+      "expected": {
+        "ne": {
+          "error": "invalid_custom_mapping"
+        },
+        "en": {
+          "error": "invalid_custom_mapping"
+        }
+      }
+    }
+  ]
+}

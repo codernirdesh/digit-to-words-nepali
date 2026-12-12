@@ -1,0 +1,2249 @@
+{
+  "$schema": "../schema/fixtures.schema.json",
+  "description": "Integer conversion: every unit, every scale and its boundaries, random large values, the maximum, and native integer/float inputs.",
+  "cases": [
+    {
+      "name": "unit 0",
+      "input": "0",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "unit 1",
+      "input": "1",
+      "expected": {
+        "ne": "एक",
+        "en": "one"
+      }
+    },
+    {
+      "name": "unit 2",
+      "input": "2",
+      "expected": {
+        "ne": "दुई",
+        "en": "two"
+      }
+    },
+    {
+      "name": "unit 3",
+      "input": "3",
+      "expected": {
+        "ne": "तीन",
+        "en": "three"
+      }
+    },
+    {
+      "name": "unit 4",
+      "input": "4",
+      "expected": {
+        "ne": "चार",
+        "en": "four"
+      }
+    },
+    {
+      "name": "unit 5",
+      "input": "5",
+      "expected": {
+        "ne": "पाँच",
+        "en": "five"
+      }
+    },
+    {
+      "name": "unit 6",
+      "input": "6",
+      "expected": {
+        "ne": "छ",
+        "en": "six"
+      }
+    },
+    {
+      "name": "unit 7",
+      "input": "7",
+      "expected": {
+        "ne": "सात",
+        "en": "seven"
+      }
+    },
+    {
+      "name": "unit 8",
+      "input": "8",
+      "expected": {
+        "ne": "आठ",
+        "en": "eight"
+      }
+    },
+    {
+      "name": "unit 9",
+      "input": "9",
+      "expected": {
+        "ne": "नौ",
+        "en": "nine"
+      }
+    },
+    {
+      "name": "unit 10",
+      "input": "10",
+      "expected": {
+        "ne": "दश",
+        "en": "ten"
+      }
+    },
+    {
+      "name": "unit 11",
+      "input": "11",
+      "expected": {
+        "ne": "एघार",
+        "en": "eleven"
+      }
+    },
+    {
+      "name": "unit 12",
+      "input": "12",
+      "expected": {
+        "ne": "बाह्र",
+        "en": "twelve"
+      }
+    },
+    {
+      "name": "unit 13",
+      "input": "13",
+      "expected": {
+        "ne": "तेह्र",
+        "en": "thirteen"
+      }
+    },
+    {
+      "name": "unit 14",
+      "input": "14",
+      "expected": {
+        "ne": "चौध",
+        "en": "fourteen"
+      }
+    },
+    {
+      "name": "unit 15",
+      "input": "15",
+      "expected": {
+        "ne": "पन्ध्र",
+        "en": "fifteen"
+      }
+    },
+    {
+      "name": "unit 16",
+      "input": "16",
+      "expected": {
+        "ne": "सोह्र",
+        "en": "sixteen"
+      }
+    },
+    {
+      "name": "unit 17",
+      "input": "17",
+      "expected": {
+        "ne": "सत्र",
+        "en": "seventeen"
+      }
+    },
+    {
+      "name": "unit 18",
+      "input": "18",
+      "expected": {
+        "ne": "अठार",
+        "en": "eighteen"
+      }
+    },
+    {
+      "name": "unit 19",
+      "input": "19",
+      "expected": {
+        "ne": "उन्नाइस",
+        "en": "nineteen"
+      }
+    },
+    {
+      "name": "unit 20",
+      "input": "20",
+      "expected": {
+        "ne": "बीस",
+        "en": "twenty"
+      }
+    },
+    {
+      "name": "unit 21",
+      "input": "21",
+      "expected": {
+        "ne": "एक्काइस",
+        "en": "twenty one"
+      }
+    },
+    {
+      "name": "unit 22",
+      "input": "22",
+      "expected": {
+        "ne": "बाइस",
+        "en": "twenty two"
+      }
+    },
+    {
+      "name": "unit 23",
+      "input": "23",
+      "expected": {
+        "ne": "तेइस",
+        "en": "twenty three"
+      }
+    },
+    {
+      "name": "unit 24",
+      "input": "24",
+      "expected": {
+        "ne": "चौबिस",
+        "en": "twenty four"
+      }
+    },
+    {
+      "name": "unit 25",
+      "input": "25",
+      "expected": {
+        "ne": "पच्चिस",
+        "en": "twenty five"
+      }
+    },
+    {
+      "name": "unit 26",
+      "input": "26",
+      "expected": {
+        "ne": "छब्बिस",
+        "en": "twenty six"
+      }
+    },
+    {
+      "name": "unit 27",
+      "input": "27",
+      "expected": {
+        "ne": "सत्ताइस",
+        "en": "twenty seven"
+      }
+    },
+    {
+      "name": "unit 28",
+      "input": "28",
+      "expected": {
+        "ne": "अठ्ठाइस",
+        "en": "twenty eight"
+      }
+    },
+    {
+      "name": "unit 29",
+      "input": "29",
+      "expected": {
+        "ne": "उनन्तिस",
+        "en": "twenty nine"
+      }
+    },
+    {
+      "name": "unit 30",
+      "input": "30",
+      "expected": {
+        "ne": "तीस",
+        "en": "thirty"
+      }
+    },
+    {
+      "name": "unit 31",
+      "input": "31",
+      "expected": {
+        "ne": "एकत्तिस",
+        "en": "thirty one"
+      }
+    },
+    {
+      "name": "unit 32",
+      "input": "32",
+      "expected": {
+        "ne": "बत्तिस",
+        "en": "thirty two"
+      }
+    },
+    {
+      "name": "unit 33",
+      "input": "33",
+      "expected": {
+        "ne": "तेत्तिस",
+        "en": "thirty three"
+      }
+    },
+    {
+      "name": "unit 34",
+      "input": "34",
+      "expected": {
+        "ne": "चौँतिस",
+        "en": "thirty four"
+      }
+    },
+    {
+      "name": "unit 35",
+      "input": "35",
+      "expected": {
+        "ne": "पैँतिस",
+        "en": "thirty five"
+      }
+    },
+    {
+      "name": "unit 36",
+      "input": "36",
+      "expected": {
+        "ne": "छत्तिस",
+        "en": "thirty six"
+      }
+    },
+    {
+      "name": "unit 37",
+      "input": "37",
+      "expected": {
+        "ne": "सैँतिस",
+        "en": "thirty seven"
+      }
+    },
+    {
+      "name": "unit 38",
+      "input": "38",
+      "expected": {
+        "ne": "अठतिस",
+        "en": "thirty eight"
+      }
+    },
+    {
+      "name": "unit 39",
+      "input": "39",
+      "expected": {
+        "ne": "उनन्चालीस",
+        "en": "thirty nine"
+      }
+    },
+    {
+      "name": "unit 40",
+      "input": "40",
+      "expected": {
+        "ne": "चालीस",
+        "en": "forty"
+      }
+    },
+    {
+      "name": "unit 41",
+      "input": "41",
+      "expected": {
+        "ne": "एकचालीस",
+        "en": "forty one"
+      }
+    },
+    {
+      "name": "unit 42",
+      "input": "42",
+      "expected": {
+        "ne": "बयालिस",
+        "en": "forty two"
+      }
+    },
+    {
+      "name": "unit 43",
+      "input": "43",
+      "expected": {
+        "ne": "त्रिचालीस",
+        "en": "forty three"
+      }
+    },
+    {
+      "name": "unit 44",
+      "input": "44",
+      "expected": {
+        "ne": "चवालीस",
+        "en": "forty four"
+      }
+    },
+    {
+      "name": "unit 45",
+      "input": "45",
+      "expected": {
+        "ne": "पैँतालीस",
+        "en": "forty five"
+      }
+    },
+    {
+      "name": "unit 46",
+      "input": "46",
+      "expected": {
+        "ne": "छयालीस",
+        "en": "forty six"
+      }
+    },
+    {
+      "name": "unit 47",
+      "input": "47",
+      "expected": {
+        "ne": "सतचालीस",
+        "en": "forty seven"
+      }
+    },
+    {
+      "name": "unit 48",
+      "input": "48",
+      "expected": {
+        "ne": "अठचालीस",
+        "en": "forty eight"
+      }
+    },
+    {
+      "name": "unit 49",
+      "input": "49",
+      "expected": {
+        "ne": "उनन्चास",
+        "en": "forty nine"
+      }
+    },
+    {
+      "name": "unit 50",
+      "input": "50",
+      "expected": {
+        "ne": "पचास",
+        "en": "fifty"
+      }
+    },
+    {
+      "name": "unit 51",
+      "input": "51",
+      "expected": {
+        "ne": "एकाउन्न",
+        "en": "fifty one"
+      }
+    },
+    {
+      "name": "unit 52",
+      "input": "52",
+      "expected": {
+        "ne": "बाउन्न",
+        "en": "fifty two"
+      }
+    },
+    {
+      "name": "unit 53",
+      "input": "53",
+      "expected": {
+        "ne": "त्रिपन्न",
+        "en": "fifty three"
+      }
+    },
+    {
+      "name": "unit 54",
+      "input": "54",
+      "expected": {
+        "ne": "चवन्न",
+        "en": "fifty four"
+      }
+    },
+    {
+      "name": "unit 55",
+      "input": "55",
+      "expected": {
+        "ne": "पचपन्न",
+        "en": "fifty five"
+      }
+    },
+    {
+      "name": "unit 56",
+      "input": "56",
+      "expected": {
+        "ne": "छपन्न",
+        "en": "fifty six"
+      }
+    },
+    {
+      "name": "unit 57",
+      "input": "57",
+      "expected": {
+        "ne": "सन्ताउन्न",
+        "en": "fifty seven"
+      }
+    },
+    {
+      "name": "unit 58",
+      "input": "58",
+      "expected": {
+        "ne": "अन्ठाउन्न",
+        "en": "fifty eight"
+      }
+    },
+    {
+      "name": "unit 59",
+      "input": "59",
+      "expected": {
+        "ne": "उनन्साठी",
+        "en": "fifty nine"
+      }
+    },
+    {
+      "name": "unit 60",
+      "input": "60",
+      "expected": {
+        "ne": "साठी",
+        "en": "sixty"
+      }
+    },
+    {
+      "name": "unit 61",
+      "input": "61",
+      "expected": {
+        "ne": "एकसट्ठी",
+        "en": "sixty one"
+      }
+    },
+    {
+      "name": "unit 62",
+      "input": "62",
+      "expected": {
+        "ne": "बयसट्ठी",
+        "en": "sixty two"
+      }
+    },
+    {
+      "name": "unit 63",
+      "input": "63",
+      "expected": {
+        "ne": "त्रिसट्ठी",
+        "en": "sixty three"
+      }
+    },
+    {
+      "name": "unit 64",
+      "input": "64",
+      "expected": {
+        "ne": "चौंसट्ठी",
+        "en": "sixty four"
+      }
+    },
+    {
+      "name": "unit 65",
+      "input": "65",
+      "expected": {
+        "ne": "पैंसट्ठी",
+        "en": "sixty five"
+      }
+    },
+    {
+      "name": "unit 66",
+      "input": "66",
+      "expected": {
+        "ne": "छयसट्ठी",
+        "en": "sixty six"
+      }
+    },
+    {
+      "name": "unit 67",
+      "input": "67",
+      "expected": {
+        "ne": "सतसट्ठी",
+        "en": "sixty seven"
+      }
+    },
+    {
+      "name": "unit 68",
+      "input": "68",
+      "expected": {
+        "ne": "अठसट्ठी",
+        "en": "sixty eight"
+      }
+    },
+    {
+      "name": "unit 69",
+      "input": "69",
+      "expected": {
+        "ne": "उनन्सत्तरी",
+        "en": "sixty nine"
+      }
+    },
+    {
+      "name": "unit 70",
+      "input": "70",
+      "expected": {
+        "ne": "सत्तरी",
+        "en": "seventy"
+      }
+    },
+    {
+      "name": "unit 71",
+      "input": "71",
+      "expected": {
+        "ne": "एकहत्तर",
+        "en": "seventy one"
+      }
+    },
+    {
+      "name": "unit 72",
+      "input": "72",
+      "expected": {
+        "ne": "बहत्तर",
+        "en": "seventy two"
+      }
+    },
+    {
+      "name": "unit 73",
+      "input": "73",
+      "expected": {
+        "ne": "त्रिहत्तर",
+        "en": "seventy three"
+      }
+    },
+    {
+      "name": "unit 74",
+      "input": "74",
+      "expected": {
+        "ne": "चौहत्तर",
+        "en": "seventy four"
+      }
+    },
+    {
+      "name": "unit 75",
+      "input": "75",
+      "expected": {
+        "ne": "पचहत्तर",
+        "en": "seventy five"
+      }
+    },
+    {
+      "name": "unit 76",
+      "input": "76",
+      "expected": {
+        "ne": "छयहत्तर",
+        "en": "seventy six"
+      }
+    },
+    {
+      "name": "unit 77",
+      "input": "77",
+      "expected": {
+        "ne": "सतहत्तर",
+        "en": "seventy seven"
+      }
+    },
+    {
+      "name": "unit 78",
+      "input": "78",
+      "expected": {
+        "ne": "अठहत्तर",
+        "en": "seventy eight"
+      }
+    },
+    {
+      "name": "unit 79",
+      "input": "79",
+      "expected": {
+        "ne": "उनासी",
+        "en": "seventy nine"
+      }
+    },
+    {
+      "name": "unit 80",
+      "input": "80",
+      "expected": {
+        "ne": "असी",
+        "en": "eighty"
+      }
+    },
+    {
+      "name": "unit 81",
+      "input": "81",
+      "expected": {
+        "ne": "एकासी",
+        "en": "eighty one"
+      }
+    },
+    {
+      "name": "unit 82",
+      "input": "82",
+      "expected": {
+        "ne": "बयासी",
+        "en": "eighty two"
+      }
+    },
+    {
+      "name": "unit 83",
+      "input": "83",
+      "expected": {
+        "ne": "त्रियासी",
+        "en": "eighty three"
+      }
+    },
+    {
+      "name": "unit 84",
+      "input": "84",
+      "expected": {
+        "ne": "चौरासी",
+        "en": "eighty four"
+      }
+    },
+    {
+      "name": "unit 85",
+      "input": "85",
+      "expected": {
+        "ne": "पचासी",
+        "en": "eighty five"
+      }
+    },
+    {
+      "name": "unit 86",
+      "input": "86",
+      "expected": {
+        "ne": "छयासी",
+        "en": "eighty six"
+      }
+    },
+    {
+      "name": "unit 87",
+      "input": "87",
+      "expected": {
+        "ne": "सतासी",
+        "en": "eighty seven"
+      }
+    },
+    {
+      "name": "unit 88",
+      "input": "88",
+      "expected": {
+        "ne": "अठासी",
+        "en": "eighty eight"
+      }
+    },
+    {
+      "name": "unit 89",
+      "input": "89",
+      "expected": {
+        "ne": "उनान्नब्बे",
+        "en": "eighty nine"
+      }
+    },
+    {
+      "name": "unit 90",
+      "input": "90",
+      "expected": {
+        "ne": "नब्बे",
+        "en": "ninety"
+      }
+    },
+    {
+      "name": "unit 91",
+      "input": "91",
+      "expected": {
+        "ne": "एकान्नब्बे",
+        "en": "ninety one"
+      }
+    },
+    {
+      "name": "unit 92",
+      "input": "92",
+      "expected": {
+        "ne": "बयान्नब्बे",
+        "en": "ninety two"
+      }
+    },
+    {
+      "name": "unit 93",
+      "input": "93",
+      "expected": {
+        "ne": "त्रियान्नब्बे",
+        "en": "ninety three"
+      }
+    },
+    {
+      "name": "unit 94",
+      "input": "94",
+      "expected": {
+        "ne": "चौरान्नब्बे",
+        "en": "ninety four"
+      }
+    },
+    {
+      "name": "unit 95",
+      "input": "95",
+      "expected": {
+        "ne": "पन्चान्नब्बे",
+        "en": "ninety five"
+      }
+    },
+    {
+      "name": "unit 96",
+      "input": "96",
+      "expected": {
+        "ne": "छयान्नब्बे",
+        "en": "ninety six"
+      }
+    },
+    {
+      "name": "unit 97",
+      "input": "97",
+      "expected": {
+        "ne": "सन्तान्नब्बे",
+        "en": "ninety seven"
+      }
+    },
+    {
+      "name": "unit 98",
+      "input": "98",
+      "expected": {
+        "ne": "अन्ठान्नब्बे",
+        "en": "ninety eight"
+      }
+    },
+    {
+      "name": "unit 99",
+      "input": "99",
+      "expected": {
+        "ne": "उनान्सय",
+        "en": "ninety nine"
+      }
+    },
+    {
+      "name": "scale HUNDRED exactly",
+      "input": "100",
+      "expected": {
+        "ne": "एक सय",
+        "en": "one hundred"
+      }
+    },
+    {
+      "name": "scale HUNDRED minus one",
+      "input": "99",
+      "expected": {
+        "ne": "उनान्सय",
+        "en": "ninety nine"
+      }
+    },
+    {
+      "name": "scale HUNDRED plus one",
+      "input": "101",
+      "expected": {
+        "ne": "एक सय एक",
+        "en": "one hundred one"
+      }
+    },
+    {
+      "name": "scale HUNDRED times 99",
+      "input": "9900",
+      "expected": {
+        "ne": "नौ हजार नौ सय",
+        "en": "nine thousand nine hundred"
+      }
+    },
+    {
+      "name": "scale THOUSAND exactly",
+      "input": "1000",
+      "expected": {
+        "ne": "एक हजार",
+        "en": "one thousand"
+      }
+    },
+    {
+      "name": "scale THOUSAND minus one",
+      "input": "999",
+      "expected": {
+        "ne": "नौ सय उनान्सय",
+        "en": "nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale THOUSAND plus one",
+      "input": "1001",
+      "expected": {
+        "ne": "एक हजार एक",
+        "en": "one thousand one"
+      }
+    },
+    {
+      "name": "scale THOUSAND times 99",
+      "input": "99000",
+      "expected": {
+        "ne": "उनान्सय हजार",
+        "en": "ninety nine thousand"
+      }
+    },
+    {
+      "name": "scale THOUSAND times 10 plus 5",
+      "input": "10005",
+      "expected": {
+        "ne": "दश हजार पाँच",
+        "en": "ten thousand five"
+      }
+    },
+    {
+      "name": "scale LAKH exactly",
+      "input": "100000",
+      "expected": {
+        "ne": "एक लाख",
+        "en": "one lakh"
+      }
+    },
+    {
+      "name": "scale LAKH minus one",
+      "input": "99999",
+      "expected": {
+        "ne": "उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale LAKH plus one",
+      "input": "100001",
+      "expected": {
+        "ne": "एक लाख एक",
+        "en": "one lakh one"
+      }
+    },
+    {
+      "name": "scale LAKH times 99",
+      "input": "9900000",
+      "expected": {
+        "ne": "उनान्सय लाख",
+        "en": "ninety nine lakh"
+      }
+    },
+    {
+      "name": "scale LAKH times 10 plus 5",
+      "input": "1000005",
+      "expected": {
+        "ne": "दश लाख पाँच",
+        "en": "ten lakh five"
+      }
+    },
+    {
+      "name": "scale CRORE exactly",
+      "input": "10000000",
+      "expected": {
+        "ne": "एक करोड",
+        "en": "one crore"
+      }
+    },
+    {
+      "name": "scale CRORE minus one",
+      "input": "9999999",
+      "expected": {
+        "ne": "उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale CRORE plus one",
+      "input": "10000001",
+      "expected": {
+        "ne": "एक करोड एक",
+        "en": "one crore one"
+      }
+    },
+    {
+      "name": "scale CRORE times 99",
+      "input": "990000000",
+      "expected": {
+        "ne": "उनान्सय करोड",
+        "en": "ninety nine crore"
+      }
+    },
+    {
+      "name": "scale CRORE times 10 plus 5",
+      "input": "100000005",
+      "expected": {
+        "ne": "दश करोड पाँच",
+        "en": "ten crore five"
+      }
+    },
+    {
+      "name": "scale ARAB exactly",
+      "input": "1000000000",
+      "expected": {
+        "ne": "एक अरब",
+        "en": "one arab"
+      }
+    },
+    {
+      "name": "scale ARAB minus one",
+      "input": "999999999",
+      "expected": {
+        "ne": "उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale ARAB plus one",
+      "input": "1000000001",
+      "expected": {
+        "ne": "एक अरब एक",
+        "en": "one arab one"
+      }
+    },
+    {
+      "name": "scale ARAB times 99",
+      "input": "99000000000",
+      "expected": {
+        "ne": "उनान्सय अरब",
+        "en": "ninety nine arab"
+      }
+    },
+    {
+      "name": "scale ARAB times 10 plus 5",
+      "input": "10000000005",
+      "expected": {
+        "ne": "दश अरब पाँच",
+        "en": "ten arab five"
+      }
+    },
+    {
+      "name": "scale KHARAB exactly",
+      "input": "100000000000",
+      "expected": {
+        "ne": "एक खरब",
+        "en": "one kharab"
+      }
+    },
+    {
+      "name": "scale KHARAB minus one",
+      "input": "99999999999",
+      "expected": {
+        "ne": "उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale KHARAB plus one",
+      "input": "100000000001",
+      "expected": {
+        "ne": "एक खरब एक",
+        "en": "one kharab one"
+      }
+    },
+    {
+      "name": "scale KHARAB times 99",
+      "input": "9900000000000",
+      "expected": {
+        "ne": "उनान्सय खरब",
+        "en": "ninety nine kharab"
+      }
+    },
+    {
+      "name": "scale KHARAB times 10 plus 5",
+      "input": "1000000000005",
+      "expected": {
+        "ne": "दश खरब पाँच",
+        "en": "ten kharab five"
+      }
+    },
+    {
+      "name": "scale NEEL exactly",
+      "input": "10000000000000",
+      "expected": {
+        "ne": "एक नील",
+        "en": "one neel"
+      }
+    },
+    {
+      "name": "scale NEEL minus one",
+      "input": "9999999999999",
+      "expected": {
+        "ne": "उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale NEEL plus one",
+      "input": "10000000000001",
+      "expected": {
+        "ne": "एक नील एक",
+        "en": "one neel one"
+      }
+    },
+    {
+      "name": "scale NEEL times 99",
+      "input": "990000000000000",
+      "expected": {
+        "ne": "उनान्सय नील",
+        "en": "ninety nine neel"
+      }
+    },
+    {
+      "name": "scale NEEL times 10 plus 5",
+      "input": "100000000000005",
+      "expected": {
+        "ne": "दश नील पाँच",
+        "en": "ten neel five"
+      }
+    },
+    {
+      "name": "scale PADMA exactly",
+      "input": "1000000000000000",
+      "expected": {
+        "ne": "एक पद्म",
+        "en": "one padma"
+      }
+    },
+    {
+      "name": "scale PADMA minus one",
+      "input": "999999999999999",
+      "expected": {
+        "ne": "उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale PADMA plus one",
+      "input": "1000000000000001",
+      "expected": {
+        "ne": "एक पद्म एक",
+        "en": "one padma one"
+      }
+    },
+    {
+      "name": "scale PADMA times 99",
+      "input": "99000000000000000",
+      "expected": {
+        "ne": "उनान्सय पद्म",
+        "en": "ninety nine padma"
+      }
+    },
+    {
+      "name": "scale PADMA times 10 plus 5",
+      "input": "10000000000000005",
+      "expected": {
+        "ne": "दश पद्म पाँच",
+        "en": "ten padma five"
+      }
+    },
+    {
+      "name": "scale SHANKHA exactly",
+      "input": "100000000000000000",
+      "expected": {
+        "ne": "एक शंख",
+        "en": "one shankha"
+      }
+    },
+    {
+      "name": "scale SHANKHA minus one",
+      "input": "99999999999999999",
+      "expected": {
+        "ne": "उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale SHANKHA plus one",
+      "input": "100000000000000001",
+      "expected": {
+        "ne": "एक शंख एक",
+        "en": "one shankha one"
+      }
+    },
+    {
+      "name": "scale SHANKHA times 99",
+      "input": "9900000000000000000",
+      "expected": {
+        "ne": "उनान्सय शंख",
+        "en": "ninety nine shankha"
+      }
+    },
+    {
+      "name": "scale SHANKHA times 10 plus 5",
+      "input": "1000000000000000005",
+      "expected": {
+        "ne": "दश शंख पाँच",
+        "en": "ten shankha five"
+      }
+    },
+    {
+      "name": "scale UDPADH exactly",
+      "input": "10000000000000000000",
+      "expected": {
+        "ne": "एक उपाध",
+        "en": "one udpadh"
+      }
+    },
+    {
+      "name": "scale UDPADH minus one",
+      "input": "9999999999999999999",
+      "expected": {
+        "ne": "उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale UDPADH plus one",
+      "input": "10000000000000000001",
+      "expected": {
+        "ne": "एक उपाध एक",
+        "en": "one udpadh one"
+      }
+    },
+    {
+      "name": "scale UDPADH times 99",
+      "input": "990000000000000000000",
+      "expected": {
+        "ne": "उनान्सय उपाध",
+        "en": "ninety nine udpadh"
+      }
+    },
+    {
+      "name": "scale UDPADH times 10 plus 5",
+      "input": "100000000000000000005",
+      "expected": {
+        "ne": "दश उपाध पाँच",
+        "en": "ten udpadh five"
+      }
+    },
+    {
+      "name": "scale ANK exactly",
+      "input": "1000000000000000000000",
+      "expected": {
+        "ne": "एक अङ्क",
+        "en": "one ank"
+      }
+    },
+    {
+      "name": "scale ANK minus one",
+      "input": "999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale ANK plus one",
+      "input": "1000000000000000000001",
+      "expected": {
+        "ne": "एक अङ्क एक",
+        "en": "one ank one"
+      }
+    },
+    {
+      "name": "scale ANK times 99",
+      "input": "99000000000000000000000",
+      "expected": {
+        "ne": "उनान्सय अङ्क",
+        "en": "ninety nine ank"
+      }
+    },
+    {
+      "name": "scale ANK times 10 plus 5",
+      "input": "10000000000000000000005",
+      "expected": {
+        "ne": "दश अङ्क पाँच",
+        "en": "ten ank five"
+      }
+    },
+    {
+      "name": "scale JALD exactly",
+      "input": "100000000000000000000000",
+      "expected": {
+        "ne": "एक जल्द",
+        "en": "one jald"
+      }
+    },
+    {
+      "name": "scale JALD minus one",
+      "input": "99999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale JALD plus one",
+      "input": "100000000000000000000001",
+      "expected": {
+        "ne": "एक जल्द एक",
+        "en": "one jald one"
+      }
+    },
+    {
+      "name": "scale JALD times 99",
+      "input": "9900000000000000000000000",
+      "expected": {
+        "ne": "उनान्सय जल्द",
+        "en": "ninety nine jald"
+      }
+    },
+    {
+      "name": "scale JALD times 10 plus 5",
+      "input": "1000000000000000000000005",
+      "expected": {
+        "ne": "दश जल्द पाँच",
+        "en": "ten jald five"
+      }
+    },
+    {
+      "name": "scale MADH exactly",
+      "input": "10000000000000000000000000",
+      "expected": {
+        "ne": "एक मध",
+        "en": "one madh"
+      }
+    },
+    {
+      "name": "scale MADH minus one",
+      "input": "9999999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale MADH plus one",
+      "input": "10000000000000000000000001",
+      "expected": {
+        "ne": "एक मध एक",
+        "en": "one madh one"
+      }
+    },
+    {
+      "name": "scale MADH times 99",
+      "input": "990000000000000000000000000",
+      "expected": {
+        "ne": "उनान्सय मध",
+        "en": "ninety nine madh"
+      }
+    },
+    {
+      "name": "scale MADH times 10 plus 5",
+      "input": "100000000000000000000000005",
+      "expected": {
+        "ne": "दश मध पाँच",
+        "en": "ten madh five"
+      }
+    },
+    {
+      "name": "scale PARAARDHA exactly",
+      "input": "1000000000000000000000000000",
+      "expected": {
+        "ne": "एक परार्ध",
+        "en": "one paraardha"
+      }
+    },
+    {
+      "name": "scale PARAARDHA minus one",
+      "input": "999999999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale PARAARDHA plus one",
+      "input": "1000000000000000000000000001",
+      "expected": {
+        "ne": "एक परार्ध एक",
+        "en": "one paraardha one"
+      }
+    },
+    {
+      "name": "scale PARAARDHA times 99",
+      "input": "99000000000000000000000000000",
+      "expected": {
+        "ne": "उनान्सय परार्ध",
+        "en": "ninety nine paraardha"
+      }
+    },
+    {
+      "name": "scale PARAARDHA times 10 plus 5",
+      "input": "10000000000000000000000000005",
+      "expected": {
+        "ne": "दश परार्ध पाँच",
+        "en": "ten paraardha five"
+      }
+    },
+    {
+      "name": "scale ANT exactly",
+      "input": "100000000000000000000000000000",
+      "expected": {
+        "ne": "एक अन्त",
+        "en": "one ant"
+      }
+    },
+    {
+      "name": "scale ANT minus one",
+      "input": "99999999999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय परार्ध उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine paraardha ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale ANT plus one",
+      "input": "100000000000000000000000000001",
+      "expected": {
+        "ne": "एक अन्त एक",
+        "en": "one ant one"
+      }
+    },
+    {
+      "name": "scale ANT times 99",
+      "input": "9900000000000000000000000000000",
+      "expected": {
+        "ne": "उनान्सय अन्त",
+        "en": "ninety nine ant"
+      }
+    },
+    {
+      "name": "scale ANT times 10 plus 5",
+      "input": "1000000000000000000000000000005",
+      "expected": {
+        "ne": "दश अन्त पाँच",
+        "en": "ten ant five"
+      }
+    },
+    {
+      "name": "scale MAHA_ANT exactly",
+      "input": "10000000000000000000000000000000",
+      "expected": {
+        "ne": "एक महाअन्त",
+        "en": "one maha ant"
+      }
+    },
+    {
+      "name": "scale MAHA_ANT minus one",
+      "input": "9999999999999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय अन्त उनान्सय परार्ध उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine ant ninety nine paraardha ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale MAHA_ANT plus one",
+      "input": "10000000000000000000000000000001",
+      "expected": {
+        "ne": "एक महाअन्त एक",
+        "en": "one maha ant one"
+      }
+    },
+    {
+      "name": "scale MAHA_ANT times 99",
+      "input": "990000000000000000000000000000000",
+      "expected": {
+        "ne": "उनान्सय महाअन्त",
+        "en": "ninety nine maha ant"
+      }
+    },
+    {
+      "name": "scale MAHA_ANT times 10 plus 5",
+      "input": "100000000000000000000000000000005",
+      "expected": {
+        "ne": "दश महाअन्त पाँच",
+        "en": "ten maha ant five"
+      }
+    },
+    {
+      "name": "scale SHISHANT exactly",
+      "input": "1000000000000000000000000000000000",
+      "expected": {
+        "ne": "एक शिशान्त",
+        "en": "one shishant"
+      }
+    },
+    {
+      "name": "scale SHISHANT minus one",
+      "input": "999999999999999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय महाअन्त उनान्सय अन्त उनान्सय परार्ध उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine maha ant ninety nine ant ninety nine paraardha ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale SHISHANT plus one",
+      "input": "1000000000000000000000000000000001",
+      "expected": {
+        "ne": "एक शिशान्त एक",
+        "en": "one shishant one"
+      }
+    },
+    {
+      "name": "scale SHISHANT times 99",
+      "input": "99000000000000000000000000000000000",
+      "expected": {
+        "ne": "उनान्सय शिशान्त",
+        "en": "ninety nine shishant"
+      }
+    },
+    {
+      "name": "scale SHISHANT times 10 plus 5",
+      "input": "10000000000000000000000000000000005",
+      "expected": {
+        "ne": "दश शिशान्त पाँच",
+        "en": "ten shishant five"
+      }
+    },
+    {
+      "name": "scale SINGHAR exactly",
+      "input": "100000000000000000000000000000000000",
+      "expected": {
+        "ne": "एक सिंघर",
+        "en": "one singhar"
+      }
+    },
+    {
+      "name": "scale SINGHAR minus one",
+      "input": "99999999999999999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय शिशान्त उनान्सय महाअन्त उनान्सय अन्त उनान्सय परार्ध उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine shishant ninety nine maha ant ninety nine ant ninety nine paraardha ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale SINGHAR plus one",
+      "input": "100000000000000000000000000000000001",
+      "expected": {
+        "ne": "एक सिंघर एक",
+        "en": "one singhar one"
+      }
+    },
+    {
+      "name": "scale SINGHAR times 99",
+      "input": "9900000000000000000000000000000000000",
+      "expected": {
+        "ne": "उनान्सय सिंघर",
+        "en": "ninety nine singhar"
+      }
+    },
+    {
+      "name": "scale SINGHAR times 10 plus 5",
+      "input": "1000000000000000000000000000000000005",
+      "expected": {
+        "ne": "दश सिंघर पाँच",
+        "en": "ten singhar five"
+      }
+    },
+    {
+      "name": "scale MAHA_SINGHAR exactly",
+      "input": "10000000000000000000000000000000000000",
+      "expected": {
+        "ne": "एक महासिंघर",
+        "en": "one maha singhar"
+      }
+    },
+    {
+      "name": "scale MAHA_SINGHAR minus one",
+      "input": "9999999999999999999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय सिंघर उनान्सय शिशान्त उनान्सय महाअन्त उनान्सय अन्त उनान्सय परार्ध उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine singhar ninety nine shishant ninety nine maha ant ninety nine ant ninety nine paraardha ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale MAHA_SINGHAR plus one",
+      "input": "10000000000000000000000000000000000001",
+      "expected": {
+        "ne": "एक महासिंघर एक",
+        "en": "one maha singhar one"
+      }
+    },
+    {
+      "name": "scale MAHA_SINGHAR times 99",
+      "input": "990000000000000000000000000000000000000",
+      "expected": {
+        "ne": "उनान्सय महासिंघर",
+        "en": "ninety nine maha singhar"
+      }
+    },
+    {
+      "name": "scale MAHA_SINGHAR times 10 plus 5",
+      "input": "100000000000000000000000000000000000005",
+      "expected": {
+        "ne": "दश महासिंघर पाँच",
+        "en": "ten maha singhar five"
+      }
+    },
+    {
+      "name": "scale ADANTA_SINGHAR exactly",
+      "input": "1000000000000000000000000000000000000000",
+      "expected": {
+        "ne": "एक अदन्त सिंघर",
+        "en": "one adanta singhar"
+      }
+    },
+    {
+      "name": "scale ADANTA_SINGHAR minus one",
+      "input": "999999999999999999999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय महासिंघर उनान्सय सिंघर उनान्सय शिशान्त उनान्सय महाअन्त उनान्सय अन्त उनान्सय परार्ध उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine maha singhar ninety nine singhar ninety nine shishant ninety nine maha ant ninety nine ant ninety nine paraardha ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "scale ADANTA_SINGHAR plus one",
+      "input": "1000000000000000000000000000000000000001",
+      "expected": {
+        "ne": "एक अदन्त सिंघर एक",
+        "en": "one adanta singhar one"
+      }
+    },
+    {
+      "name": "scale ADANTA_SINGHAR times 99",
+      "input": "99000000000000000000000000000000000000000",
+      "expected": {
+        "ne": "उनान्सय अदन्त सिंघर",
+        "en": "ninety nine adanta singhar"
+      }
+    },
+    {
+      "name": "scale ADANTA_SINGHAR times 10 plus 5",
+      "input": "10000000000000000000000000000000000000005",
+      "expected": {
+        "ne": "दश अदन्त सिंघर पाँच",
+        "en": "ten adanta singhar five"
+      }
+    },
+    {
+      "name": "integer 105",
+      "input": "105",
+      "expected": {
+        "ne": "एक सय पाँच",
+        "en": "one hundred five"
+      }
+    },
+    {
+      "name": "integer 110",
+      "input": "110",
+      "expected": {
+        "ne": "एक सय दश",
+        "en": "one hundred ten"
+      }
+    },
+    {
+      "name": "integer 111",
+      "input": "111",
+      "expected": {
+        "ne": "एक सय एघार",
+        "en": "one hundred eleven"
+      }
+    },
+    {
+      "name": "integer 250",
+      "input": "250",
+      "expected": {
+        "ne": "दुई सय पचास",
+        "en": "two hundred fifty"
+      }
+    },
+    {
+      "name": "integer 999",
+      "input": "999",
+      "expected": {
+        "ne": "नौ सय उनान्सय",
+        "en": "nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "integer 1001",
+      "input": "1001",
+      "expected": {
+        "ne": "एक हजार एक",
+        "en": "one thousand one"
+      }
+    },
+    {
+      "name": "integer 1100",
+      "input": "1100",
+      "expected": {
+        "ne": "एक हजार एक सय",
+        "en": "one thousand one hundred"
+      }
+    },
+    {
+      "name": "integer 1234",
+      "input": "1234",
+      "expected": {
+        "ne": "एक हजार दुई सय चौँतिस",
+        "en": "one thousand two hundred thirty four"
+      }
+    },
+    {
+      "name": "integer 2081",
+      "input": "2081",
+      "expected": {
+        "ne": "दुई हजार एकासी",
+        "en": "two thousand eighty one"
+      }
+    },
+    {
+      "name": "integer 12345",
+      "input": "12345",
+      "expected": {
+        "ne": "बाह्र हजार तीन सय पैँतालीस",
+        "en": "twelve thousand three hundred forty five"
+      }
+    },
+    {
+      "name": "integer 99999",
+      "input": "99999",
+      "expected": {
+        "ne": "उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "integer 123456",
+      "input": "123456",
+      "expected": {
+        "ne": "एक लाख तेइस हजार चार सय छपन्न",
+        "en": "one lakh twenty three thousand four hundred fifty six"
+      }
+    },
+    {
+      "name": "integer 1255556",
+      "input": "1255556",
+      "expected": {
+        "ne": "बाह्र लाख पचपन्न हजार पाँच सय छपन्न",
+        "en": "twelve lakh fifty five thousand five hundred fifty six"
+      }
+    },
+    {
+      "name": "integer 9999999",
+      "input": "9999999",
+      "expected": {
+        "ne": "उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "integer 12500000",
+      "input": "12500000",
+      "expected": {
+        "ne": "एक करोड पच्चिस लाख",
+        "en": "one crore twenty five lakh"
+      }
+    },
+    {
+      "name": "integer 1756000000000",
+      "input": "1756000000000",
+      "expected": {
+        "ne": "सत्र खरब छपन्न अरब",
+        "en": "seventeen kharab fifty six arab"
+      }
+    },
+    {
+      "name": "integer 1234567890123",
+      "input": "1234567890123",
+      "expected": {
+        "ne": "बाह्र खरब चौँतिस अरब छपन्न करोड अठहत्तर लाख नब्बे हजार एक सय तेइस",
+        "en": "twelve kharab thirty four arab fifty six crore seventy eight lakh ninety thousand one hundred twenty three"
+      }
+    },
+    {
+      "name": "integer 202020202020202020",
+      "input": "202020202020202020",
+      "expected": {
+        "ne": "दुई शंख दुई पद्म दुई नील दुई खरब दुई अरब दुई करोड दुई लाख दुई हजार बीस",
+        "en": "two shankha two padma two neel two kharab two arab two crore two lakh two thousand twenty"
+      }
+    },
+    {
+      "name": "integer 10101010101010101010101",
+      "input": "10101010101010101010101",
+      "expected": {
+        "ne": "दश अङ्क दश उपाध दश शंख दश पद्म दश नील दश खरब दश अरब दश करोड दश लाख दश हजार एक सय एक",
+        "en": "ten ank ten udpadh ten shankha ten padma ten neel ten kharab ten arab ten crore ten lakh ten thousand one hundred one"
+      }
+    },
+    {
+      "name": "random 1-digit #0",
+      "input": "4",
+      "expected": {
+        "ne": "चार",
+        "en": "four"
+      }
+    },
+    {
+      "name": "random 2-digit #1",
+      "input": "82",
+      "expected": {
+        "ne": "बयासी",
+        "en": "eighty two"
+      }
+    },
+    {
+      "name": "random 3-digit #2",
+      "input": "908",
+      "expected": {
+        "ne": "नौ सय आठ",
+        "en": "nine hundred eight"
+      }
+    },
+    {
+      "name": "random 4-digit #3",
+      "input": "1683",
+      "expected": {
+        "ne": "एक हजार छ सय त्रियासी",
+        "en": "one thousand six hundred eighty three"
+      }
+    },
+    {
+      "name": "random 5-digit #4",
+      "input": "82413",
+      "expected": {
+        "ne": "बयासी हजार चार सय तेह्र",
+        "en": "eighty two thousand four hundred thirteen"
+      }
+    },
+    {
+      "name": "random 6-digit #5",
+      "input": "621559",
+      "expected": {
+        "ne": "छ लाख एक्काइस हजार पाँच सय उनन्साठी",
+        "en": "six lakh twenty one thousand five hundred fifty nine"
+      }
+    },
+    {
+      "name": "random 7-digit #6",
+      "input": "3839781",
+      "expected": {
+        "ne": "अठतिस लाख उनन्चालीस हजार सात सय एकासी",
+        "en": "thirty eight lakh thirty nine thousand seven hundred eighty one"
+      }
+    },
+    {
+      "name": "random 8-digit #7",
+      "input": "93057716",
+      "expected": {
+        "ne": "नौ करोड तीस लाख सन्ताउन्न हजार सात सय सोह्र",
+        "en": "nine crore thirty lakh fifty seven thousand seven hundred sixteen"
+      }
+    },
+    {
+      "name": "random 9-digit #8",
+      "input": "334477854",
+      "expected": {
+        "ne": "तेत्तिस करोड चवालीस लाख सतहत्तर हजार आठ सय चवन्न",
+        "en": "thirty three crore forty four lakh seventy seven thousand eight hundred fifty four"
+      }
+    },
+    {
+      "name": "random 10-digit #9",
+      "input": "3083531239",
+      "expected": {
+        "ne": "तीन अरब आठ करोड पैँतिस लाख एकत्तिस हजार दुई सय उनन्चालीस",
+        "en": "three arab eight crore thirty five lakh thirty one thousand two hundred thirty nine"
+      }
+    },
+    {
+      "name": "random 11-digit #10",
+      "input": "36968097405",
+      "expected": {
+        "ne": "छत्तिस अरब छयान्नब्बे करोड असी लाख सन्तान्नब्बे हजार चार सय पाँच",
+        "en": "thirty six arab ninety six crore eighty lakh ninety seven thousand four hundred five"
+      }
+    },
+    {
+      "name": "random 12-digit #11",
+      "input": "430018285175",
+      "expected": {
+        "ne": "चार खरब तीस अरब एक करोड बयासी लाख पचासी हजार एक सय पचहत्तर",
+        "en": "four kharab thirty arab one crore eighty two lakh eighty five thousand one hundred seventy five"
+      }
+    },
+    {
+      "name": "random 13-digit #12",
+      "input": "1035714454708",
+      "expected": {
+        "ne": "दश खरब पैँतिस अरब एकहत्तर करोड चवालीस लाख चवन्न हजार सात सय आठ",
+        "en": "ten kharab thirty five arab seventy one crore forty four lakh fifty four thousand seven hundred eight"
+      }
+    },
+    {
+      "name": "random 14-digit #13",
+      "input": "99364090380809",
+      "expected": {
+        "ne": "नौ नील त्रियान्नब्बे खरब चौंसट्ठी अरब नौ करोड तीन लाख असी हजार आठ सय नौ",
+        "en": "nine neel ninety three kharab sixty four arab nine crore three lakh eighty thousand eight hundred nine"
+      }
+    },
+    {
+      "name": "random 15-digit #14",
+      "input": "545693577521141",
+      "expected": {
+        "ne": "चवन्न नील छपन्न खरब त्रियान्नब्बे अरब सन्ताउन्न करोड पचहत्तर लाख एक्काइस हजार एक सय एकचालीस",
+        "en": "fifty four neel fifty six kharab ninety three arab fifty seven crore seventy five lakh twenty one thousand one hundred forty one"
+      }
+    },
+    {
+      "name": "random 16-digit #15",
+      "input": "9232121826022355",
+      "expected": {
+        "ne": "नौ पद्म तेइस नील एक्काइस खरब एक्काइस अरब बयासी करोड साठी लाख बाइस हजार तीन सय पचपन्न",
+        "en": "nine padma twenty three neel twenty one kharab twenty one arab eighty two crore sixty lakh twenty two thousand three hundred fifty five"
+      }
+    },
+    {
+      "name": "random 17-digit #16",
+      "input": "49354573422007764",
+      "expected": {
+        "ne": "उनन्चास पद्म पैँतिस नील पैँतालीस खरब त्रिहत्तर अरब बयालिस करोड बीस लाख सात हजार सात सय चौंसट्ठी",
+        "en": "forty nine padma thirty five neel forty five kharab seventy three arab forty two crore twenty lakh seven thousand seven hundred sixty four"
+      }
+    },
+    {
+      "name": "random 18-digit #17",
+      "input": "152768724016151841",
+      "expected": {
+        "ne": "एक शंख बाउन्न पद्म छयहत्तर नील सतासी खरब चौबिस अरब एक करोड एकसट्ठी लाख एकाउन्न हजार आठ सय एकचालीस",
+        "en": "one shankha fifty two padma seventy six neel eighty seven kharab twenty four arab one crore sixty one lakh fifty one thousand eight hundred forty one"
+      }
+    },
+    {
+      "name": "random 19-digit #18",
+      "input": "2361488414446526003",
+      "expected": {
+        "ne": "तेइस शंख एकसट्ठी पद्म अठचालीस नील चौरासी खरब चौध अरब चवालीस करोड पैंसट्ठी लाख छब्बिस हजार तीन",
+        "en": "twenty three shankha sixty one padma forty eight neel eighty four kharab fourteen arab forty four crore sixty five lakh twenty six thousand three"
+      }
+    },
+    {
+      "name": "random 20-digit #19",
+      "input": "45414516435127831146",
+      "expected": {
+        "ne": "चार उपाध चवन्न शंख चौध पद्म एकाउन्न नील चौंसट्ठी खरब पैँतिस अरब बाह्र करोड अठहत्तर लाख एकत्तिस हजार एक सय छयालीस",
+        "en": "four udpadh fifty four shankha fourteen padma fifty one neel sixty four kharab thirty five arab twelve crore seventy eight lakh thirty one thousand one hundred forty six"
+      }
+    },
+    {
+      "name": "random 21-digit #20",
+      "input": "476357253017098810459",
+      "expected": {
+        "ne": "सतचालीस उपाध त्रिसट्ठी शंख सन्ताउन्न पद्म पच्चिस नील तीस खरब सत्र अरब नौ करोड अठासी लाख दश हजार चार सय उनन्साठी",
+        "en": "forty seven udpadh sixty three shankha fifty seven padma twenty five neel thirty kharab seventeen arab nine crore eighty eight lakh ten thousand four hundred fifty nine"
+      }
+    },
+    {
+      "name": "random 22-digit #21",
+      "input": "8843958023826622831483",
+      "expected": {
+        "ne": "आठ अङ्क चौरासी उपाध उनन्चालीस शंख अन्ठाउन्न पद्म दुई नील अठतिस खरब छब्बिस अरब बयसट्ठी करोड अठ्ठाइस लाख एकत्तिस हजार चार सय त्रियासी",
+        "en": "eight ank eighty four udpadh thirty nine shankha fifty eight padma two neel thirty eight kharab twenty six arab sixty two crore twenty eight lakh thirty one thousand four hundred eighty three"
+      }
+    },
+    {
+      "name": "random 23-digit #22",
+      "input": "37523284943839325234916",
+      "expected": {
+        "ne": "सैँतिस अङ्क बाउन्न उपाध बत्तिस शंख चौरासी पद्म चौरान्नब्बे नील अठतिस खरब उनन्चालीस अरब बत्तिस करोड बाउन्न लाख चौँतिस हजार नौ सय सोह्र",
+        "en": "thirty seven ank fifty two udpadh thirty two shankha eighty four padma ninety four neel thirty eight kharab thirty nine arab thirty two crore fifty two lakh thirty four thousand nine hundred sixteen"
+      }
+    },
+    {
+      "name": "random 24-digit #23",
+      "input": "378773952801963569621861",
+      "expected": {
+        "ne": "तीन जल्द अठहत्तर अङ्क सतहत्तर उपाध उनन्चालीस शंख बाउन्न पद्म असी नील उन्नाइस खरब त्रिसट्ठी अरब छपन्न करोड छयान्नब्बे लाख एक्काइस हजार आठ सय एकसट्ठी",
+        "en": "three jald seventy eight ank seventy seven udpadh thirty nine shankha fifty two padma eighty neel nineteen kharab sixty three arab fifty six crore ninety six lakh twenty one thousand eight hundred sixty one"
+      }
+    },
+    {
+      "name": "random 25-digit #24",
+      "input": "2592260642522410595565860",
+      "expected": {
+        "ne": "पच्चिस जल्द बयान्नब्बे अङ्क छब्बिस उपाध छ शंख बयालिस पद्म बाउन्न नील चौबिस खरब दश अरब उनन्साठी करोड पचपन्न लाख पैंसट्ठी हजार आठ सय साठी",
+        "en": "twenty five jald ninety two ank twenty six udpadh six shankha forty two padma fifty two neel twenty four kharab ten arab fifty nine crore fifty five lakh sixty five thousand eight hundred sixty"
+      }
+    },
+    {
+      "name": "random 26-digit #25",
+      "input": "84040993077703241872525098",
+      "expected": {
+        "ne": "आठ मध चालीस जल्द चालीस अङ्क उनान्सय उपाध तीस शंख सतहत्तर पद्म सत्तरी नील बत्तिस खरब एकचालीस अरब सतासी करोड पच्चिस लाख पच्चिस हजार अन्ठान्नब्बे",
+        "en": "eight madh forty jald forty ank ninety nine udpadh thirty shankha seventy seven padma seventy neel thirty two kharab forty one arab eighty seven crore twenty five lakh twenty five thousand ninety eight"
+      }
+    },
+    {
+      "name": "random 27-digit #26",
+      "input": "634619358366050784519569629",
+      "expected": {
+        "ne": "त्रिसट्ठी मध छयालीस जल्द उन्नाइस अङ्क पैँतिस उपाध त्रियासी शंख छयसट्ठी पद्म पाँच नील सात खरब चौरासी अरब एकाउन्न करोड पन्चान्नब्बे लाख उनन्सत्तरी हजार छ सय उनन्तिस",
+        "en": "sixty three madh forty six jald nineteen ank thirty five udpadh eighty three shankha sixty six padma five neel seven kharab eighty four arab fifty one crore ninety five lakh sixty nine thousand six hundred twenty nine"
+      }
+    },
+    {
+      "name": "random 28-digit #27",
+      "input": "2245027484310712161721190970",
+      "expected": {
+        "ne": "दुई परार्ध चौबिस मध पचास जल्द सत्ताइस अङ्क अठचालीस उपाध त्रिचालीस शंख दश पद्म एकहत्तर नील एक्काइस खरब एकसट्ठी अरब बहत्तर करोड एघार लाख नब्बे हजार नौ सय सत्तरी",
+        "en": "two paraardha twenty four madh fifty jald twenty seven ank forty eight udpadh forty three shankha ten padma seventy one neel twenty one kharab sixty one arab seventy two crore eleven lakh ninety thousand nine hundred seventy"
+      }
+    },
+    {
+      "name": "random 29-digit #28",
+      "input": "40327811956984047737436717304",
+      "expected": {
+        "ne": "चालीस परार्ध बत्तिस मध अठहत्तर जल्द एघार अङ्क पन्चान्नब्बे उपाध उनन्सत्तरी शंख चौरासी पद्म चार नील सतहत्तर खरब सैँतिस अरब त्रिचालीस करोड सतसट्ठी लाख सत्र हजार तीन सय चार",
+        "en": "forty paraardha thirty two madh seventy eight jald eleven ank ninety five udpadh sixty nine shankha eighty four padma four neel seventy seven kharab thirty seven arab forty three crore sixty seven lakh seventeen thousand three hundred four"
+      }
+    },
+    {
+      "name": "random 30-digit #29",
+      "input": "471160333596197277212234588003",
+      "expected": {
+        "ne": "चार अन्त एकहत्तर परार्ध सोह्र मध तीन जल्द तेत्तिस अङ्क उनन्साठी उपाध एकसट्ठी शंख सन्तान्नब्बे पद्म सत्ताइस नील बहत्तर खरब बाह्र अरब तेइस करोड पैँतालीस लाख अठासी हजार तीन",
+        "en": "four ant seventy one paraardha sixteen madh three jald thirty three ank fifty nine udpadh sixty one shankha ninety seven padma twenty seven neel seventy two kharab twelve arab twenty three crore forty five lakh eighty eight thousand three"
+      }
+    },
+    {
+      "name": "random 31-digit #30",
+      "input": "8757418974280368108737904285640",
+      "expected": {
+        "ne": "सतासी अन्त सन्ताउन्न परार्ध एकचालीस मध उनान्नब्बे जल्द चौहत्तर अङ्क अठ्ठाइस उपाध तीन शंख अठसट्ठी पद्म दश नील सतासी खरब सैँतिस अरब नब्बे करोड बयालिस लाख पचासी हजार छ सय चालीस",
+        "en": "eighty seven ant fifty seven paraardha forty one madh eighty nine jald seventy four ank twenty eight udpadh three shankha sixty eight padma ten neel eighty seven kharab thirty seven arab ninety crore forty two lakh eighty five thousand six hundred forty"
+      }
+    },
+    {
+      "name": "random 32-digit #31",
+      "input": "10328158675334260981937305141051",
+      "expected": {
+        "ne": "एक महाअन्त तीन अन्त अठ्ठाइस परार्ध पन्ध्र मध छयासी जल्द पचहत्तर अङ्क तेत्तिस उपाध बयालिस शंख साठी पद्म अन्ठान्नब्बे नील उन्नाइस खरब सैँतिस अरब तीस करोड एकाउन्न लाख एकचालीस हजार एकाउन्न",
+        "en": "one maha ant three ant twenty eight paraardha fifteen madh eighty six jald seventy five ank thirty three udpadh forty two shankha sixty padma ninety eight neel nineteen kharab thirty seven arab thirty crore fifty one lakh forty one thousand fifty one"
+      }
+    },
+    {
+      "name": "random 33-digit #32",
+      "input": "944404841165770420205299704594315",
+      "expected": {
+        "ne": "चौरान्नब्बे महाअन्त चवालीस अन्त चार परार्ध चौरासी मध एघार जल्द पैंसट्ठी अङ्क सतहत्तर उपाध चार शंख बीस पद्म बीस नील बाउन्न खरब उनान्सय अरब सत्तरी करोड पैँतालीस लाख चौरान्नब्बे हजार तीन सय पन्ध्र",
+        "en": "ninety four maha ant forty four ant four paraardha eighty four madh eleven jald sixty five ank seventy seven udpadh four shankha twenty padma twenty neel fifty two kharab ninety nine arab seventy crore forty five lakh ninety four thousand three hundred fifteen"
+      }
+    },
+    {
+      "name": "random 34-digit #33",
+      "input": "2287486554233619865421402394030884",
+      "expected": {
+        "ne": "दुई शिशान्त अठ्ठाइस महाअन्त चौहत्तर अन्त छयासी परार्ध पचपन्न मध बयालिस जल्द तेत्तिस अङ्क एकसट्ठी उपाध अन्ठान्नब्बे शंख पैंसट्ठी पद्म बयालिस नील चौध खरब दुई अरब उनन्चालीस करोड चालीस लाख तीस हजार आठ सय चौरासी",
+        "en": "two shishant twenty eight maha ant seventy four ant eighty six paraardha fifty five madh forty two jald thirty three ank sixty one udpadh ninety eight shankha sixty five padma forty two neel fourteen kharab two arab thirty nine crore forty lakh thirty thousand eight hundred eighty four"
+      }
+    },
+    {
+      "name": "random 35-digit #34",
+      "input": "82167964158955245652576832424181906",
+      "expected": {
+        "ne": "बयासी शिशान्त सोह्र महाअन्त उनासी अन्त चौंसट्ठी परार्ध पन्ध्र मध उनान्नब्बे जल्द पचपन्न अङ्क चौबिस उपाध छपन्न शंख बाउन्न पद्म सन्ताउन्न नील अठसट्ठी खरब बत्तिस अरब बयालिस करोड एकचालीस लाख एकासी हजार नौ सय छ",
+        "en": "eighty two shishant sixteen maha ant seventy nine ant sixty four paraardha fifteen madh eighty nine jald fifty five ank twenty four udpadh fifty six shankha fifty two padma fifty seven neel sixty eight kharab thirty two arab forty two crore forty one lakh eighty one thousand nine hundred six"
+      }
+    },
+    {
+      "name": "random 36-digit #35",
+      "input": "246777772009959579081149763964112176",
+      "expected": {
+        "ne": "दुई सिंघर छयालीस शिशान्त सतहत्तर महाअन्त सतहत्तर अन्त बहत्तर परार्ध उनान्सय जल्द उनन्साठी अङ्क सन्ताउन्न उपाध नब्बे शंख एकासी पद्म चौध नील सन्तान्नब्बे खरब त्रिसट्ठी अरब छयान्नब्बे करोड एकचालीस लाख बाह्र हजार एक सय छयहत्तर",
+        "en": "two singhar forty six shishant seventy seven maha ant seventy seven ant seventy two paraardha ninety nine jald fifty nine ank fifty seven udpadh ninety shankha eighty one padma fourteen neel ninety seven kharab sixty three arab ninety six crore forty one lakh twelve thousand one hundred seventy six"
+      }
+    },
+    {
+      "name": "random 37-digit #36",
+      "input": "2487668007724149343124291868355673202",
+      "expected": {
+        "ne": "चौबिस सिंघर सतासी शिशान्त छयसट्ठी महाअन्त असी अन्त सात परार्ध बहत्तर मध एकचालीस जल्द उनन्चास अङ्क चौँतिस उपाध एकत्तिस शंख चौबिस पद्म उनन्तिस नील अठार खरब अठसट्ठी अरब पैँतिस करोड छपन्न लाख त्रिहत्तर हजार दुई सय दुई",
+        "en": "twenty four singhar eighty seven shishant sixty six maha ant eighty ant seven paraardha seventy two madh forty one jald forty nine ank thirty four udpadh thirty one shankha twenty four padma twenty nine neel eighteen kharab sixty eight arab thirty five crore fifty six lakh seventy three thousand two hundred two"
+      }
+    },
+    {
+      "name": "random 38-digit #37",
+      "input": "79946759031579809823687077589958836244",
+      "expected": {
+        "ne": "सात महासिंघर उनान्सय सिंघर छयालीस शिशान्त पचहत्तर महाअन्त नब्बे अन्त एकत्तिस परार्ध सन्ताउन्न मध अन्ठान्नब्बे जल्द नौ अङ्क बयासी उपाध छत्तिस शंख सतासी पद्म सात नील पचहत्तर खरब उनान्नब्बे अरब पन्चान्नब्बे करोड अठासी लाख छत्तिस हजार दुई सय चवालीस",
+        "en": "seven maha singhar ninety nine singhar forty six shishant seventy five maha ant ninety ant thirty one paraardha fifty seven madh ninety eight jald nine ank eighty two udpadh thirty six shankha eighty seven padma seven neel seventy five kharab eighty nine arab ninety five crore eighty eight lakh thirty six thousand two hundred forty four"
+      }
+    },
+    {
+      "name": "random 39-digit #38",
+      "input": "272568839414302189943988439346489772135",
+      "expected": {
+        "ne": "सत्ताइस महासिंघर पच्चिस सिंघर अठसट्ठी शिशान्त त्रियासी महाअन्त चौरान्नब्बे अन्त चौध परार्ध तीस मध एक्काइस जल्द उनान्नब्बे अङ्क चौरान्नब्बे उपाध उनन्चालीस शंख अठासी पद्म त्रिचालीस नील त्रियान्नब्बे खरब छयालीस अरब अठचालीस करोड सन्तान्नब्बे लाख बहत्तर हजार एक सय पैँतिस",
+        "en": "twenty seven maha singhar twenty five singhar sixty eight shishant eighty three maha ant ninety four ant fourteen paraardha thirty madh twenty one jald eighty nine ank ninety four udpadh thirty nine shankha eighty eight padma forty three neel ninety three kharab forty six arab forty eight crore ninety seven lakh seventy two thousand one hundred thirty five"
+      }
+    },
+    {
+      "name": "random 40-digit #39",
+      "input": "4417560728097900497002597604589190791330",
+      "expected": {
+        "ne": "चार अदन्त सिंघर एकचालीस महासिंघर पचहत्तर सिंघर साठी शिशान्त बहत्तर महाअन्त असी अन्त सन्तान्नब्बे परार्ध नब्बे मध चार जल्द सन्तान्नब्बे अङ्क पच्चिस शंख सन्तान्नब्बे पद्म साठी नील पैँतालीस खरब उनान्नब्बे अरब उन्नाइस करोड सात लाख एकान्नब्बे हजार तीन सय तीस",
+        "en": "four adanta singhar forty one maha singhar seventy five singhar sixty shishant seventy two maha ant eighty ant ninety seven paraardha ninety madh four jald ninety seven ank twenty five shankha ninety seven padma sixty neel forty five kharab eighty nine arab nineteen crore seven lakh ninety one thousand three hundred thirty"
+      }
+    },
+    {
+      "name": "maximum supported integer",
+      "input": "99999999999999999999999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय अदन्त सिंघर उनान्सय महासिंघर उनान्सय सिंघर उनान्सय शिशान्त उनान्सय महाअन्त उनान्सय अन्त उनान्सय परार्ध उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine adanta singhar ninety nine maha singhar ninety nine singhar ninety nine shishant ninety nine maha ant ninety nine ant ninety nine paraardha ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "maximum supported integer with leading zeros",
+      "input": "00099999999999999999999999999999999999999999",
+      "expected": {
+        "ne": "उनान्सय अदन्त सिंघर उनान्सय महासिंघर उनान्सय सिंघर उनान्सय शिशान्त उनान्सय महाअन्त उनान्सय अन्त उनान्सय परार्ध उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय",
+        "en": "ninety nine adanta singhar ninety nine maha singhar ninety nine singhar ninety nine shishant ninety nine maha ant ninety nine ant ninety nine paraardha ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine"
+      }
+    },
+    {
+      "name": "one above maximum",
+      "input": "100000000000000000000000000000000000000000",
+      "expected": {
+        "ne": {
+          "error": "out_of_range"
+        },
+        "en": {
+          "error": "out_of_range"
+        }
+      }
+    },
+    {
+      "name": "42 digits",
+      "input": "167224664997033733880334508572322328491795",
+      "expected": {
+        "ne": {
+          "error": "out_of_range"
+        },
+        "en": {
+          "error": "out_of_range"
+        }
+      }
+    },
+    {
+      "name": "leading zeros 007",
+      "input": "007",
+      "expected": {
+        "ne": "सात",
+        "en": "seven"
+      }
+    },
+    {
+      "name": "leading zeros 0000",
+      "input": "0000",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "leading zeros 000123",
+      "input": "000123",
+      "expected": {
+        "ne": "एक सय तेइस",
+        "en": "one hundred twenty three"
+      }
+    },
+    {
+      "name": "leading zeros 0100000",
+      "input": "0100000",
+      "expected": {
+        "ne": "एक लाख",
+        "en": "one lakh"
+      }
+    },
+    {
+      "name": "native integer 0",
+      "input": "0",
+      "inputType": "integer",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "native integer 1234",
+      "input": "1234",
+      "inputType": "integer",
+      "expected": {
+        "ne": "एक हजार दुई सय चौँतिस",
+        "en": "one thousand two hundred thirty four"
+      }
+    },
+    {
+      "name": "native integer 18446744073709551615",
+      "input": "18446744073709551615",
+      "inputType": "integer",
+      "expected": {
+        "ne": "एक उपाध चौरासी शंख छयालीस पद्म चौहत्तर नील चालीस खरब त्रिहत्तर अरब सत्तरी करोड पन्चान्नब्बे लाख एकाउन्न हजार छ सय पन्ध्र",
+        "en": "one udpadh eighty four shankha forty six padma seventy four neel forty kharab seventy three arab seventy crore ninety five lakh fifty one thousand six hundred fifteen"
+      }
+    },
+    {
+      "name": "native integer 340282366920938463463374607431768211455",
+      "input": "340282366920938463463374607431768211455",
+      "inputType": "integer",
+      "expected": {
+        "ne": "चौँतिस महासिंघर दुई सिंघर बयासी शिशान्त छत्तिस महाअन्त उनन्सत्तरी अन्त बीस परार्ध त्रियान्नब्बे मध चौरासी जल्द त्रिसट्ठी अङ्क छयालीस उपाध तेत्तिस शंख चौहत्तर पद्म साठी नील चौहत्तर खरब एकत्तिस अरब छयहत्तर करोड बयासी लाख एघार हजार चार सय पचपन्न",
+        "en": "thirty four maha singhar two singhar eighty two shishant thirty six maha ant sixty nine ant twenty paraardha ninety three madh eighty four jald sixty three ank forty six udpadh thirty three shankha seventy four padma sixty neel seventy four kharab thirty one arab seventy six crore eighty two lakh eleven thousand four hundred fifty five"
+      }
+    },
+    {
+      "name": "native integer -5",
+      "input": "-5",
+      "inputType": "integer",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "native integer -170141183460469231731687303715884105728",
+      "input": "-170141183460469231731687303715884105728",
+      "inputType": "integer",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "native float 0",
+      "input": "0",
+      "inputType": "number",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "native float 1234",
+      "input": "1234",
+      "inputType": "number",
+      "expected": {
+        "ne": "एक हजार दुई सय चौँतिस",
+        "en": "one thousand two hundred thirty four"
+      }
+    },
+    {
+      "name": "native float 100000",
+      "input": "100000",
+      "inputType": "number",
+      "expected": {
+        "ne": "एक लाख",
+        "en": "one lakh"
+      }
+    },
+    {
+      "name": "native float 9007199254740991",
+      "input": "9007199254740991",
+      "inputType": "number",
+      "expected": {
+        "ne": "नौ पद्म एकहत्तर खरब उनान्सय अरब पच्चिस करोड सतचालीस लाख चालीस हजार नौ सय एकान्नब्बे",
+        "en": "nine padma seventy one kharab ninety nine arab twenty five crore forty seven lakh forty thousand nine hundred ninety one"
+      }
+    },
+    {
+      "name": "native float 123456789012345680000",
+      "input": "123456789012345680000",
+      "inputType": "number",
+      "expected": {
+        "ne": "बाह्र उपाध चौँतिस शंख छपन्न पद्म अठहत्तर नील नब्बे खरब बाह्र अरब चौँतिस करोड छपन्न लाख असी हजार",
+        "en": "twelve udpadh thirty four shankha fifty six padma seventy eight neel ninety kharab twelve arab thirty four crore fifty six lakh eighty thousand"
+      }
+    }
+  ]
+}

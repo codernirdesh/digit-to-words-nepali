@@ -36,8 +36,11 @@ A conversion input is one of:
 
 ### 2.1 Floats
 
-A float is converted to text using the shortest decimal representation that
-round-trips (JavaScript `String(n)`; Rust `Display`). Consequently `1.50`
+A float is converted to text with the fewest significant digits that
+round-trip; when two such digit strings are equally close to the exact binary
+value, the even one is chosen (ECMAScript `Number::toString`). For example the
+double nearest `93960372381843.62` is exactly `…843.625`, and is read as
+`…843.62`. Consequently `1.50`
 written as a float literal is the value `1.5`; use text to keep a trailing
 zero. `-0` is treated as `0`. `NaN`, `±Infinity` and negative values are
 `invalid_number`.
@@ -71,7 +74,8 @@ empty), and the exponent `e`. Define `digits = I ‖ F` and
   This mirrors the original JavaScript behaviour.)
 - If `p ≤ 0`: the integer part is `0` and the fraction is `"0"×(−p) ‖ digits`.
 - If `p ≥ len(digits)`: the integer part is `digits ‖ "0"×(p − len(digits))`
-  and there is **no** fraction (so `1.50e1` is the integer 15).
+  and there is **no** fraction (so `1.5e1` is the integer 15, while `1.50e1`
+  is `15.0`: the integer 15 with a one-digit fraction that rounds to zero).
 - Otherwise the integer part is `digits[0, p)` and the fraction `digits[p, …)`.
 
 The exponent may be arbitrarily long. Implementations MUST NOT materialise an

@@ -1,0 +1,344 @@
+{
+  "$schema": "../schema/fixtures.schema.json",
+  "description": "Currency formatting: default and custom currency words, paisa, combined and individual decimals, and prefix omission.",
+  "cases": [
+    {
+      "name": "currency whole amount",
+      "input": "100",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ एक सय",
+        "en": "Dollars one hundred"
+      }
+    },
+    {
+      "name": "currency zero amount",
+      "input": "0",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ शून्य",
+        "en": "Dollars zero"
+      }
+    },
+    {
+      "name": "currency 1.33",
+      "input": "1.33",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ एक पैसा तेत्तिस",
+        "en": "Dollars one cents thirty three"
+      }
+    },
+    {
+      "name": "currency 1.5 is fifty paisa",
+      "input": "1.5",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ एक पैसा पचास",
+        "en": "Dollars one cents fifty"
+      }
+    },
+    {
+      "name": "currency 1.05",
+      "input": "1.05",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ एक पैसा पाँच",
+        "en": "Dollars one cents five"
+      }
+    },
+    {
+      "name": "currency 1.50",
+      "input": "1.50",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ एक पैसा पचास",
+        "en": "Dollars one cents fifty"
+      }
+    },
+    {
+      "name": "currency 0.75",
+      "input": "0.75",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ शून्य पैसा पचहत्तर",
+        "en": "Dollars zero cents seventy five"
+      }
+    },
+    {
+      "name": "currency 0.009",
+      "input": "0.009",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ शून्य पैसा एक",
+        "en": "Dollars zero cents one"
+      }
+    },
+    {
+      "name": "currency 0.001",
+      "input": "0.001",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ शून्य",
+        "en": "Dollars zero"
+      }
+    },
+    {
+      "name": "currency rounds up to next rupee",
+      "input": "1.999",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ दुई",
+        "en": "Dollars two"
+      }
+    },
+    {
+      "name": "currency 2.575 exact rounding",
+      "input": "2.575",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ दुई पैसा अन्ठाउन्न",
+        "en": "Dollars two cents fifty eight"
+      }
+    },
+    {
+      "name": "currency large amount",
+      "input": "1756000000000.50",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ सत्र खरब छपन्न अरब पैसा पचास",
+        "en": "Dollars seventeen kharab fifty six arab cents fifty"
+      }
+    },
+    {
+      "name": "currency maximum amount",
+      "input": "99999999999999999999999999999999999999999.99",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ उनान्सय अदन्त सिंघर उनान्सय महासिंघर उनान्सय सिंघर उनान्सय शिशान्त उनान्सय महाअन्त उनान्सय अन्त उनान्सय परार्ध उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय पैसा उनान्सय",
+        "en": "Dollars ninety nine adanta singhar ninety nine maha singhar ninety nine singhar ninety nine shishant ninety nine maha ant ninety nine ant ninety nine paraardha ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine cents ninety nine"
+      }
+    },
+    {
+      "name": "currency custom currency",
+      "input": "1250.75",
+      "config": {
+        "isCurrency": true,
+        "currency": "रु."
+      },
+      "expected": {
+        "ne": "रु. एक हजार दुई सय पचास पैसा पचहत्तर",
+        "en": "रु. one thousand two hundred fifty cents seventy five"
+      }
+    },
+    {
+      "name": "currency custom paisa word",
+      "input": "1250.75",
+      "config": {
+        "isCurrency": true,
+        "currencyDecimalSuffix": "पै."
+      },
+      "expected": {
+        "ne": "रुपैयाँ एक हजार दुई सय पचास पै. पचहत्तर",
+        "en": "Dollars one thousand two hundred fifty पै. seventy five"
+      }
+    },
+    {
+      "name": "currency rupees and paisa in English",
+      "input": "1250.75",
+      "config": {
+        "isCurrency": true,
+        "currency": "Rupees",
+        "currencyDecimalSuffix": "paisa"
+      },
+      "expected": {
+        "ne": "Rupees एक हजार दुई सय पचास paisa पचहत्तर",
+        "en": "Rupees one thousand two hundred fifty paisa seventy five"
+      }
+    },
+    {
+      "name": "currency rupees and paisa 1.5",
+      "input": "1.5",
+      "config": {
+        "isCurrency": true,
+        "currency": "Rupees",
+        "currencyDecimalSuffix": "paisa"
+      },
+      "expected": {
+        "ne": "Rupees एक paisa पचास",
+        "en": "Rupees one paisa fifty"
+      }
+    },
+    {
+      "name": "currency empty currency omits prefix",
+      "input": "5.25",
+      "config": {
+        "isCurrency": true,
+        "currency": ""
+      },
+      "expected": {
+        "ne": "पाँच पैसा पच्चिस",
+        "en": "five cents twenty five"
+      }
+    },
+    {
+      "name": "currency whitespace currency omits prefix",
+      "input": "5.25",
+      "config": {
+        "isCurrency": true,
+        "currency": "   "
+      },
+      "expected": {
+        "ne": "पाँच पैसा पच्चिस",
+        "en": "five cents twenty five"
+      }
+    },
+    {
+      "name": "currency multi-word currency",
+      "input": "5",
+      "config": {
+        "isCurrency": true,
+        "currency": "Nepali   Rupees"
+      },
+      "expected": {
+        "ne": "Nepali Rupees पाँच",
+        "en": "Nepali Rupees five"
+      }
+    },
+    {
+      "name": "currency individual digits in currency",
+      "input": "12.34",
+      "config": {
+        "isCurrency": true,
+        "individualDecimalDigits": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ बाह्र पैसा तीन चार",
+        "en": "Dollars twelve cents three four"
+      }
+    },
+    {
+      "name": "currency individual digits in currency 1.5",
+      "input": "1.5",
+      "config": {
+        "isCurrency": true,
+        "individualDecimalDigits": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ एक पैसा पाँच",
+        "en": "Dollars one cents five"
+      }
+    },
+    {
+      "name": "currency individual padded currency",
+      "input": "1.5",
+      "config": {
+        "isCurrency": true,
+        "individualDecimalDigits": true,
+        "padDecimalDigits": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ एक पैसा पाँच शून्य",
+        "en": "Dollars one cents five zero"
+      }
+    },
+    {
+      "name": "currency currency without decimals",
+      "input": "12.34",
+      "config": {
+        "isCurrency": true,
+        "includeDecimal": false
+      },
+      "expected": {
+        "ne": "रुपैयाँ बाह्र",
+        "en": "Dollars twelve"
+      }
+    },
+    {
+      "name": "currency currency without decimals carries",
+      "input": "12.999",
+      "config": {
+        "isCurrency": true,
+        "includeDecimal": false
+      },
+      "expected": {
+        "ne": "रुपैयाँ तेह्र",
+        "en": "Dollars thirteen"
+      }
+    },
+    {
+      "name": "currency decimalSuffix ignored in currency",
+      "input": "3.5",
+      "config": {
+        "isCurrency": true,
+        "decimalSuffix": "DOT"
+      },
+      "expected": {
+        "ne": "रुपैयाँ तीन पैसा पचास",
+        "en": "Dollars three cents fifty"
+      }
+    },
+    {
+      "name": "currency currency float input",
+      "input": "99.99",
+      "inputType": "number",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ उनान्सय पैसा उनान्सय",
+        "en": "Dollars ninety nine cents ninety nine"
+      }
+    },
+    {
+      "name": "currency currency lang en via ne entry",
+      "input": "10.5",
+      "config": {
+        "isCurrency": true,
+        "lang": "en"
+      },
+      "expected": {
+        "ne": "Dollars ten cents fifty",
+        "en": "Dollars ten cents fifty"
+      }
+    },
+    {
+      "name": "currency currency lang ne via en entry",
+      "input": "10.5",
+      "config": {
+        "isCurrency": true,
+        "lang": "ne"
+      },
+      "expected": {
+        "ne": "रुपैयाँ दश पैसा पचास",
+        "en": "Dollars दश cents पचास"
+      }
+    }
+  ]
+}

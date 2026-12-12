@@ -1,0 +1,902 @@
+{
+  "$schema": "../schema/fixtures.schema.json",
+  "description": "Malformed, empty, negative, non-finite, whitespace and scientific-notation inputs, entry-point defaults, and isValidNumber.",
+  "cases": [
+    {
+      "name": "invalid \"\"",
+      "input": "",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \" \"",
+      "input": " ",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"-1\"",
+      "input": "-1",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"-0\"",
+      "input": "-0",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"+1\"",
+      "input": "+1",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"1.\"",
+      "input": "1.",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \".5\"",
+      "input": ".5",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"1..2\"",
+      "input": "1..2",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"1.2.3\"",
+      "input": "1.2.3",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"abc\"",
+      "input": "abc",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"12a\"",
+      "input": "12a",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"1,000\"",
+      "input": "1,000",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"1 000\"",
+      "input": "1 000",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"0x10\"",
+      "input": "0x10",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"१२\"",
+      "input": "१२",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"١٢\"",
+      "input": "١٢",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"1_000\"",
+      "input": "1_000",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"NaN\"",
+      "input": "NaN",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"Infinity\"",
+      "input": "Infinity",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"--1\"",
+      "input": "--1",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"1-\"",
+      "input": "1-",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid \"1\"",
+      "input": "1",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "trimmed \" 123 \"",
+      "input": " 123 ",
+      "expected": {
+        "ne": "एक सय तेइस",
+        "en": "one hundred twenty three"
+      }
+    },
+    {
+      "name": "trimmed \"\\t42\\n\"",
+      "input": "\t42\n",
+      "expected": {
+        "ne": "बयालिस",
+        "en": "forty two"
+      }
+    },
+    {
+      "name": "trimmed \" 7﻿\"",
+      "input": " 7﻿",
+      "expected": {
+        "ne": "सात",
+        "en": "seven"
+      }
+    },
+    {
+      "name": "trimmed \"　5　\"",
+      "input": "　5　",
+      "expected": {
+        "ne": "पाँच",
+        "en": "five"
+      }
+    },
+    {
+      "name": "scientific 1e3",
+      "input": "1e3",
+      "expected": {
+        "ne": "एक हजार",
+        "en": "one thousand"
+      }
+    },
+    {
+      "name": "scientific 1E3",
+      "input": "1E3",
+      "expected": {
+        "ne": "एक हजार",
+        "en": "one thousand"
+      }
+    },
+    {
+      "name": "scientific 1.5e3",
+      "input": "1.5e3",
+      "expected": {
+        "ne": "एक हजार पाँच सय",
+        "en": "one thousand five hundred"
+      }
+    },
+    {
+      "name": "scientific +1e3",
+      "input": "+1e3",
+      "expected": {
+        "ne": "एक हजार",
+        "en": "one thousand"
+      }
+    },
+    {
+      "name": "scientific 1e+3",
+      "input": "1e+3",
+      "expected": {
+        "ne": "एक हजार",
+        "en": "one thousand"
+      }
+    },
+    {
+      "name": "scientific 1e0003",
+      "input": "1e0003",
+      "expected": {
+        "ne": "एक हजार",
+        "en": "one thousand"
+      }
+    },
+    {
+      "name": "scientific 1e-3",
+      "input": "1e-3",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "scientific 5e-3",
+      "input": "5e-3",
+      "expected": {
+        "ne": "शून्य दशमलव शून्य एक",
+        "en": "zero point zero one"
+      }
+    },
+    {
+      "name": "scientific 4e-3",
+      "input": "4e-3",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "scientific 5e-1",
+      "input": "5e-1",
+      "expected": {
+        "ne": "शून्य दशमलव पाँच",
+        "en": "zero point five"
+      }
+    },
+    {
+      "name": "scientific 50e-1",
+      "input": "50e-1",
+      "expected": {
+        "ne": "पाँच",
+        "en": "five"
+      }
+    },
+    {
+      "name": "scientific 1.5e1",
+      "input": "1.5e1",
+      "expected": {
+        "ne": "पन्ध्र",
+        "en": "fifteen"
+      }
+    },
+    {
+      "name": "scientific 1.50e1",
+      "input": "1.50e1",
+      "expected": {
+        "ne": "पन्ध्र",
+        "en": "fifteen"
+      }
+    },
+    {
+      "name": "scientific 1.55e1",
+      "input": "1.55e1",
+      "expected": {
+        "ne": "पन्ध्र दशमलव पाँच",
+        "en": "fifteen point five"
+      }
+    },
+    {
+      "name": "scientific 0.0001e4",
+      "input": "0.0001e4",
+      "expected": {
+        "ne": "एक",
+        "en": "one"
+      }
+    },
+    {
+      "name": "scientific 1e20",
+      "input": "1e20",
+      "expected": {
+        "ne": "दश उपाध",
+        "en": "ten udpadh"
+      }
+    },
+    {
+      "name": "scientific 1e21",
+      "input": "1e21",
+      "expected": {
+        "ne": "एक अङ्क",
+        "en": "one ank"
+      }
+    },
+    {
+      "name": "scientific 1e40",
+      "input": "1e40",
+      "expected": {
+        "ne": "दश अदन्त सिंघर",
+        "en": "ten adanta singhar"
+      }
+    },
+    {
+      "name": "scientific 1e41",
+      "input": "1e41",
+      "expected": {
+        "ne": {
+          "error": "out_of_range"
+        },
+        "en": {
+          "error": "out_of_range"
+        }
+      }
+    },
+    {
+      "name": "scientific 9.9e40",
+      "input": "9.9e40",
+      "expected": {
+        "ne": "उनान्सय अदन्त सिंघर",
+        "en": "ninety nine adanta singhar"
+      }
+    },
+    {
+      "name": "scientific 0e0",
+      "input": "0e0",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "scientific 0e999999999",
+      "input": "0e999999999",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "scientific 1e999999999",
+      "input": "1e999999999",
+      "expected": {
+        "ne": {
+          "error": "out_of_range"
+        },
+        "en": {
+          "error": "out_of_range"
+        }
+      }
+    },
+    {
+      "name": "scientific 1e-999999999",
+      "input": "1e-999999999",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "scientific 1e99999999999999999999999999",
+      "input": "1e99999999999999999999999999",
+      "expected": {
+        "ne": {
+          "error": "out_of_range"
+        },
+        "en": {
+          "error": "out_of_range"
+        }
+      }
+    },
+    {
+      "name": "scientific 1e64",
+      "input": "1e64",
+      "expected": {
+        "ne": {
+          "error": "out_of_range"
+        },
+        "en": {
+          "error": "out_of_range"
+        }
+      }
+    },
+    {
+      "name": "scientific 1e65",
+      "input": "1e65",
+      "expected": {
+        "ne": {
+          "error": "out_of_range"
+        },
+        "en": {
+          "error": "out_of_range"
+        }
+      }
+    },
+    {
+      "name": "scientific 1e-64",
+      "input": "1e-64",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "scientific 1e-66",
+      "input": "1e-66",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "invalid scientific -1e3",
+      "input": "-1e3",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid scientific -0e0",
+      "input": "-0e0",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid scientific 1e",
+      "input": "1e",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid scientific e3",
+      "input": "e3",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid scientific 1.e3",
+      "input": "1.e3",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid scientific 1e3.5",
+      "input": "1e3.5",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid scientific 1e+-3",
+      "input": "1e+-3",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "invalid scientific 1e3e3",
+      "input": "1e3e3",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "native float NaN",
+      "input": "NaN",
+      "inputType": "number",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "native float Infinity",
+      "input": "Infinity",
+      "inputType": "number",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "native float -Infinity",
+      "input": "-Infinity",
+      "inputType": "number",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "native float -1",
+      "input": "-1",
+      "inputType": "number",
+      "expected": {
+        "ne": {
+          "error": "invalid_number"
+        },
+        "en": {
+          "error": "invalid_number"
+        }
+      }
+    },
+    {
+      "name": "native float -0",
+      "input": "-0",
+      "inputType": "number",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "native float 1e-7",
+      "input": "1e-7",
+      "inputType": "number",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "native float 1e21",
+      "input": "1e21",
+      "inputType": "number",
+      "expected": {
+        "ne": "एक अङ्क",
+        "en": "one ank"
+      }
+    },
+    {
+      "name": "native float 1e300",
+      "input": "1e300",
+      "inputType": "number",
+      "expected": {
+        "ne": {
+          "error": "out_of_range"
+        },
+        "en": {
+          "error": "out_of_range"
+        }
+      }
+    },
+    {
+      "name": "native float 9007199254740993",
+      "input": "9007199254740993",
+      "inputType": "number",
+      "expected": {
+        "ne": "नौ पद्म एकहत्तर खरब उनान्सय अरब पच्चिस करोड सतचालीस लाख चालीस हजार नौ सय बयान्नब्बे",
+        "en": "nine padma seventy one kharab ninety nine arab twenty five crore forty seven lakh forty thousand nine hundred ninety two"
+      }
+    },
+    {
+      "name": "native float 0.000001",
+      "input": "0.000001",
+      "inputType": "number",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "english entry keeps english defaults with lang ne",
+      "input": "1.5",
+      "config": {
+        "lang": "ne"
+      },
+      "expected": {
+        "ne": "एक दशमलव पाँच",
+        "en": "एक point पाँच"
+      }
+    },
+    {
+      "name": "nepali entry uses english defaults with lang en",
+      "input": "1.5",
+      "config": {
+        "lang": "en"
+      },
+      "expected": {
+        "ne": "one point five",
+        "en": "one point five"
+      }
+    },
+    {
+      "name": "english entry lang ne currency",
+      "input": "2.5",
+      "config": {
+        "lang": "ne",
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ दुई पैसा पचास",
+        "en": "Dollars दुई cents पचास"
+      }
+    },
+    {
+      "name": "isValidNumber \"1234\"",
+      "function": "isValidNumber",
+      "input": "1234",
+      "expected": true
+    },
+    {
+      "name": "isValidNumber \"1e50\"",
+      "function": "isValidNumber",
+      "input": "1e50",
+      "expected": true
+    },
+    {
+      "name": "isValidNumber \"1.5\"",
+      "function": "isValidNumber",
+      "input": "1.5",
+      "expected": true
+    },
+    {
+      "name": "isValidNumber \"007\"",
+      "function": "isValidNumber",
+      "input": "007",
+      "expected": true
+    },
+    {
+      "name": "isValidNumber \"\"",
+      "function": "isValidNumber",
+      "input": "",
+      "expected": false
+    },
+    {
+      "name": "isValidNumber \"-1\"",
+      "function": "isValidNumber",
+      "input": "-1",
+      "expected": false
+    },
+    {
+      "name": "isValidNumber \"1.\"",
+      "function": "isValidNumber",
+      "input": "1.",
+      "expected": false
+    },
+    {
+      "name": "isValidNumber \"१२\"",
+      "function": "isValidNumber",
+      "input": "१२",
+      "expected": false
+    },
+    {
+      "name": "isValidNumber \"1e999999999\"",
+      "function": "isValidNumber",
+      "input": "1e999999999",
+      "expected": true
+    },
+    {
+      "name": "isValidNumber \"+1e3\"",
+      "function": "isValidNumber",
+      "input": "+1e3",
+      "expected": true
+    },
+    {
+      "name": "isValidNumber \"+1\"",
+      "function": "isValidNumber",
+      "input": "+1",
+      "expected": false
+    },
+    {
+      "name": "isValidNumber \"NaN\" as number",
+      "function": "isValidNumber",
+      "input": "NaN",
+      "inputType": "number",
+      "expected": false
+    },
+    {
+      "name": "isValidNumber \"Infinity\" as number",
+      "function": "isValidNumber",
+      "input": "Infinity",
+      "inputType": "number",
+      "expected": false
+    },
+    {
+      "name": "isValidNumber \"-1\" as number",
+      "function": "isValidNumber",
+      "input": "-1",
+      "inputType": "number",
+      "expected": false
+    },
+    {
+      "name": "isValidNumber \"1.5\" as number",
+      "function": "isValidNumber",
+      "input": "1.5",
+      "inputType": "number",
+      "expected": true
+    },
+    {
+      "name": "isValidNumber \"-5\" as integer",
+      "function": "isValidNumber",
+      "input": "-5",
+      "inputType": "integer",
+      "expected": false
+    },
+    {
+      "name": "isValidNumber \"5\" as integer",
+      "function": "isValidNumber",
+      "input": "5",
+      "inputType": "integer",
+      "expected": true
+    }
+  ]
+}
