@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "digits.schema.json",
+  "title": "Unicode digit mapping",
+  "type": "object",
+  "required": ["digits"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "digits": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["ascii", "nepali", "codepoint"],
+        "additionalProperties": false,
+        "properties": {
+          "ascii": { "type": "string", "pattern": "^[0-9]$" },
+          "nepali": { "type": "string", "pattern": "^[०-९]$" },
+          "codepoint": { "type": "string", "pattern": "^U\\+096[6-9A-F]$" }
+        }
+      }
+    }
+  }
+}

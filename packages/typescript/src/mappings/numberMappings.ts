@@ -5,6 +5,7 @@ import { WordMapping } from '../types/mappingTypes';
  * Maps numbers 0-99 to their English and Nepali word representations.
  */
 export const BASE_NUMBERS = new Map<number, WordMapping>([
+  // @generated-begin numbers — from shared/mappings; edit there and run `node scripts/generate-mappings.mjs`
   [0, { en: 'zero', ne: 'शून्य' }],
   [1, { en: 'one', ne: 'एक' }],
   [2, { en: 'two', ne: 'दुई' }],
@@ -105,6 +106,7 @@ export const BASE_NUMBERS = new Map<number, WordMapping>([
   [97, { en: 'ninety seven', ne: 'सन्तान्नब्बे' }],
   [98, { en: 'ninety eight', ne: 'अन्ठान्नब्बे' }],
   [99, { en: 'ninety nine', ne: 'उनान्सय' }]
+  // @generated-end numbers
 ]);
 
 /**

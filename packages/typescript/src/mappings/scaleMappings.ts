@@ -5,6 +5,7 @@ import { NumberScale } from '../types/mappingTypes';
  * Maps scale names to their BigInt values for Nepali/Indian number system.
  */
 const SCALE_VALUES = {
+  // @generated-begin scale-values — from shared/mappings; edit there and run `node scripts/generate-mappings.mjs`
   ADANTA_SINGHAR: 10n ** 39n,
   MAHA_SINGHAR: 10n ** 37n,
   SINGHAR: 10n ** 35n,
@@ -25,6 +26,7 @@ const SCALE_VALUES = {
   LAKH: 10n ** 5n,
   THOUSAND: 10n ** 3n,
   HUNDRED: 10n ** 2n,
+  // @generated-end scale-values
 } as const;
 
 /**
@@ -32,59 +34,28 @@ const SCALE_VALUES = {
  * List of all supported number scales, sorted descending by value.
  */
 export const baseScaleMappings: NumberScale[] = [
-  {
-    value: SCALE_VALUES.ADANTA_SINGHAR,
-    names: { en: 'adanta singhar', ne: 'अदन्त सिंघर' }
-  },
-  {
-    value: SCALE_VALUES.MAHA_SINGHAR,
-    names: { en: 'maha singhar', ne: 'महासिंघर' }
-  },
-  { 
-    value: SCALE_VALUES.SINGHAR,
-    names: { en: 'singhar', ne: 'सिंघर' }
-  },
-  { 
-    value: SCALE_VALUES.SHISHANT,
-    names: { en: 'shishant', ne: 'शिशान्त' }
-  },
-  { 
-    value: SCALE_VALUES.MAHA_ANT,
-    names: { en: 'maha ant', ne: 'महाअन्त' }
-  },
-  { 
-    value: SCALE_VALUES.ANT,
-    names: { en: 'ant', ne: 'अन्त' }
-  },
-  { 
-    value: SCALE_VALUES.PARAARDHA,
-    names: { en: 'paraardha', ne: 'परार्ध' }
-  },
-  { 
-    value: SCALE_VALUES.MADH,
-    names: { en: 'madh', ne: 'मध' }
-  },
-  { 
-    value: SCALE_VALUES.JALD,
-    names: { en: 'jald', ne: 'जल्द' }
-  },
-  { 
-    value: SCALE_VALUES.ANK,
-    names: { en: 'ank', ne: 'अङ्क' }
-  },
-  { 
-    value: SCALE_VALUES.UDPADH,
-    names: { en: 'udpadh', ne: 'उपाध' }
-  },
-  { value: SCALE_VALUES.SHANKHA, names: { en: 'shankha', ne: 'शंख' }},
-  { value: SCALE_VALUES.PADMA, names: { en: 'padma', ne: 'पद्म' }},
-  { value: SCALE_VALUES.NEEL, names: { en: 'neel', ne: 'नील' }},
-  { value: SCALE_VALUES.KHARAB, names: { en: 'kharab', ne: 'खरब' }},
-  { value: SCALE_VALUES.ARAB, names: { en: 'arab', ne: 'अरब' }},
-  { value: SCALE_VALUES.CRORE, names: { en: 'crore', ne: 'करोड' }},
-  { value: SCALE_VALUES.LAKH, names: { en: 'lakh', ne: 'लाख' }},
-  { value: SCALE_VALUES.THOUSAND, names: { en: 'thousand', ne: 'हजार' }},
-  { value: SCALE_VALUES.HUNDRED, names: { en: 'hundred', ne: 'सय' }}
+  // @generated-begin scale-mappings — from shared/mappings; edit there and run `node scripts/generate-mappings.mjs`
+  { value: SCALE_VALUES.ADANTA_SINGHAR, names: { en: 'adanta singhar', ne: 'अदन्त सिंघर' } },
+  { value: SCALE_VALUES.MAHA_SINGHAR, names: { en: 'maha singhar', ne: 'महासिंघर' } },
+  { value: SCALE_VALUES.SINGHAR, names: { en: 'singhar', ne: 'सिंघर' } },
+  { value: SCALE_VALUES.SHISHANT, names: { en: 'shishant', ne: 'शिशान्त' } },
+  { value: SCALE_VALUES.MAHA_ANT, names: { en: 'maha ant', ne: 'महाअन्त' } },
+  { value: SCALE_VALUES.ANT, names: { en: 'ant', ne: 'अन्त' } },
+  { value: SCALE_VALUES.PARAARDHA, names: { en: 'paraardha', ne: 'परार्ध' } },
+  { value: SCALE_VALUES.MADH, names: { en: 'madh', ne: 'मध' } },
+  { value: SCALE_VALUES.JALD, names: { en: 'jald', ne: 'जल्द' } },
+  { value: SCALE_VALUES.ANK, names: { en: 'ank', ne: 'अङ्क' } },
+  { value: SCALE_VALUES.UDPADH, names: { en: 'udpadh', ne: 'उपाध' } },
+  { value: SCALE_VALUES.SHANKHA, names: { en: 'shankha', ne: 'शंख' } },
+  { value: SCALE_VALUES.PADMA, names: { en: 'padma', ne: 'पद्म' } },
+  { value: SCALE_VALUES.NEEL, names: { en: 'neel', ne: 'नील' } },
+  { value: SCALE_VALUES.KHARAB, names: { en: 'kharab', ne: 'खरब' } },
+  { value: SCALE_VALUES.ARAB, names: { en: 'arab', ne: 'अरब' } },
+  { value: SCALE_VALUES.CRORE, names: { en: 'crore', ne: 'करोड' } },
+  { value: SCALE_VALUES.LAKH, names: { en: 'lakh', ne: 'लाख' } },
+  { value: SCALE_VALUES.THOUSAND, names: { en: 'thousand', ne: 'हजार' } },
+  { value: SCALE_VALUES.HUNDRED, names: { en: 'hundred', ne: 'सय' } }
+  // @generated-end scale-mappings
 
 // Ensure correct descending order for BigInt values
 ].sort((a, b) => {

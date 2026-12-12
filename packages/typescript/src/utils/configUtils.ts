@@ -4,6 +4,7 @@ import { ConverterConfig, Language, LanguageConfig } from '../types/converterTyp
  * Per-language defaults for currency and decimal wording.
  */
 export const LANGUAGE_DEFAULTS: Record<Language, LanguageConfig> = {
+  // @generated-begin language-defaults — from shared/mappings; edit there and run `node scripts/generate-mappings.mjs`
   ne: {
     currency: 'रुपैयाँ',
     decimalSuffix: 'दशमलव',
@@ -14,6 +15,7 @@ export const LANGUAGE_DEFAULTS: Record<Language, LanguageConfig> = {
     decimalSuffix: 'point',
     currencyDecimalSuffix: 'cents'
   }
+  // @generated-end language-defaults
 };
 
 /**

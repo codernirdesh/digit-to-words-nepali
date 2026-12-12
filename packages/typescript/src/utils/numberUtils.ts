@@ -2,8 +2,10 @@
  * Maps English digits to Nepali unicode digits.
  */
 export const digitMap = {
+  // @generated-begin digits — from shared/mappings; edit there and run `node scripts/generate-mappings.mjs`
   '0': '०', '1': '१', '2': '२', '3': '३', '4': '४',
   '5': '५', '6': '६', '7': '७', '8': '८', '9': '९'
+  // @generated-end digits
 } as const;
 
 type EnglishDigit = keyof typeof digitMap;

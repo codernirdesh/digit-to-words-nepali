@@ -1,0 +1,506 @@
+{
+  "$schema": "../schema/numbers.schema.json",
+  "description": "Canonical number words for 0-99. Every implementation must use exactly these strings.",
+  "numbers": [
+    {
+      "value": 0,
+      "en": "zero",
+      "ne": "शून्य"
+    },
+    {
+      "value": 1,
+      "en": "one",
+      "ne": "एक"
+    },
+    {
+      "value": 2,
+      "en": "two",
+      "ne": "दुई"
+    },
+    {
+      "value": 3,
+      "en": "three",
+      "ne": "तीन"
+    },
+    {
+      "value": 4,
+      "en": "four",
+      "ne": "चार"
+    },
+    {
+      "value": 5,
+      "en": "five",
+      "ne": "पाँच"
+    },
+    {
+      "value": 6,
+      "en": "six",
+      "ne": "छ"
+    },
+    {
+      "value": 7,
+      "en": "seven",
+      "ne": "सात"
+    },
+    {
+      "value": 8,
+      "en": "eight",
+      "ne": "आठ"
+    },
+    {
+      "value": 9,
+      "en": "nine",
+      "ne": "नौ"
+    },
+    {
+      "value": 10,
+      "en": "ten",
+      "ne": "दश"
+    },
+    {
+      "value": 11,
+      "en": "eleven",
+      "ne": "एघार"
+    },
+    {
+      "value": 12,
+      "en": "twelve",
+      "ne": "बाह्र"
+    },
+    {
+      "value": 13,
+      "en": "thirteen",
+      "ne": "तेह्र"
+    },
+    {
+      "value": 14,
+      "en": "fourteen",
+      "ne": "चौध"
+    },
+    {
+      "value": 15,
+      "en": "fifteen",
+      "ne": "पन्ध्र"
+    },
+    {
+      "value": 16,
+      "en": "sixteen",
+      "ne": "सोह्र"
+    },
+    {
+      "value": 17,
+      "en": "seventeen",
+      "ne": "सत्र"
+    },
+    {
+      "value": 18,
+      "en": "eighteen",
+      "ne": "अठार"
+    },
+    {
+      "value": 19,
+      "en": "nineteen",
+      "ne": "उन्नाइस"
+    },
+    {
+      "value": 20,
+      "en": "twenty",
+      "ne": "बीस"
+    },
+    {
+      "value": 21,
+      "en": "twenty one",
+      "ne": "एक्काइस"
+    },
+    {
+      "value": 22,
+      "en": "twenty two",
+      "ne": "बाइस"
+    },
+    {
+      "value": 23,
+      "en": "twenty three",
+      "ne": "तेइस"
+    },
+    {
+      "value": 24,
+      "en": "twenty four",
+      "ne": "चौबिस"
+    },
+    {
+      "value": 25,
+      "en": "twenty five",
+      "ne": "पच्चिस"
+    },
+    {
+      "value": 26,
+      "en": "twenty six",
+      "ne": "छब्बिस"
+    },
+    {
+      "value": 27,
+      "en": "twenty seven",
+      "ne": "सत्ताइस"
+    },
+    {
+      "value": 28,
+      "en": "twenty eight",
+      "ne": "अठ्ठाइस"
+    },
+    {
+      "value": 29,
+      "en": "twenty nine",
+      "ne": "उनन्तिस"
+    },
+    {
+      "value": 30,
+      "en": "thirty",
+      "ne": "तीस"
+    },
+    {
+      "value": 31,
+      "en": "thirty one",
+      "ne": "एकत्तिस"
+    },
+    {
+      "value": 32,
+      "en": "thirty two",
+      "ne": "बत्तिस"
+    },
+    {
+      "value": 33,
+      "en": "thirty three",
+      "ne": "तेत्तिस"
+    },
+    {
+      "value": 34,
+      "en": "thirty four",
+      "ne": "चौँतिस"
+    },
+    {
+      "value": 35,
+      "en": "thirty five",
+      "ne": "पैँतिस"
+    },
+    {
+      "value": 36,
+      "en": "thirty six",
+      "ne": "छत्तिस"
+    },
+    {
+      "value": 37,
+      "en": "thirty seven",
+      "ne": "सैँतिस"
+    },
+    {
+      "value": 38,
+      "en": "thirty eight",
+      "ne": "अठतिस"
+    },
+    {
+      "value": 39,
+      "en": "thirty nine",
+      "ne": "उनन्चालीस"
+    },
+    {
+      "value": 40,
+      "en": "forty",
+      "ne": "चालीस"
+    },
+    {
+      "value": 41,
+      "en": "forty one",
+      "ne": "एकचालीस"
+    },
+    {
+      "value": 42,
+      "en": "forty two",
+      "ne": "बयालिस"
+    },
+    {
+      "value": 43,
+      "en": "forty three",
+      "ne": "त्रिचालीस"
+    },
+    {
+      "value": 44,
+      "en": "forty four",
+      "ne": "चवालीस"
+    },
+    {
+      "value": 45,
+      "en": "forty five",
+      "ne": "पैँतालीस"
+    },
+    {
+      "value": 46,
+      "en": "forty six",
+      "ne": "छयालीस"
+    },
+    {
+      "value": 47,
+      "en": "forty seven",
+      "ne": "सतचालीस"
+    },
+    {
+      "value": 48,
+      "en": "forty eight",
+      "ne": "अठचालीस"
+    },
+    {
+      "value": 49,
+      "en": "forty nine",
+      "ne": "उनन्चास"
+    },
+    {
+      "value": 50,
+      "en": "fifty",
+      "ne": "पचास"
+    },
+    {
+      "value": 51,
+      "en": "fifty one",
+      "ne": "एकाउन्न"
+    },
+    {
+      "value": 52,
+      "en": "fifty two",
+      "ne": "बाउन्न"
+    },
+    {
+      "value": 53,
+      "en": "fifty three",
+      "ne": "त्रिपन्न"
+    },
+    {
+      "value": 54,
+      "en": "fifty four",
+      "ne": "चवन्न"
+    },
+    {
+      "value": 55,
+      "en": "fifty five",
+      "ne": "पचपन्न"
+    },
+    {
+      "value": 56,
+      "en": "fifty six",
+      "ne": "छपन्न"
+    },
+    {
+      "value": 57,
+      "en": "fifty seven",
+      "ne": "सन्ताउन्न"
+    },
+    {
+      "value": 58,
+      "en": "fifty eight",
+      "ne": "अन्ठाउन्न"
+    },
+    {
+      "value": 59,
+      "en": "fifty nine",
+      "ne": "उनन्साठी"
+    },
+    {
+      "value": 60,
+      "en": "sixty",
+      "ne": "साठी"
+    },
+    {
+      "value": 61,
+      "en": "sixty one",
+      "ne": "एकसट्ठी"
+    },
+    {
+      "value": 62,
+      "en": "sixty two",
+      "ne": "बयसट्ठी"
+    },
+    {
+      "value": 63,
+      "en": "sixty three",
+      "ne": "त्रिसट्ठी"
+    },
+    {
+      "value": 64,
+      "en": "sixty four",
+      "ne": "चौंसट्ठी"
+    },
+    {
+      "value": 65,
+      "en": "sixty five",
+      "ne": "पैंसट्ठी"
+    },
+    {
+      "value": 66,
+      "en": "sixty six",
+      "ne": "छयसट्ठी"
+    },
+    {
+      "value": 67,
+      "en": "sixty seven",
+      "ne": "सतसट्ठी"
+    },
+    {
+      "value": 68,
+      "en": "sixty eight",
+      "ne": "अठसट्ठी"
+    },
+    {
+      "value": 69,
+      "en": "sixty nine",
+      "ne": "उनन्सत्तरी"
+    },
+    {
+      "value": 70,
+      "en": "seventy",
+      "ne": "सत्तरी"
+    },
+    {
+      "value": 71,
+      "en": "seventy one",
+      "ne": "एकहत्तर"
+    },
+    {
+      "value": 72,
+      "en": "seventy two",
+      "ne": "बहत्तर"
+    },
+    {
+      "value": 73,
+      "en": "seventy three",
+      "ne": "त्रिहत्तर"
+    },
+    {
+      "value": 74,
+      "en": "seventy four",
+      "ne": "चौहत्तर"
+    },
+    {
+      "value": 75,
+      "en": "seventy five",
+      "ne": "पचहत्तर"
+    },
+    {
+      "value": 76,
+      "en": "seventy six",
+      "ne": "छयहत्तर"
+    },
+    {
+      "value": 77,
+      "en": "seventy seven",
+      "ne": "सतहत्तर"
+    },
+    {
+      "value": 78,
+      "en": "seventy eight",
+      "ne": "अठहत्तर"
+    },
+    {
+      "value": 79,
+      "en": "seventy nine",
+      "ne": "उनासी"
+    },
+    {
+      "value": 80,
+      "en": "eighty",
+      "ne": "असी"
+    },
+    {
+      "value": 81,
+      "en": "eighty one",
+      "ne": "एकासी"
+    },
+    {
+      "value": 82,
+      "en": "eighty two",
+      "ne": "बयासी"
+    },
+    {
+      "value": 83,
+      "en": "eighty three",
+      "ne": "त्रियासी"
+    },
+    {
+      "value": 84,
+      "en": "eighty four",
+      "ne": "चौरासी"
+    },
+    {
+      "value": 85,
+      "en": "eighty five",
+      "ne": "पचासी"
+    },
+    {
+      "value": 86,
+      "en": "eighty six",
+      "ne": "छयासी"
+    },
+    {
+      "value": 87,
+      "en": "eighty seven",
+      "ne": "सतासी"
+    },
+    {
+      "value": 88,
+      "en": "eighty eight",
+      "ne": "अठासी"
+    },
+    {
+      "value": 89,
+      "en": "eighty nine",
+      "ne": "उनान्नब्बे"
+    },
+    {
+      "value": 90,
+      "en": "ninety",
+      "ne": "नब्बे"
+    },
+    {
+      "value": 91,
+      "en": "ninety one",
+      "ne": "एकान्नब्बे"
+    },
+    {
+      "value": 92,
+      "en": "ninety two",
+      "ne": "बयान्नब्बे"
+    },
+    {
+      "value": 93,
+      "en": "ninety three",
+      "ne": "त्रियान्नब्बे"
+    },
+    {
+      "value": 94,
+      "en": "ninety four",
+      "ne": "चौरान्नब्बे"
+    },
+    {
+      "value": 95,
+      "en": "ninety five",
+      "ne": "पन्चान्नब्बे"
+    },
+    {
+      "value": 96,
+      "en": "ninety six",
+      "ne": "छयान्नब्बे"
+    },
+    {
+      "value": 97,
+      "en": "ninety seven",
+      "ne": "सन्तान्नब्बे"
+    },
+    {
+      "value": 98,
+      "en": "ninety eight",
+      "ne": "अन्ठान्नब्बे"
+    },
+    {
+      "value": 99,
+      "en": "ninety nine",
+      "ne": "उनान्सय"
+    }
+  ]
+}

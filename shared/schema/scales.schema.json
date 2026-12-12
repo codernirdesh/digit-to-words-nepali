@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scales.schema.json",
+  "title": "Number scales",
+  "type": "object",
+  "required": ["scales"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "scales": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["key", "exponent", "value", "en", "ne"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string", "pattern": "^[A-Z][A-Z_]*$" },
+          "exponent": { "type": "integer", "minimum": 2 },
+          "value": { "type": "string", "pattern": "^10+$" },
+          "en": { "type": "string", "minLength": 1 },
+          "ne": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rules.schema.json",
+  "title": "Conversion rules",
+  "type": "object",
+  "required": ["maxSupportedInteger", "maxSupportedDigits", "decimal", "errors"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "maxSupportedInteger": { "type": "string", "pattern": "^9+$" },
+    "maxSupportedDigits": { "type": "integer", "minimum": 1 },
+    "decimal": {
+      "type": "object",
+      "required": ["places", "rounding", "roundingDigits", "zeroDecimalOmitted"],
+      "additionalProperties": false,
+      "properties": {
+        "places": { "const": 2 },
+        "rounding": { "const": "half-up" },
+        "roundingDigits": { "const": 3 },
+        "zeroDecimalOmitted": { "const": true }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "pattern": "^[a-z_]+$" },
+          "message": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}
