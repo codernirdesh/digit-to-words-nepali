@@ -10,7 +10,15 @@ import { SCALE_VALUES } from '../mappings/scaleMappings';
  */
 export const MAX_SUPPORTED_INTEGER = SCALE_VALUES.ADANTA_SINGHAR * 100n - 1n;
 
-const MAX_SUPPORTED_DESCRIPTION = `10^${MAX_SUPPORTED_INTEGER.toString().length} - 1`;
+const MAX_SUPPORTED_DIGITS = MAX_SUPPORTED_INTEGER.toString().length;
+const MAX_SUPPORTED_DESCRIPTION = `10^${MAX_SUPPORTED_DIGITS} - 1`;
+
+/**
+ * Largest exponent shift {@link toPlainNumericString} expands literally.
+ * Comfortably above both the 41 supported integer digits and the 3 decimal
+ * digits that rounding reads, so clamping beyond it never changes a result.
+ */
+const MAX_EXPANSION = 64;
 
 /**
  * Expands JavaScript exponential notation into a plain decimal string.
@@ -18,6 +26,17 @@ const MAX_SUPPORTED_DESCRIPTION = `10^${MAX_SUPPORTED_INTEGER.toString().length}
  * `String(1e21)` yields `"1e+21"`, which `BigInt()` rejects. Numbers with a
  * magnitude at or above 1e21 (and below 1e-6) always stringify this way, so
  * every numeric input is normalized before it is parsed.
+ *
+ * The expansion is bounded so that a short input such as `"1e400000000"`
+ * cannot allocate a huge string. Only two things about the result matter to
+ * the converters — whether the integer part fits the scale table, and the
+ * first three decimal digits — so once a shift exceeds
+ * {@link MAX_EXPANSION} positions:
+ * - an integer part is returned as `10^41`, the smallest out-of-range value
+ *   (or `0` when every digit is zero);
+ * - a fraction is returned as `0.000`, which rounds to zero just as the
+ *   original would.
+ * Shifts up to that bound expand exactly as before.
  *
  * Non-exponential input is returned trimmed and otherwise untouched.
  */
@@ -27,15 +46,30 @@ export function toPlainNumericString(value: number | string): string {
   const match = /^([+-]?)(\d+)(?:\.(\d+))?[eE]([+-]?\d+)$/.exec(str);
   if (!match) return str;
 
-  const [, sign, intDigits, fracDigits = '', exponent] = match;
+  const [, sign, intDigits, fracDigits = '', exponentText] = match;
   const digits = intDigits + fracDigits;
-  const pointPosition = intDigits.length + parseInt(exponent, 10);
+
+  // Exponents beyond ±1e15 behave identically to ±1e15 (both are far outside
+  // every bound below) and stay exact as JavaScript numbers.
+  const exponentDigits = exponentText.replace(/^[+-]/, '').replace(/^0+(?=\d)/, '');
+  const exponent = exponentDigits.length > 15
+    ? (exponentText.startsWith('-') ? -1e15 : 1e15)
+    : parseInt(exponentText, 10);
+  const pointPosition = intDigits.length + exponent;
 
   let expanded: string;
   if (pointPosition <= 0) {
-    expanded = `0.${'0'.repeat(-pointPosition)}${digits}`;
+    expanded = -pointPosition > MAX_EXPANSION
+      ? '0.000'
+      : `0.${'0'.repeat(-pointPosition)}${digits}`;
   } else if (pointPosition >= digits.length) {
-    expanded = digits + '0'.repeat(pointPosition - digits.length);
+    const zeros = pointPosition - digits.length;
+    if (zeros > MAX_EXPANSION) {
+      // Any non-zero digit followed by this many zeros is out of range.
+      expanded = /[1-9]/.test(digits) ? `1${'0'.repeat(MAX_SUPPORTED_DIGITS)}` : '0';
+    } else {
+      expanded = digits + '0'.repeat(zeros);
+    }
   } else {
     expanded = `${digits.slice(0, pointPosition)}.${digits.slice(pointPosition)}`;
   }
@@ -78,6 +112,21 @@ export function assertWithinSupportedRange(integer: bigint): void {
 }
 
 /**
+ * Parses the integer digits, without handing an over-long string to `BigInt`
+ * (whose parsing cost grows faster than linearly). Anything with more
+ * significant digits than the supported maximum is out of range regardless of
+ * its exact value, so it is returned as `10^41`.
+ */
+function parseIntegerPart(intPart: string): bigint {
+  const firstSignificant = intPart.search(/[1-9]/);
+  if (firstSignificant === -1) return 0n;
+  if (intPart.length - firstSignificant > MAX_SUPPORTED_DIGITS) {
+    return MAX_SUPPORTED_INTEGER + 1n;
+  }
+  return BigInt(intPart);
+}
+
+/**
  * Splits a number into integer and decimal parts with proper rounding.
  * Decimals are rounded half-up to 2 places using exact decimal arithmetic; a
  * decimal that rounds up to 1.00 carries into the integer part (e.g. 1.999 -> 2).
@@ -95,7 +144,7 @@ export function splitNumber(num: number | string | bigint): {
 
   const str = toPlainNumericString(num);
   const [intPart, decPart] = str.split('.');
-  const integer = BigInt(intPart);
+  const integer = parseIntegerPart(intPart);
 
   // If no decimal part, return only integer
   if (!decPart) return { integer };

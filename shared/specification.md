@@ -74,8 +74,8 @@ empty), and the exponent `e`. Define `digits = I ‖ F` and
   and there is **no** fraction (so `1.50e1` is the integer 15).
 - Otherwise the integer part is `digits[0, p)` and the fraction `digits[p, …)`.
 
-The exponent may be arbitrarily long. Implementations MUST NOT materialise
-the expansion: the result depends only on the count of significant integer
+The exponent may be arbitrarily long. Implementations MUST NOT materialise an
+unbounded expansion: the result depends only on the count of significant integer
 digits and on the first three fraction digits, so an input such as
 `"1e999999999"` MUST be rejected as `out_of_range` in constant memory, and
 `"1e-999999999"` MUST evaluate to zero.

@@ -12,6 +12,7 @@ import {
 } from "../src/utils/numberUtils";
 import { formatWords } from "../src/utils/formatUtils";
 import { resolveConfig } from "../src/utils/configUtils";
+import { digitToNepaliWords } from "../src/converters/nepaliConverter";
 
 describe("toPlainNumericString", () => {
   const cases: [number | string, string][] = [
@@ -31,6 +32,42 @@ describe("toPlainNumericString", () => {
     it(`expands ${String(input)} to "${expected}"`, () => {
       expect(toPlainNumericString(input)).toBe(expected);
     });
+  });
+});
+
+describe("toPlainNumericString with extreme exponents", () => {
+  const TEN_POW_41 = "1" + "0".repeat(41);
+
+  it("does not materialise huge positive exponents", () => {
+    expect(toPlainNumericString("1e400000000")).toBe(TEN_POW_41);
+    expect(toPlainNumericString("1e" + "9".repeat(400))).toBe(TEN_POW_41);
+    expect(toPlainNumericString("0e999999999")).toBe("0");
+    expect(toPlainNumericString("0.000e999999999")).toBe("0");
+  });
+
+  it("does not materialise huge negative exponents", () => {
+    expect(toPlainNumericString("1e-999999999")).toBe("0.000");
+    expect(toPlainNumericString("5e-" + "9".repeat(400))).toBe("0.000");
+  });
+
+  it("still expands exponents near the supported range exactly", () => {
+    expect(toPlainNumericString("1e40")).toBe("1" + "0".repeat(40));
+    expect(toPlainNumericString("1e42")).toBe("1" + "0".repeat(42));
+    expect(toPlainNumericString("5e-3")).toBe("0.005");
+    expect(toPlainNumericString("5e-4")).toBe("0.0005");
+    expect(toPlainNumericString("1e64")).toBe("1" + "0".repeat(64));
+    expect(toPlainNumericString("1e65")).toBe(TEN_POW_41);
+    expect(toPlainNumericString("1e-64")).toBe("0." + "0".repeat(63) + "1");
+    expect(toPlainNumericString("1e-66")).toBe("0.000");
+  });
+
+  it("keeps the converters' results for extreme exponents", () => {
+    expect(() => digitToNepaliWords("1e400000000")).toThrow("Input exceeds maximum supported value");
+    expect(() => digitToNepaliWords("1e999999999")).toThrow("Input exceeds maximum supported value");
+    expect(digitToNepaliWords("0e999999999")).toBe("शून्य");
+    expect(digitToNepaliWords("1e-999999999")).toBe("शून्य");
+    expect(() => digitToNepaliWords("-1e999999999")).toThrow("Input must contain only valid digits");
+    expect(isValidNumber("1e999999999")).toBe(true);
   });
 });
 
@@ -106,6 +143,12 @@ describe("splitNumber", () => {
 
   it("carries a decimal rounding up to 1.00 into the integer", () => {
     expect(splitNumber(1.999)).toEqual({ integer: 2n });
+  });
+
+  it("caps over-long integer parts instead of parsing them in full", () => {
+    expect(splitNumber("9".repeat(100000))).toEqual({ integer: MAX_SUPPORTED_INTEGER + 1n });
+    expect(splitNumber("0".repeat(100000) + "12.5")).toEqual({ integer: 12n, decimal: "50", decimalDigits: 1 });
+    expect(splitNumber("0".repeat(1000))).toEqual({ integer: 0n });
   });
 
   it("handles exponential input", () => {

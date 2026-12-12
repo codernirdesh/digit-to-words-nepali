@@ -1,6 +1,7 @@
 ## [Unreleased]
 
 ### Fixed
+- **Bounded work for hostile input.** Scientific notation used to be expanded into a full string, so the 11-character input `"1e400000000"` allocated a ~400 MB string, and exponents past the engine's string limit were misreported as `Input must contain only valid digits`. Shifts beyond 64 places are now clamped to an equivalent short form, and integer parts longer than the supported 41 digits skip `BigInt` parsing. Such inputs now fail with `Input exceeds maximum supported value` (or convert to zero, e.g. `"1e-999999999"`) in milliseconds. A 5 MB string of digits is rejected in ~20 ms instead of ~1.5 s. Results for every input within 64 places are unchanged.
 - **Exact decimal rounding.** Decimals were rounded with `Math.round(Number("0.xyz") * 100)`, and binary floating point rounded four three-digit fractions down instead of half-up: `.145`, `.285`, `.565` and `.575`. `digitToNepaliWords(1.145)` returned `"एक दशमलव एक चार"` and now returns `"एक दशमलव एक पाँच"`; `2.575` as currency now reads `अन्ठाउन्न` (58) paisa instead of `सन्ताउन्न` (57). Rounding now uses integer arithmetic on the first three decimal digits, which is exactly half-up. All other inputs are unaffected.
 
 ## [1.0.2] - 2026-09-02
