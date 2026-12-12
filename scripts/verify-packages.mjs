@@ -76,7 +76,7 @@ console.log('npm consumer OK');
       'crate',
       files,
       ['Cargo.toml', 'Cargo.toml.orig', 'README.md', 'LICENSE', 'CHANGELOG.md', 'src/lib.rs', 'src/mappings.rs'],
-      [/^tests\//, /fixtures/, /parity/, /shared\//, /^target\//],
+      [/^tests\/(fixtures|support)/, /fixtures/, /parity/, /shared\//, /^target\//],
     );
     // Builds the packaged sources in isolation, exactly as crates.io would.
     run('cargo', ['package', '--allow-dirty', '--target-dir', target], crateDir);

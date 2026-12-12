@@ -12,13 +12,14 @@ documentation = "https://docs.rs/digit-to-words-nepali"
 readme = "README.md"
 keywords = ["nepali", "numbers", "currency", "unicode", "localization"]
 categories = ["localization", "text-processing"]
-# Only what a consumer needs. Tests and the parity tool read ../../shared,
+# Only what a consumer needs. The fixture test and the parity tool read ../../shared,
 # which does not exist outside this repository.
 include = [
     "/src/**/*.rs",
     "/examples/basic.rs",
     "/examples/currency.rs",
     "/benches/conversion.rs",
+    "/tests/api.rs",
     "/Cargo.toml",
     "/README.md",
     "/CHANGELOG.md",
