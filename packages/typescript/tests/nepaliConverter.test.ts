@@ -340,6 +340,10 @@ describe("Nepali Number to Words Converter", () => {
       it("should handle currency rounding up near zero (0.009)", () => {
         expect(digitToNepaliWords(0.009, { isCurrency: true, includeDecimal: true })).toBe("रुपैयाँ शून्य पैसा एक");
       });
+      it("should round x.145 half-up to x.15, not down to x.14", () => {
+        expect(digitToNepaliWords(1.145)).toBe("एक दशमलव एक पाँच");
+        expect(digitToNepaliWords("2.575", { isCurrency: true })).toBe("रुपैयाँ दुई पैसा अन्ठाउन्न");
+      });
     });
   });
 

@@ -79,6 +79,31 @@ describe("splitNumber", () => {
     expect(splitNumber(5n).decimalDigits).toBeUndefined();
   });
 
+  it("rounds half-up exactly, without floating-point error", () => {
+    // Math.round(Number("0.145") * 100) is 14; these four used to round down.
+    expect(splitNumber("1.145").decimal).toBe("15");
+    expect(splitNumber("1.285").decimal).toBe("29");
+    expect(splitNumber("1.565").decimal).toBe("57");
+    expect(splitNumber("1.575").decimal).toBe("58");
+    expect(splitNumber(1.145).decimal).toBe("15");
+    expect(splitNumber("1.144").decimal).toBe("14");
+    expect(splitNumber("1.995")).toEqual({ integer: 2n });
+    expect(splitNumber("1.994").decimal).toBe("99");
+  });
+
+  it("agrees with exact half-up rounding for every three-digit fraction", () => {
+    for (let t = 0; t < 1000; t++) {
+      const digits = String(t).padStart(3, "0");
+      const exact = Math.floor((t + 5) / 10);
+      const result = splitNumber(`7.${digits}`);
+      if (exact === 100) {
+        expect(result).toEqual({ integer: 8n });
+      } else {
+        expect(result.decimal).toBe(String(exact).padStart(2, "0"));
+      }
+    }
+  });
+
   it("carries a decimal rounding up to 1.00 into the integer", () => {
     expect(splitNumber(1.999)).toEqual({ integer: 2n });
   });

@@ -79,8 +79,8 @@ export function assertWithinSupportedRange(integer: bigint): void {
 
 /**
  * Splits a number into integer and decimal parts with proper rounding.
- * Decimals are rounded to 2 places; a decimal that rounds up to 1.00 carries
- * into the integer part (e.g. 1.999 -> 2).
+ * Decimals are rounded half-up to 2 places using exact decimal arithmetic; a
+ * decimal that rounds up to 1.00 carries into the integer part (e.g. 1.999 -> 2).
  */
 export function splitNumber(num: number | string | bigint): {
   integer: bigint;
@@ -102,12 +102,11 @@ export function splitNumber(num: number | string | bigint): {
 
   const decimalDigits = Math.min(decPart.length, 2);
 
-  // Pad to 3 decimal places, then take first 3 digits for precision
-  const decimalStr = decPart.padEnd(3, '0').slice(0, 3);
-  const decimalNum = Number(`0.${decimalStr}`);
-
-  // Round to 2 decimal places
-  const rounded = Math.round(decimalNum * 100);
+  // Round half-up to 2 places with integer arithmetic. Half-up depends only on
+  // the third digit, so the first three digits decide the result exactly.
+  // (Floating point is not used: Math.round(0.145 * 100) is 14, not 15.)
+  const firstThree = parseInt(decPart.padEnd(3, '0').slice(0, 3), 10);
+  const rounded = Math.floor((firstThree + 5) / 10);
 
   // Handle edge case: if rounding up to 100, increment the integer
   if (rounded === 100) {

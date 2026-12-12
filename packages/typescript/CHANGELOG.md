@@ -1,6 +1,11 @@
 ## [Unreleased]
 
 ### Fixed
+- **Exact decimal rounding.** Decimals were rounded with `Math.round(Number("0.xyz") * 100)`, and binary floating point rounded four three-digit fractions down instead of half-up: `.145`, `.285`, `.565` and `.575`. `digitToNepaliWords(1.145)` returned `"एक दशमलव एक चार"` and now returns `"एक दशमलव एक पाँच"`; `2.575` as currency now reads `अन्ठाउन्न` (58) paisa instead of `सन्ताउन्न` (57). Rounding now uses integer arithmetic on the first three decimal digits, which is exactly half-up. All other inputs are unaffected.
+
+## [1.0.2] - 2026-09-02
+
+### Fixed
 - **Individual-digit decimal mode no longer speaks a padding zero.** `digitToNepaliWords(1.5)` returned `"एक दशमलव पाँच शून्य"` ("one point five zero"); it now returns `"एक दशमलव पाँच"`. When digits are read one by one, a zero the caller never wrote should not be spoken. A zero that *was* written is still kept, in either position — `1.05` → `"शून्य पाँच"`, `"1.50"` → `"पाँच शून्य"`. Combined mode is deliberately unaffected: there the decimal is read as a quantity, so `1.5` correctly stays `"पचास"` / 50 paisa. This keys on `individualDecimalDigits`, not `isCurrency`, so it also fixes currency when that flag is forced on. Set `padDecimalDigits: true` to restore the old output.
 - Numbers that JavaScript stringifies in exponential notation no longer crash. `digitToNepaliWords(1e21)` previously threw `SyntaxError: Cannot convert 1e+21 to a BigInt`; it now returns `"एक अङ्क"`. The same applies to very small values such as `1e-7`, which correctly round to zero.
 - The upper bound is now enforced for English output too. `digitToEnglishWords("1" + "0".repeat(42))` previously returned a bogus scale phrase instead of throwing.
@@ -22,13 +27,7 @@
 - Source maps and declaration maps are published alongside `dist`.
 - Test suites for the English converter and the utility modules (213 tests, up from 142).
 
-## [1.0.2] - 2025-12-04
-
-Release via GitHub Actions
-
-Release via GitHub Actions
-
-- Version bump: major
+Version 1.0.2 was first prepared on 2025-12-04 by the release workflow, but the release that reached npm, on 2026-09-02, is the one described above.
 
 ## [0.1.2] - 2025-09-23
 
