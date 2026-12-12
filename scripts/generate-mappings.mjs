@@ -35,12 +35,14 @@ function fail(message) {
   process.exit(1);
 }
 
-const isWord = (s) => typeof s === 'string' && s.length > 0 && s === s.trim();
+// Non-empty, trimmed, single ASCII spaces between parts. The Rust converter
+// relies on this to emit built-in words without re-normalising whitespace.
+const isWord = (s) => typeof s === 'string' && /^\S+( \S+)*$/.test(s);
 
 if (numbers.length !== 100) fail(`numbers.json must have 100 entries, found ${numbers.length}`);
 numbers.forEach((n, i) => {
   if (n.value !== i) fail(`numbers.json entry ${i} has value ${n.value}`);
-  if (!isWord(n.en) || !isWord(n.ne)) fail(`numbers.json entry ${i} needs trimmed non-empty en/ne`);
+  if (!isWord(n.en) || !isWord(n.ne)) fail(`numbers.json entry ${i} needs non-empty, trimmed, singly spaced en/ne`);
 });
 
 let previous = -1;
@@ -51,7 +53,7 @@ for (const s of scales) {
   keys.add(s.key);
   if (!Number.isInteger(s.exponent) || s.exponent <= previous) fail(`scales must be ascending by exponent (${s.key})`);
   if (s.value !== '1' + '0'.repeat(s.exponent)) fail(`scale ${s.key} value must equal 10^${s.exponent}`);
-  if (!isWord(s.en) || !isWord(s.ne)) fail(`scale ${s.key} needs trimmed non-empty en/ne`);
+  if (!isWord(s.en) || !isWord(s.ne)) fail(`scale ${s.key} needs non-empty, trimmed, singly spaced en/ne`);
   previous = s.exponent;
 }
 if (scales[0].exponent !== 2 || scales[1].exponent !== 3) fail('the two smallest scales must be 10^2 and 10^3');
@@ -74,7 +76,7 @@ for (const lang of ['ne', 'en']) {
   const l = languages[lang];
   if (!l) fail(`languages.json is missing ${lang}`);
   for (const k of ['currency', 'decimalSuffix', 'currencyDecimalSuffix']) {
-    if (!isWord(l[k])) fail(`languages.${lang}.${k} must be a trimmed non-empty string`);
+    if (!isWord(l[k])) fail(`languages.${lang}.${k} must be non-empty, trimmed and singly spaced`);
   }
 }
 

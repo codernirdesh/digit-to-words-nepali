@@ -536,30 +536,38 @@ impl<'a> Resolved<'a> {
     }
 
     /// The word for 0–99, honouring a non-empty custom unit.
-    pub(crate) fn unit(&self, number: u8) -> &'a str {
+    pub(crate) fn unit(&self, number: u8) -> Word<'a> {
         if !self.units.is_empty() {
             if let Some(word) = self.units.get(number).map(|m| m.get(self.lang)) {
                 if !word.is_empty() {
-                    return word;
+                    return Word::Custom(word);
                 }
             }
         }
         let words = &NUMBER_WORDS[usize::from(number)];
-        match self.lang {
+        Word::Builtin(match self.lang {
             Language::Nepali => words.ne,
             Language::English => words.en,
-        }
+        })
     }
 
     /// The name of a scale, honouring a non-empty custom name.
-    pub(crate) fn scale(&self, scale: Scale) -> &'a str {
+    pub(crate) fn scale(&self, scale: Scale) -> Word<'a> {
         if !self.scales.is_empty() {
             if let Some(word) = self.scales.get(scale).map(|m| m.get(self.lang)) {
                 if !word.is_empty() {
-                    return word;
+                    return Word::Custom(word);
                 }
             }
         }
-        scale.name(self.lang)
+        Word::Builtin(scale.name(self.lang))
     }
+}
+
+/// A word to emit. Built-in words are known to be non-empty, trimmed and
+/// singly spaced (the generator checks this), so they skip normalisation.
+#[derive(Clone, Copy)]
+pub(crate) enum Word<'a> {
+    Builtin(&'static str),
+    Custom(&'a str),
 }

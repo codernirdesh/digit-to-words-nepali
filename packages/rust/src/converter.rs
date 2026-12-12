@@ -1,6 +1,6 @@
 //! Number-to-words conversion (§5–§9 of the specification).
 
-use crate::config::{ConverterConfig, Language, Resolved};
+use crate::config::{ConverterConfig, Language, Resolved, Word};
 use crate::decimal::DecimalNumber;
 use crate::error::ConversionError;
 use crate::mappings::Scale;
@@ -99,13 +99,26 @@ struct Words {
 }
 
 impl Words {
-    fn push(&mut self, word: &str) {
-        for token in word.split(is_js_whitespace).filter(|t| !t.is_empty()) {
-            if !self.out.is_empty() {
-                self.out.push(' ');
-            }
-            self.out.push_str(token);
+    /// Appends configuration text, normalising its whitespace.
+    fn push(&mut self, text: &str) {
+        for token in text.split(is_js_whitespace).filter(|t| !t.is_empty()) {
+            self.push_clean(token);
         }
+    }
+
+    fn push_word(&mut self, word: Word<'_>) {
+        match word {
+            Word::Builtin(word) => self.push_clean(word),
+            Word::Custom(word) => self.push(word),
+        }
+    }
+
+    /// Appends text that is already non-empty and normalised.
+    fn push_clean(&mut self, word: &str) {
+        if !self.out.is_empty() {
+            self.out.push(' ');
+        }
+        self.out.push_str(word);
     }
 }
 
@@ -128,7 +141,7 @@ fn convert(input: &Input<'_>, config: &Resolved<'_>) -> Result<String, Conversio
     }
 
     if integer.is_empty() {
-        words.push(config.unit(0));
+        words.push_word(config.unit(0));
     } else {
         push_integer(&mut words, integer, config);
     }
@@ -148,10 +161,10 @@ fn convert(input: &Input<'_>, config: &Resolved<'_>) -> Result<String, Conversio
                     usize::from(fraction.written)
                 };
                 for &digit in &digits[..spoken] {
-                    words.push(config.unit(digit));
+                    words.push_word(config.unit(digit));
                 }
             } else {
-                words.push(config.unit(fraction.rounded));
+                words.push_word(config.unit(fraction.rounded));
             }
         }
     }
@@ -171,19 +184,19 @@ fn push_integer(words: &mut Words, digits: &[u8], config: &Resolved<'_>) {
         let start = len.saturating_sub(low + 2);
         let value = group_value(&digits[start..len - low]);
         if value > 0 {
-            words.push(config.unit(value));
-            words.push(config.scale(*scale));
+            words.push_word(config.unit(value));
+            words.push_word(config.scale(*scale));
         }
     }
     // Hundreds digit.
     if len >= 3 && digits[len - 3] > 0 {
-        words.push(config.unit(digits[len - 3]));
-        words.push(config.scale(Scale::Hundred));
+        words.push_word(config.unit(digits[len - 3]));
+        words.push_word(config.scale(Scale::Hundred));
     }
     // Last two digits.
     let units = group_value(&digits[len.saturating_sub(2)..]);
     if units > 0 {
-        words.push(config.unit(units));
+        words.push_word(config.unit(units));
     }
 }
 
