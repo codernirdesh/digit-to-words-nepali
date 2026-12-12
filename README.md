@@ -1,442 +1,159 @@
 # digit-to-words-nepali
 
-A TypeScript library to convert numbers into their word representations in English and Nepali languages. Supports every non-negative number up to `10^41 - 1` (99 अदन्त सिंघर / adanta singhar) with extensive currency and decimal formatting options.
+[![TypeScript CI](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/typescript-ci.yml/badge.svg)](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/typescript-ci.yml)
+[![Rust CI](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/rust-ci.yml/badge.svg)](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/rust-ci.yml)
+[![Parity](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/parity-ci.yml/badge.svg)](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/parity-ci.yml)
+[![npm](https://img.shields.io/npm/v/digit-to-words-nepali.svg)](https://www.npmjs.com/package/digit-to-words-nepali)
+[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](./LICENSE)
+
+Convert numbers to words in **Nepali** and **English** using the South Asian
+numbering system (hundred, thousand, lakh, crore, arab, …), with currency
+formatting, exact decimal rounding, and Nepali Unicode digit utilities. One
+specification, several native implementations, identical output.
+
+```text
+1234                  → एक हजार दुई सय चौँतिस
+                      → one thousand two hundred thirty four
+1.05                  → एक दशमलव शून्य पाँच
+1250.75 (currency)    → रुपैयाँ एक हजार दुई सय पचास पैसा पचहत्तर
+10^41 − 1             → उनान्सय अदन्त सिंघर उनान्सय महासिंघर … नौ सय उनान्सय
+```
+
+## Implementations
+
+| Language | Package | Status | Docs |
+| --- | --- | --- | --- |
+| TypeScript / JavaScript | [`digit-to-words-nepali`](https://www.npmjs.com/package/digit-to-words-nepali) on npm | Published | [packages/typescript](./packages/typescript/README.md) |
+| Rust | `digit-to-words-nepali` on crates.io | **Not yet published** (0.1.0 pending) | [packages/rust](./packages/rust/README.md) |
+
+Each package has no runtime dependencies, is versioned and released
+independently, and is tested against the same shared fixtures.
 
 ## Features
 
-- Convert numbers to words in English and Nepali languages
-- Support for numbers up to `999...9` (41 nines), effectively `10^41 - 1`. Throws an error for larger numbers or inputs with more than 41 digits (ignoring leading zeros).
-- Native BigInt support for large numbers
-- High-performance optimizations:
-  - LRU caching for frequently converted values
-  - Efficient singleton converter instances via factory pattern
-  - Binary search algorithm for scale lookup (O(log n) complexity)
-- Currency formatting with custom currency names
-- Decimal number handling with configurable formats and refined rounding/zero logic
-- **Individual decimal digit pronunciation**: Choose between individual digits ("तीन तीन") or combined numbers ("तेत्तिस") for decimal places
-- Language-specific defaults
-- Accepts `number`, numeric `string`, and `bigint` — including values JavaScript prints in exponential notation (`1e21`)
-- Nepali ↔ ASCII digit transliteration helpers
-- Zero external dependencies
-- Strict input validation
-- Fully tested with comprehensive test cases
-
-### Digit transliteration
-
-```typescript
-import {
-  englishToUnicodeNumber,
-  unicodeToEnglishNumber,
-  unicodeToEnglishDigits,
-} from "digit-to-words-nepali";
-
-englishToUnicodeNumber(2081);        // "२०८१"
-unicodeToEnglishNumber("२०८१");      // 2081
-
-// For values beyond Number.MAX_SAFE_INTEGER, keep them as a string:
-unicodeToEnglishDigits("९".repeat(30)); // "999999999999999999999999999999"
-```
+- Every non-negative integer up to **10⁴¹ − 1** (99 अदन्त सिंघर / adanta
+  singhar), using exact arithmetic (`BigInt` in TypeScript, a fixed digit
+  buffer in Rust).
+- Nepali and English words with the South Asian scales: सय, हजार, लाख, करोड,
+  अरब, खरब, … up to अदन्त सिंघर (10³⁹).
+- Decimals rounded **half-up to two places** with exact decimal arithmetic,
+  read digit by digit (`1.05` → "एक दशमलव शून्य पाँच") or as a number
+  (`1.05` → "एक दशमलव पाँच").
+- Currency formatting with रुपैयाँ/पैसा by default, or any custom words.
+- Custom words for any number 0–99 and any scale.
+- String, integer and float inputs, including scientific notation.
+- ASCII ↔ Nepali (Devanagari) digit conversion: `2081` ↔ `२०८१`.
 
 ## Installation
 
-```bash
+```sh
+# TypeScript / JavaScript
 npm install digit-to-words-nepali
+
+# Rust (once 0.1.0 is published to crates.io)
+cargo add digit-to-words-nepali
 ```
 
-## Usage Examples
+Until the crate is published, Rust users can depend on this repository:
+`digit-to-words-nepali = { git = "https://github.com/codernirdesh/digit-to-words-nepali" }`.
 
-### Basic Usage
+## Usage
 
-```typescript
-import { digitToNepaliWords } from "digit-to-words-nepali";
+### TypeScript
 
-// Simple number conversion
-digitToNepaliWords(1234); // "एक हजार दुई सय चौँतिस"
+```ts
+import {
+  digitToNepaliWords,
+  digitToEnglishWords,
+  englishToUnicodeNumber,
+  unicodeToEnglishNumber,
+} from "digit-to-words-nepali";
 
-// With English output
-digitToNepaliWords(1234, { lang: "en" });
-// Output: "one thousand two hundred thirty four"
-
-// Zero
-digitToNepaliWords(0);
-// Output: "शून्य"
+digitToNepaliWords(1234);                       // "एक हजार दुई सय चौँतिस"
+digitToEnglishWords("12500000");                // "one crore twenty five lakh"
+digitToNepaliWords("1.567");                    // "एक दशमलव पाँच सात"
+digitToNepaliWords(1250.75, { isCurrency: true });
+// "रुपैयाँ एक हजार दुई सय पचास पैसा पचहत्तर"
+digitToEnglishWords("10.50", { isCurrency: true, currency: "Rupees", currencyDecimalSuffix: "paisa" });
+// "Rupees ten paisa fifty"
+englishToUnicodeNumber(2081);                   // "२०८१"
+unicodeToEnglishNumber("२०८१");                 // 2081
 ```
 
-### Currency Formatting
+### Rust
 
-```typescript
-// Default Nepali currency
-digitToNepaliWords(1234.5, {
-  isCurrency: true,
-  includeDecimal: true,
-});
-// Output: "रुपैयाँ एक हजार दुई सय चौँतिस पैसा पचास"
-
-// Custom currency in English
-digitToNepaliWords(1234.05, {
-  lang: "en",
-  isCurrency: true,
-  includeDecimal: true,
-  currency: "dollars",
-  currencyDecimalSuffix: "cents"
-});
-// Output: "dollars one thousand two hundred thirty four cents five"
-```
-
-### Large Numbers
-
-```typescript
-// Large number (1 Arab)
-digitToNepaliWords(BigInt("1000000000"));
-// Output: "एक अरब"
-
-// Larger number (12 Kharab 34 Arab 56 Crore 78 Lakh 90 Thousand)
-digitToNepaliWords(BigInt("1234567890000"));
-// Output: "बाह्र खरब चौँतिस अरब छपन्न करोड अठहत्तर लाख नब्बे हजार"
-
-// Very large number (1 Padma)
-digitToNepaliWords(BigInt("1" + "0".repeat(15)));
-// Output: "एक पद्म"
-
-// Top of the scale table (10^39)
-digitToNepaliWords(BigInt("1" + "0".repeat(39)));
-// Output: "एक अदन्त सिंघर"
-
-// Maximum supported number (41 nines)
-const maxSupported = BigInt("9".repeat(41));
-digitToNepaliWords(maxSupported);
-// Output: "उनान्सय अदन्त सिंघर उनान्सय महासिंघर ... नौ सय उनान्सय"
-
-// Numbers larger than 10^41 - 1 will throw an error
-try {
-  digitToNepaliWords(BigInt("1" + "0".repeat(41))); // 1 followed by 41 zeros
-} catch (e) {
-  console.error(e.message); // Output: Input exceeds maximum supported value (10^41 - 1)
-}
-
-// Complex large number with English output
-digitToNepaliWords(BigInt("987654321987654321"), { lang: "en" });
-// Output: "nine shankha eighty seven padma sixty five neel forty three
-//          kharab twenty one arab ninety eight crore seventy six lakh
-//          fifty four thousand three hundred twenty one"
-
-// Complex large number with Nepali output
-digitToNepaliWords(BigInt("987654321987654321"));
-// Output: "नौ शंख सतासी पद्म पैंसट्ठी नील त्रिचालीस खरब एक्काइस अरब अन्ठान्नब्बे करोड
-//          छयहत्तर लाख चवन्न हजार तीन सय एक्काइस"
-```
-
-### Working with Negative Numbers
-The library focuses on positive number conversion. For negative numbers, use this pattern:
-
-```typescript
-// Handle negative numbers in your application logic:
-const num = -123;
-const prefix = num < 0 ? "ऋणात्मक" : "";
-const words = digitToNepaliWords(Math.abs(num));
-console.log(`${prefix} ${words}`);
-// Output: "ऋणात्मक एक सय तेइस"
-```
-
-### Decimal Handling
-
-```typescript
-// Individual decimal digits (default for non-currency)
-digitToNepaliWords(1255556.33);
-// Output: "बाह्र लाख पचपन्न हजार पाँच सय छपन्न दशमलव तीन तीन"
-
-// Currency with combined decimal digits (default for currency)
-digitToNepaliWords(1255556.33, { 
-  isCurrency: true,
-  includeDecimal: true 
-});
-// Output: "रुपैयाँ बाह्र लाख पचपन्न हजार पाँच सय छपन्न पैसा तेत्तिस"
-
-// Force combined decimal digits for non-currency
-digitToNepaliWords(1255556.33, { 
-  individualDecimalDigits: false,
-  includeDecimal: true 
-});
-// Output: "बाह्र लाख पचपन्न हजार पाँच सय छपन्न दशमलव तेत्तिस"
-
-// Custom decimal suffix with individual digits
-digitToNepaliWords(1.23, {
-  lang: "en",
-  includeDecimal: true,
-  decimalSuffix: "point"
-});
-// Output: "one point two three"
-
-// Custom decimal suffix with combined digits
-digitToNepaliWords(1.23, {
-  lang: "en",
-  includeDecimal: true,
-  individualDecimalDigits: false,
-  decimalSuffix: "point"
-});
-// Output: "one point twenty three"
-```
-
-### Decimal Handling Rules
-
-The library follows these rules for decimal places:
-
-1.  **Rounding**: If there are more than 2 decimal places, the number is rounded to 2 decimal places using standard rounding rules (>= .005 rounds up). The examples below use the default individual-digit mode.
-    ```typescript
-    digitToNepaliWords(1.567, { includeDecimal: true })
-    // => "एक दशमलव पाँच सात"  (rounds to 1.57)
-
-    digitToNepaliWords(1.999, { includeDecimal: true })
-    // => "दुई"  (rounds to 2.00)
-
-    digitToNepaliWords(0.009, { includeDecimal: true })
-    // => "शून्य दशमलव शून्य एक" (rounds to 0.01)
-
-    digitToNepaliWords(0.001, { includeDecimal: true })
-    // => "शून्य" (rounds to 0.00)
-    ```
-
-2.  **Padding**: Whether a single decimal digit is padded to two depends on how the decimal is being read.
-
-    In **combined** mode the decimal is a *quantity*, so padding is what makes it correct — `1.5` really is fifty hundredths, or 50 paisa:
-    ```typescript
-    digitToNepaliWords(1.5, { includeDecimal: true, individualDecimalDigits: false })
-    // => "एक दशमलव पचास"  (1.50)
-
-    digitToNepaliWords(1.5, { includeDecimal: true, isCurrency: true })
-    // => "रुपैयाँ एक पैसा पचास"  (50 paisa)
-    ```
-
-    In **individual** mode digits are read one by one, so a zero you never wrote is not spoken:
-    ```typescript
-    digitToNepaliWords(1.5, { includeDecimal: true })
-    // => "एक दशमलव पाँच"
-
-    // A zero you did write is kept, in either position:
-    digitToNepaliWords("1.50", { includeDecimal: true }) // => "एक दशमलव पाँच शून्य"
-    digitToNepaliWords(1.05, { includeDecimal: true })   // => "एक दशमलव शून्य पाँच"
-
-    // Set padDecimalDigits to restore the padded output:
-    digitToNepaliWords(1.5, { includeDecimal: true, padDecimalDigits: true })
-    // => "एक दशमलव पाँच शून्य"
-    ```
-
-3.  **Zero Decimals**: If the decimal part becomes `00` after rounding, it is omitted from the output unless the integer part is also zero.
-    ```typescript
-    digitToNepaliWords(1.001, { includeDecimal: true })
-    // => "एक" (rounds to 1.00, decimal omitted)
-
-    digitToNepaliWords(0.001, { includeDecimal: true })
-    // => "शून्य" (rounds to 0.00, decimal omitted)
-    ```
-
-4.  **Currency Format**: These rules apply to both regular and currency formats.
-    ```typescript
-    digitToNepaliWords(1.567, {
-      isCurrency: true,
-      includeDecimal: true
-    })
-    // => "रुपैयाँ एक पैसा सन्ताउन्न"  (rounds to 1.57)
-
-    digitToNepaliWords(1.5, {
-      isCurrency: true,
-      includeDecimal: true
-    })
-    // => "रुपैयाँ एक पैसा पचास"  (pads to 1.50)
-
-    digitToNepaliWords(0.009, { isCurrency: true, includeDecimal: true })
-    // => "रुपैयाँ शून्य पैसा एक" (rounds to 0.01)
-    ```
-
-### Individual vs Combined Decimal Digits
-
-The library now supports two modes for pronouncing decimal digits:
-
-1. **Individual Digits (Default for non-currency)**: Each decimal digit is pronounced separately
-   ```typescript
-   digitToNepaliWords(1255556.33)
-   // => "बाह्र लाख पचपन्न हजार पाँच सय छपन्न दशमलव तीन तीन"
-   
-   digitToNepaliWords(1.05)
-   // => "एक दशमलव शून्य पाँच"
-   ```
-
-2. **Combined Digits (Default for currency)**: Decimal digits are treated as a single number
-   ```typescript
-   digitToNepaliWords(1255556.33, { isCurrency: true })
-   // => "रुपैयाँ बाह्र लाख पचपन्न हजार पाँच सय छपन्न पैसा तेत्तिस"
-   
-   digitToNepaliWords(1.05, { individualDecimalDigits: false })
-   // => "एक दशमलव पाँच"
-   ```
-
-3. **Override Behavior**: You can control this behavior using the `individualDecimalDigits` option
-   ```typescript
-   // Force combined digits for non-currency
-   digitToNepaliWords(1.33, { individualDecimalDigits: false })
-   // => "एक दशमलव तेत्तिस"
-   
-   // Force individual digits for currency (unusual but possible)
-   digitToNepaliWords(1.33, { isCurrency: true, individualDecimalDigits: true })
-   // => "रुपैयाँ एक पैसा तीन तीन"
-   ```
-
-## Configuration Options
-
-### Basic Configuration
-```typescript
-interface ConverterConfig {
-  lang?: "en" | "ne";           // Output language (default: "ne")
-  isCurrency?: boolean;         // Format as currency (default: false)
-  includeDecimal?: boolean;     // Include decimal part (default: true)
-  individualDecimalDigits?: boolean; // Spell decimal digits individually (default: true for non-currency, false for currency)
-  padDecimalDigits?: boolean;   // Pad a single decimal digit to two when spelling individually (default: false; ignored in combined mode)
-  currency?: string;            // Custom currency text (empty string omits prefix)
-  decimalSuffix?: string;       // Custom decimal suffix (empty string omits suffix)
-  currencyDecimalSuffix?: string; // Custom currency decimal suffix (empty string omits suffix)
-  units?: Record<number, CustomMapping>;    // Custom number words
-  scales?: Record<number, CustomMapping>;   // Custom scale words
-}
-
-// CustomMapping type for language-specific text
-type CustomMapping = {
-  en: string;  // English text
-  ne: string;  // Nepali text
+```rust
+use digit_to_words_nepali::{
+    digit_to_english_words, digit_to_nepali_words, english_to_unicode_number, ConverterConfig,
 };
-```
 
-### Custom Mappings Example
-```typescript
-digitToNepaliWords(1234, {
-  units: {
-    1: { ne: "एक्का", en: "ekka" },
-    2: { ne: "दुक्का", en: "dukka" }
-  },
-  scales: {
-    1000: { ne: "हज्जार", en: "hazzar" }
-  }
-});
-```
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let config = ConverterConfig::default();
+    assert_eq!(digit_to_nepali_words("1234", &config)?, "एक हजार दुई सय चौँतिस");
+    assert_eq!(digit_to_english_words(12_500_000, &config)?, "one crore twenty five lakh");
 
-### Default Values
+    let npr = ConverterConfig::default().with_currency_mode(true);
+    assert_eq!(
+        digit_to_nepali_words("1250.75", &npr)?,
+        "रुपैयाँ एक हजार दुई सय पचास पैसा पचहत्तर"
+    );
 
-#### Nepali (lang: "ne")
-```typescript
-{
-  currency: "रुपैयाँ",
-  decimalSuffix: "दशमलव",
-  currencyDecimalSuffix: "पैसा"
+    assert_eq!(english_to_unicode_number(2081)?, "२०८१");
+    Ok(())
 }
 ```
 
-#### English (lang: "en")
-```typescript
-{
-  currency: "Rupees",
-  decimalSuffix: "point",
-  currencyDecimalSuffix: "paisa"
-}
+## Supported range and rounding
+
+| | |
+| --- | --- |
+| Integers | 0 to 10⁴¹ − 1 (`99999999999999999999999999999999999999999`) |
+| Negative numbers | Rejected |
+| Decimals | Rounded half-up to 2 places; `1.999` → "दुई", `0.009` → "शून्य दशमलव शून्य एक" |
+| Scientific notation | `"1.5e5"` → "एक लाख पचास हजार"; the result is exact for any exponent |
+
+The complete rules are in [`shared/specification.md`](./shared/specification.md).
+
+## Repository layout
+
+```text
+packages/
+  typescript/   npm package (sources, Jest tests, build config, changelog)
+  rust/         Rust crate (sources, tests, examples, benches, changelog)
+shared/
+  mappings/     canonical words, scales, defaults, digits, rules (JSON)
+  fixtures/     language-independent conformance cases
+  schema/       JSON Schemas for the above
+  specification.md
+scripts/
+  generate-mappings.mjs   JSON → native TypeScript/Rust constants (--check in CI)
+  validate-shared.mjs     schema + semantic validation of shared data
+  verify-parity.mjs       differential test: TypeScript vs Rust
+  verify-packages.mjs     pack each package and use it from a clean project
 ```
 
-## Best Practices
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for how the pieces fit together,
+including how to add another language.
 
-1.  **Migration from v0.1.1 and earlier**: The default decimal behavior changed in v0.1.2. If you need the old combined decimal behavior for non-currency numbers, set `individualDecimalDigits: false`:
-    ```typescript
-    // Old behavior (v0.1.1 and earlier)
-    digitToNepaliWords(1.33) // => "एक दशमलव तेत्तिस"
-    
-    // New behavior (v0.1.2+)
-    digitToNepaliWords(1.33) // => "एक दशमलव तीन तीन"
-    
-    // To get old behavior in v0.1.2+
-    digitToNepaliWords(1.33, { individualDecimalDigits: false })
-    // => "एक दशमलव तेत्तिस"
-    ```
+## Releases
 
-2.  **Decimal padding in individual-digit mode**: a single decimal digit is no longer padded with a spoken zero. If you depended on the padded output, set `padDecimalDigits: true`:
-    ```typescript
-    // Old behavior
-    digitToNepaliWords(1.5) // => "एक दशमलव पाँच शून्य"
+Packages are versioned independently and released from tags:
 
-    // New behavior
-    digitToNepaliWords(1.5) // => "एक दशमलव पाँच"
+| Package | Tag | Changelog |
+| --- | --- | --- |
+| npm | `npm-vX.Y.Z` | [packages/typescript/CHANGELOG.md](./packages/typescript/CHANGELOG.md) |
+| crates.io | `rust-vX.Y.Z` | [packages/rust/CHANGELOG.md](./packages/rust/CHANGELOG.md) |
 
-    // To get the old behavior back
-    digitToNepaliWords(1.5, { padDecimalDigits: true })
-    // => "एक दशमलव पाँच शून्य"
-    ```
-    Combined mode (including the currency default) is unaffected — there the decimal is read as a quantity, so `1.5` stays "पचास" / 50 paisa.
-
-3.  For large numbers (> `Number.MAX_SAFE_INTEGER` or near the 41-digit limit), use `BigInt` strings or `BigInt` literals:
-    ```typescript
-    digitToNepaliWords(BigInt("12345678901234567890")); // Use BigInt
-    digitToNepaliWords("9".repeat(41)); // Use string for max value
-    ```
-
-4.  Handle potential errors, especially for invalid inputs or numbers exceeding the maximum supported value:
-    ```typescript
-    try {
-      // These will throw errors
-      digitToNepaliWords(-123);        // Negative numbers
-      digitToNepaliWords("abc");       // Non-numeric input
-      digitToNepaliWords("1.2a");      // Invalid decimal
-      digitToNepaliWords(NaN);         // NaN
-      digitToNepaliWords(Infinity);    // Infinity
-      digitToNepaliWords("1".repeat(42)); // Exceeds max length/value
-    } catch (error) {
-      console.error(error.message);
-    }
-    ```
-
-5.  For currency values, typically set both flags:
-    ```typescript
-    digitToNepaliWords(amount, {
-      isCurrency: true,
-      includeDecimal: true, // Usually desired for currency
-    });
-    ```
-
-6.  The library accepts `number`, numeric `string`, and `bigint`. Values JavaScript prints in exponential notation (`1e21`) are expanded before parsing, so they convert correctly.
-
-## Number Scale Support
-
-The library supports numbers up to `10^41 - 1` — that is, up to 99 of the largest scale below. Here's the complete scale used:
-
-| Power | English        | Nepali      | Example                                                     |
-| ----- | -------------- | ----------- | ----------------------------------------------------------- |
-| 10^2  | hundred        | सय          | 100                                                         |
-| 10^3  | thousand       | हजार        | 1,000                                                       |
-| 10^5  | lakh           | लाख         | 1,00,000                                                    |
-| 10^7  | crore          | करोड        | 1,00,00,000                                                 |
-| 10^9  | arab           | अरब         | 1,00,00,00,000                                              |
-| 10^11 | kharab         | खरब         | 1,00,00,00,00,000                                           |
-| 10^13 | neel           | नील         | 1,00,00,00,00,00,000                                        |
-| 10^15 | padma          | पद्म        | 1,00,00,00,00,00,00,000                                     |
-| 10^17 | shankha        | शंख         | 1,00,00,00,00,00,00,00,000                                  |
-| 10^19 | udpadh         | उपाध        | 1,00,00,00,00,00,00,00,00,000                               |
-| 10^21 | ank            | अंक         | 1,00,00,00,00,00,00,00,00,00,000                            |
-| 10^23 | jald           | जल्द        | 1,00,00,00,00,00,00,00,00,00,00,000                         |
-| 10^25 | madh           | मध          | 1,00,00,00,00,00,00,00,00,00,00,00,000                      |
-| 10^27 | paraardha      | परार्ध      | 1,00,00,00,00,00,00,00,00,00,00,00,00,000                   |
-| 10^29 | ant            | अन्त        | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,000                |
-| 10^31 | maha ant       | महाअन्त     | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000             |
-| 10^33 | shishant       | शिशान्त     | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000          |
-| 10^35 | singhar        | सिंघर       | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000       |
-| 10^37 | maha singhar   | महासिंघर    | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000    |
-| 10^39 | adanta singhar | अदन्त सिंघर | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
-
-## License
-
-BSD 3-Clause License - see LICENSE file for details.
+Tags from before the monorepo (`v0.0.7` … `v1.0.3`) refer to the npm package
+and are kept for history; they do not trigger any workflow.
 
 ## Contributing
 
-Contributions welcome! Please check our contributing guidelines.
+Contributions are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) first. In
+short, change words in `shared/mappings`, regenerate, and make both
+implementations pass the shared fixtures. Security issues: see
+[SECURITY.md](./SECURITY.md).
 
-<a href="https://github.com/codernirdesh/digit-to-words-nepali/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=codernirdesh/digit-to-words-nepali" />
-</a>
+## License
 
-## Support
-
-For issues and questions, please [open an issue](https://github.com/codernirdesh/digit-to-words-nepali/issues).
+[BSD-3-Clause](./LICENSE) © Nirdesh Pokharel

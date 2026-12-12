@@ -1,0 +1,47 @@
+name: Bug report
+description: Wrong output, a crash, or an error you did not expect
+labels: [bug]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - npm (TypeScript / JavaScript)
+        - crates.io (Rust)
+        - Both / not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: e.g. 1.0.2 or 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Input and configuration
+      description: The exact input (as a string if possible) and the options you passed.
+      placeholder: |
+        digitToNepaliWords("1.145", { isCurrency: true })
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual output or error
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Node 22 / Rust 1.85, OS

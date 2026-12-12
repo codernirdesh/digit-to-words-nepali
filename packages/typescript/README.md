@@ -1,5 +1,9 @@
 # digit-to-words-nepali
 
+[![npm](https://img.shields.io/npm/v/digit-to-words-nepali.svg)](https://www.npmjs.com/package/digit-to-words-nepali)
+[![TypeScript CI](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/typescript-ci.yml/badge.svg)](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/typescript-ci.yml)
+[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](./LICENSE)
+
 A TypeScript library to convert numbers into their word representations in English and Nepali languages. Supports every non-negative number up to `10^41 - 1` (99 अदन्त सिंघर / adanta singhar) with extensive currency and decimal formatting options.
 
 ## Features
@@ -181,7 +185,7 @@ digitToNepaliWords(1.23, {
 
 The library follows these rules for decimal places:
 
-1.  **Rounding**: If there are more than 2 decimal places, the number is rounded to 2 decimal places using standard rounding rules (>= .005 rounds up). The examples below use the default individual-digit mode.
+1.  **Rounding**: If there are more than 2 decimal places, the number is rounded half-up to 2 decimal places (>= .005 rounds up) using exact decimal arithmetic, so `1.145` is always `1.15`. The examples below use the default individual-digit mode.
     ```typescript
     digitToNepaliWords(1.567, { includeDecimal: true })
     // => "एक दशमलव पाँच सात"  (rounds to 1.57)
@@ -332,11 +336,13 @@ digitToNepaliWords(1234, {
 #### English (lang: "en")
 ```typescript
 {
-  currency: "Rupees",
+  currency: "Dollars",
   decimalSuffix: "point",
-  currencyDecimalSuffix: "paisa"
+  currencyDecimalSuffix: "cents"
 }
 ```
+
+For rupee wording in English, pass `currency: "Rupees"` and `currencyDecimalSuffix: "paisa"`.
 
 ## Best Practices
 
@@ -431,7 +437,7 @@ BSD 3-Clause License - see LICENSE file for details.
 
 ## Contributing
 
-Contributions welcome! Please check our contributing guidelines.
+Contributions welcome! This package lives in the `packages/typescript` folder of the [digit-to-words-nepali monorepo](https://github.com/codernirdesh/digit-to-words-nepali), alongside a Rust implementation that produces identical output. Word tables are generated from `shared/mappings`, and both implementations are tested against `shared/fixtures`. See [CONTRIBUTING.md](https://github.com/codernirdesh/digit-to-words-nepali/blob/main/CONTRIBUTING.md).
 
 <a href="https://github.com/codernirdesh/digit-to-words-nepali/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=codernirdesh/digit-to-words-nepali" />

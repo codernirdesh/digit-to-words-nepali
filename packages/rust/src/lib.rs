@@ -162,3 +162,8 @@ pub use unicode::{
     english_to_unicode_number, unicode_to_english_digits, unicode_to_english_number,
 };
 pub use validation::{Numeric, is_valid_number};
+
+// Compile and run the README's examples as doctests.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
