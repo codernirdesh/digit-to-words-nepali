@@ -1,0 +1,104 @@
+name: Publish Rust crate
+
+# Runs only when a maintainer pushes a tag such as `rust-v0.1.0`. Historical
+# `v*` tags and npm tags never match. Pull requests cannot push tags, so
+# untrusted code never reaches the publishing job.
+on:
+  push:
+    tags:
+      - 'rust-v[0-9]+.[0-9]+.[0-9]+'
+      - 'rust-v[0-9]+.[0-9]+.[0-9]+-*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-crate
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    working-directory: packages/rust
+
+jobs:
+  verify:
+    name: Verify release
+    if: github.repository == 'codernirdesh/digit-to-words-nepali'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Tag matches Cargo.toml version
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["packages"][0]["version"])')"
+          if [ "$TAG" != "rust-v$VERSION" ]; then
+            echo "::error::Tag $TAG does not match Cargo.toml version $VERSION (expected rust-v$VERSION)"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Generated mappings are up to date
+        working-directory: .
+        run: node scripts/generate-mappings.mjs --check
+
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - run: cargo test --locked --all-features
+      - run: cargo doc --locked --no-deps
+      - run: cargo publish --locked --dry-run
+
+  publish:
+    name: Publish to crates.io
+    needs: verify
+    runs-on: ubuntu-latest
+    # Configure this environment in Settings → Environments with required
+    # reviewers and a deployment tag rule of `rust-v*`.
+    environment:
+      name: crates-io
+      url: https://crates.io/crates/digit-to-words-nepali/${{ needs.verify.outputs.version }}
+    permissions:
+      contents: write # GitHub release
+      id-token: write # crates.io trusted publishing (OIDC)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+
+      # Trusted publishing can only be enabled once the crate exists, so the
+      # first release uses the CARGO_REGISTRY_TOKEN secret. Afterwards set the
+      # repository variable CRATES_IO_TRUSTED_PUBLISHING to "true" and delete
+      # the secret.
+      - name: Authenticate with crates.io (OIDC)
+        id: auth
+        if: vars.CRATES_IO_TRUSTED_PUBLISHING == 'true'
+        uses: rust-lang/crates-io-auth-action@v1
+
+      - name: Publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token || secrets.CARGO_REGISTRY_TOKEN }}
+        run: cargo publish --locked
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        working-directory: .
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Rust crate $VERSION" \
+            --notes "Rust crate \`digit-to-words-nepali $VERSION\`. See [packages/rust/CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/packages/rust/CHANGELOG.md)."

@@ -1,0 +1,65 @@
+name: Cross-language parity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/**'
+      - 'shared/**'
+      - 'scripts/**'
+      - '.github/workflows/parity-ci.yml'
+  pull_request:
+    paths:
+      - 'packages/**'
+      - 'shared/**'
+      - 'scripts/**'
+      - '.github/workflows/parity-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  parity:
+    name: Shared data, parity, distributability
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/typescript/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: packages/rust
+
+      - name: Generated mappings are up to date
+        run: node scripts/generate-mappings.mjs --check
+
+      - name: Shared mappings and fixtures are valid
+        run: node scripts/validate-shared.mjs
+
+      - name: Build the TypeScript package
+        working-directory: packages/typescript
+        run: |
+          npm ci
+          npm run build
+
+      - name: Both implementations pass the shared fixtures
+        run: |
+          (cd packages/typescript && npx jest tests/fixtures.test.ts)
+          (cd packages/rust && cargo test --locked --test fixtures)
+
+      - name: TypeScript and Rust agree (differential test)
+        run: node scripts/verify-parity.mjs --cases 50000 --seed ${{ github.run_number }}
+
+      - name: Each package is independently distributable
+        run: node scripts/verify-packages.mjs
