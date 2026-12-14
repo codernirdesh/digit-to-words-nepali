@@ -4,6 +4,8 @@
 [![Rust CI](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/rust-ci.yml/badge.svg)](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/rust-ci.yml)
 [![Parity](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/parity-ci.yml/badge.svg)](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/parity-ci.yml)
 [![npm](https://img.shields.io/npm/v/digit-to-words-nepali.svg)](https://www.npmjs.com/package/digit-to-words-nepali)
+[![crates.io](https://img.shields.io/crates/v/digit-to-words-nepali.svg)](https://crates.io/crates/digit-to-words-nepali)
+[![docs.rs](https://docs.rs/digit-to-words-nepali/badge.svg)](https://docs.rs/digit-to-words-nepali)
 [![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](./LICENSE)
 
 Convert numbers to words in **Nepali** and **English** using the South Asian
@@ -24,7 +26,7 @@ specification, several native implementations, identical output.
 | Language | Package | Status | Docs |
 | --- | --- | --- | --- |
 | TypeScript / JavaScript | [`digit-to-words-nepali`](https://www.npmjs.com/package/digit-to-words-nepali) on npm | Published | [packages/typescript](./packages/typescript/README.md) |
-| Rust | `digit-to-words-nepali` on crates.io | **Not yet published** (0.1.0 pending) | [packages/rust](./packages/rust/README.md) |
+| Rust | [`digit-to-words-nepali`](https://crates.io/crates/digit-to-words-nepali) on crates.io | Published | [Guide](./packages/rust/README.md) · [API docs](https://docs.rs/digit-to-words-nepali) |
 
 Each package has no runtime dependencies, is versioned and released
 independently, and is tested against the same shared fixtures.
@@ -77,12 +79,18 @@ Both implementations support non-negative integers up to `10^41 - 1` (41 digits)
 # TypeScript / JavaScript
 npm install digit-to-words-nepali
 
-# Rust (once 0.1.0 is published to crates.io)
+# Rust
 cargo add digit-to-words-nepali
 ```
 
-Until the crate is published, Rust users can depend on this repository:
-`digit-to-words-nepali = { git = "https://github.com/codernirdesh/digit-to-words-nepali" }`.
+Alternatively, add the Rust dependency directly to `Cargo.toml`:
+
+```toml
+[dependencies]
+digit-to-words-nepali = "0.1"
+```
+
+Rust API documentation is available on [docs.rs](https://docs.rs/digit-to-words-nepali).
 
 ## Usage
 
