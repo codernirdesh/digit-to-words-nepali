@@ -2,6 +2,8 @@
 
 [![Rust CI](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/rust-ci.yml/badge.svg)](https://github.com/codernirdesh/digit-to-words-nepali/actions/workflows/rust-ci.yml)
 [![MSRV 1.85](https://img.shields.io/badge/MSRV-1.85-informational.svg)](#minimum-supported-rust-version)
+[![crates.io](https://img.shields.io/crates/v/digit-to-words-nepali.svg)](https://crates.io/crates/digit-to-words-nepali)
+[![docs.rs](https://docs.rs/digit-to-words-nepali/badge.svg)](https://docs.rs/digit-to-words-nepali)
 [![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](./LICENSE)
 
 Convert numbers to words in **Nepali** and **English** using the South Asian
@@ -23,19 +25,20 @@ formatting, exact decimal rounding, and Nepali Unicode digit utilities.
   Both implementations are checked against the same shared fixtures and a
   differential test.
 
-> **Status:** not yet published to crates.io. Once version 0.1.0 is
-> released you will be able to install it with:
->
-> ```sh
-> cargo add digit-to-words-nepali
-> ```
->
-> Until then, depend on the repository:
->
-> ```toml
-> [dependencies]
-> digit-to-words-nepali = { git = "https://github.com/codernirdesh/digit-to-words-nepali" }
-> ```
+## Installation
+
+Install from [crates.io](https://crates.io/crates/digit-to-words-nepali):
+
+```sh
+cargo add digit-to-words-nepali
+```
+
+Or add to `Cargo.toml`:
+
+```toml
+[dependencies]
+digit-to-words-nepali = "0.1"
+```
 
 ## Quick start
 
@@ -237,8 +240,7 @@ assert_eq!(err.to_string(), "Input must contain only valid digits");
 | `WordMapping`, `CustomUnits`, `CustomScales`, `Scale` | Custom words and the scale table. |
 | `ConversionError`, `Numeric` | Errors and the accepted input types. |
 
-Full documentation: <https://docs.rs/digit-to-words-nepali> (after the first
-release).
+Full API documentation: <https://docs.rs/digit-to-words-nepali>.
 
 ## Performance
 
