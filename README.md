@@ -44,6 +44,33 @@ independently, and is tested against the same shared fixtures.
 - String, integer and float inputs, including scientific notation.
 - ASCII ↔ Nepali (Devanagari) digit conversion: `2081` ↔ `२०८१`.
 
+## Number Scale Support
+
+Both implementations support non-negative integers up to `10^41 - 1` (41 digits). The complete South Asian number scale is listed below, using the canonical English and Nepali names.
+
+| Power | English | Nepali | Example |
+| --- | --- | --- | --- |
+| 10^2 | hundred | सय | 100 |
+| 10^3 | thousand | हजार | 1,000 |
+| 10^5 | lakh | लाख | 1,00,000 |
+| 10^7 | crore | करोड | 1,00,00,000 |
+| 10^9 | arab | अरब | 1,00,00,00,000 |
+| 10^11 | kharab | खरब | 1,00,00,00,00,000 |
+| 10^13 | neel | नील | 1,00,00,00,00,00,000 |
+| 10^15 | padma | पद्म | 1,00,00,00,00,00,00,000 |
+| 10^17 | shankha | शंख | 1,00,00,00,00,00,00,00,000 |
+| 10^19 | udpadh | उपाध | 1,00,00,00,00,00,00,00,00,000 |
+| 10^21 | ank | अङ्क | 1,00,00,00,00,00,00,00,00,00,000 |
+| 10^23 | jald | जल्द | 1,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^25 | madh | मध | 1,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^27 | paraardha | परार्ध | 1,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^29 | ant | अन्त | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^31 | maha ant | महाअन्त | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^33 | shishant | शिशान्त | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^35 | singhar | सिंघर | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^37 | maha singhar | महासिंघर | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^39 | adanta singhar | अदन्त सिंघर | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+
 ## Installation
 
 ```sh
