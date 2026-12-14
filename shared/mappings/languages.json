@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/languages.schema.json",
+  "description": "Per-language defaults used when the caller does not override them.",
+  "languages": {
+    "ne": {
+      "currency": "रुपैयाँ",
+      "decimalSuffix": "दशमलव",
+      "currencyDecimalSuffix": "पैसा"
+    },
+    "en": {
+      "currency": "Dollars",
+      "decimalSuffix": "point",
+      "currencyDecimalSuffix": "cents"
+    }
+  }
+}

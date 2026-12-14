@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "numbers.schema.json",
+  "title": "Number words 0-99",
+  "type": "object",
+  "required": ["numbers"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "numbers": {
+      "type": "array",
+      "minItems": 100,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["value", "en", "ne"],
+        "additionalProperties": false,
+        "properties": {
+          "value": { "type": "integer", "minimum": 0, "maximum": 99 },
+          "en": { "type": "string", "minLength": 1 },
+          "ne": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

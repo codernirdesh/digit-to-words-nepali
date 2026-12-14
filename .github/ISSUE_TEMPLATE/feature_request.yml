@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest an option, a word correction, or a new language implementation
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - Conversion behaviour (affects every package)
+        - Word or scale correction (shared/mappings)
+        - TypeScript package API
+        - Rust crate API
+        - New language implementation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Example inputs and the output you would expect.
+    validations:
+      required: true

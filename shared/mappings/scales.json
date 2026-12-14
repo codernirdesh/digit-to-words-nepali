@@ -1,0 +1,146 @@
+{
+  "$schema": "../schema/scales.schema.json",
+  "description": "Canonical South Asian number scales, ascending. value is the exact decimal value as a string; exponent is its power of ten.",
+  "scales": [
+    {
+      "key": "HUNDRED",
+      "exponent": 2,
+      "value": "100",
+      "en": "hundred",
+      "ne": "सय"
+    },
+    {
+      "key": "THOUSAND",
+      "exponent": 3,
+      "value": "1000",
+      "en": "thousand",
+      "ne": "हजार"
+    },
+    {
+      "key": "LAKH",
+      "exponent": 5,
+      "value": "100000",
+      "en": "lakh",
+      "ne": "लाख"
+    },
+    {
+      "key": "CRORE",
+      "exponent": 7,
+      "value": "10000000",
+      "en": "crore",
+      "ne": "करोड"
+    },
+    {
+      "key": "ARAB",
+      "exponent": 9,
+      "value": "1000000000",
+      "en": "arab",
+      "ne": "अरब"
+    },
+    {
+      "key": "KHARAB",
+      "exponent": 11,
+      "value": "100000000000",
+      "en": "kharab",
+      "ne": "खरब"
+    },
+    {
+      "key": "NEEL",
+      "exponent": 13,
+      "value": "10000000000000",
+      "en": "neel",
+      "ne": "नील"
+    },
+    {
+      "key": "PADMA",
+      "exponent": 15,
+      "value": "1000000000000000",
+      "en": "padma",
+      "ne": "पद्म"
+    },
+    {
+      "key": "SHANKHA",
+      "exponent": 17,
+      "value": "100000000000000000",
+      "en": "shankha",
+      "ne": "शंख"
+    },
+    {
+      "key": "UDPADH",
+      "exponent": 19,
+      "value": "10000000000000000000",
+      "en": "udpadh",
+      "ne": "उपाध"
+    },
+    {
+      "key": "ANK",
+      "exponent": 21,
+      "value": "1000000000000000000000",
+      "en": "ank",
+      "ne": "अङ्क"
+    },
+    {
+      "key": "JALD",
+      "exponent": 23,
+      "value": "100000000000000000000000",
+      "en": "jald",
+      "ne": "जल्द"
+    },
+    {
+      "key": "MADH",
+      "exponent": 25,
+      "value": "10000000000000000000000000",
+      "en": "madh",
+      "ne": "मध"
+    },
+    {
+      "key": "PARAARDHA",
+      "exponent": 27,
+      "value": "1000000000000000000000000000",
+      "en": "paraardha",
+      "ne": "परार्ध"
+    },
+    {
+      "key": "ANT",
+      "exponent": 29,
+      "value": "100000000000000000000000000000",
+      "en": "ant",
+      "ne": "अन्त"
+    },
+    {
+      "key": "MAHA_ANT",
+      "exponent": 31,
+      "value": "10000000000000000000000000000000",
+      "en": "maha ant",
+      "ne": "महाअन्त"
+    },
+    {
+      "key": "SHISHANT",
+      "exponent": 33,
+      "value": "1000000000000000000000000000000000",
+      "en": "shishant",
+      "ne": "शिशान्त"
+    },
+    {
+      "key": "SINGHAR",
+      "exponent": 35,
+      "value": "100000000000000000000000000000000000",
+      "en": "singhar",
+      "ne": "सिंघर"
+    },
+    {
+      "key": "MAHA_SINGHAR",
+      "exponent": 37,
+      "value": "10000000000000000000000000000000000000",
+      "en": "maha singhar",
+      "ne": "महासिंघर"
+    },
+    {
+      "key": "ADANTA_SINGHAR",
+      "exponent": 39,
+      "value": "1000000000000000000000000000000000000000",
+      "en": "adanta singhar",
+      "ne": "अदन्त सिंघर"
+    }
+  ]
+}

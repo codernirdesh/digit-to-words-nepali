@@ -1,0 +1,166 @@
+name: Publish npm package
+
+# Release tags must be protected by repository rulesets.
+on:
+  push:
+    tags:
+      - 'npm-v[0-9]+.[0-9]+.[0-9]+'
+      - 'npm-v[0-9]+.[0-9]+.[0-9]+-*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: packages/typescript
+
+jobs:
+  verify:
+    name: Verify release
+    if: github.repository == 'codernirdesh/digit-to-words-nepali'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      dist-tag: ${{ steps.version.outputs.dist-tag }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify release commit belongs to main
+        working-directory: .
+        run: git merge-base --is-ancestor HEAD refs/remotes/origin/main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/typescript/package-lock.json
+
+      - name: Tag matches package.json version
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="$(node -p 'require("./package.json").version')"
+          if [ "$TAG" != "npm-v$VERSION" ]; then
+            echo "::error::Tag $TAG does not match package.json version $VERSION (expected npm-v$VERSION)"
+            exit 1
+          fi
+          case "$VERSION" in *-*) DIST_TAG=next ;; *) DIST_TAG=latest ;; esac
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "dist-tag=$DIST_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Generated mappings are up to date
+        working-directory: .
+        run: node scripts/generate-mappings.mjs --check
+
+      - name: Validate shared data
+        working-directory: .
+        run: node scripts/validate-shared.mjs
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm pack --dry-run
+      - name: Verify package isolation
+        working-directory: .
+        run: node scripts/verify-packages.mjs typescript
+
+  publish-npm:
+    name: Publish to npm
+    needs: verify
+    runs-on: ubuntu-latest
+    # Configure this environment in Settings → Environments with required
+    # reviewers and a deployment tag rule of `npm-v*`.
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/digit-to-words-nepali/v/${{ needs.verify.outputs.version }}
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) and provenance
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm >= 11.5.1.
+      - run: npm install --global npm@^11.5.1
+      - run: npm ci
+      - name: Validate publishing mode
+        env:
+          MODE: ${{ vars.NPM_TRUSTED_PUBLISHING }}
+        run: |
+          case "$MODE" in true|false|"") ;; *) exit 1 ;; esac
+      - name: Publish using trusted publishing
+        if: vars.NPM_TRUSTED_PUBLISHING == 'true'
+        env:
+          DIST_TAG: ${{ needs.verify.outputs.dist-tag }}
+        run: |
+          unset NODE_AUTH_TOKEN
+          npm publish --access public --provenance --tag "$DIST_TAG"
+      - name: Publish using npm token
+        if: vars.NPM_TRUSTED_PUBLISHING != 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          DIST_TAG: ${{ needs.verify.outputs.dist-tag }}
+        run: |
+          test -n "$NODE_AUTH_TOKEN"
+          npm publish --access public --provenance --tag "$DIST_TAG"
+
+  publish-github-packages:
+    name: Publish to GitHub Packages
+    needs: [verify, publish-npm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+      - run: npm ci
+      - name: Use the scoped name GitHub Packages requires
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pkg = require("./package.json");
+            pkg.name = "@codernirdesh/digit-to-words-nepali";
+            pkg.publishConfig = { registry: "https://npm.pkg.github.com" };
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2));
+          '
+      - run: npm publish --tag "${{ needs.verify.outputs.dist-tag }}"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  github-release:
+    name: GitHub release
+    needs: [verify, publish-npm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.verify.outputs.version }}
+          DIST_TAG: ${{ needs.verify.outputs.dist-tag }}
+        working-directory: .
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          ARGS=()
+          if [ "$DIST_TAG" = next ]; then ARGS+=(--prerelease --latest=false); else ARGS+=(--latest); fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag "${ARGS[@]}" \
+            --title "npm $VERSION" \
+            --notes "npm package \`digit-to-words-nepali@$VERSION\`. See [packages/typescript/CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/packages/typescript/CHANGELOG.md)."

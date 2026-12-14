@@ -1,0 +1,49 @@
+{
+  "$schema": "../schema/rules.schema.json",
+  "description": "Language-independent conversion rules. See shared/specification.md for the normative text.",
+  "maxSupportedInteger": "99999999999999999999999999999999999999999",
+  "maxSupportedDigits": 41,
+  "decimal": {
+    "places": 2,
+    "rounding": "half-up",
+    "roundingDigits": 3,
+    "zeroDecimalOmitted": true
+  },
+  "errors": [
+    {
+      "code": "invalid_number",
+      "message": "Input must contain only valid digits",
+      "description": "The input is not a non-negative decimal number: empty, negative, non-finite, malformed, or containing non-ASCII digits."
+    },
+    {
+      "code": "out_of_range",
+      "message": "Input exceeds maximum supported value (10^41 - 1)",
+      "description": "The integer part, after decimal rounding, is greater than maxSupportedInteger."
+    },
+    {
+      "code": "empty_input",
+      "message": "Input must be a non-empty string",
+      "description": "A Unicode digit utility received an empty string."
+    },
+    {
+      "code": "invalid_nepali_digits",
+      "message": "Input must contain only Nepali digits (०-९)",
+      "description": "A Nepali-to-ASCII digit utility received a character outside U+0966..U+096F."
+    },
+    {
+      "code": "invalid_ascii_digits",
+      "message": "Input must contain only digits (0-9)",
+      "description": "An ASCII-to-Nepali digit utility received something other than ASCII digits."
+    },
+    {
+      "code": "number_too_large",
+      "message": "Number exceeds maximum safe integer value",
+      "description": "A Nepali digit string does not fit the implementation's native integer type (2^53 - 1 in JavaScript, u64::MAX in Rust)."
+    },
+    {
+      "code": "invalid_custom_mapping",
+      "message": "Invalid custom mapping configuration",
+      "description": "A custom unit key is outside 0..99, a custom scale key is not a supported scale, or a mapping lacks an en or ne string."
+    }
+  ]
+}

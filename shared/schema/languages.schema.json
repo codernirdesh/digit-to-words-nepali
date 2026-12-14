@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "languages.schema.json",
+  "title": "Language defaults",
+  "type": "object",
+  "required": ["languages"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "languages": {
+      "type": "object",
+      "required": ["ne", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "ne": { "$ref": "#/$defs/defaults" },
+        "en": { "$ref": "#/$defs/defaults" }
+      }
+    }
+  },
+  "$defs": {
+    "defaults": {
+      "type": "object",
+      "required": ["currency", "decimalSuffix", "currencyDecimalSuffix"],
+      "additionalProperties": false,
+      "properties": {
+        "currency": { "type": "string", "minLength": 1 },
+        "decimalSuffix": { "type": "string", "minLength": 1 },
+        "currencyDecimalSuffix": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "$schema": "../schema/fixtures.schema.json",
+  "description": "Nepali Unicode digit utilities. unicodeToEnglishNumber cases stay within 2^53 - 1, the smallest native limit.",
+  "cases": [
+    {
+      "name": "ascii to nepali 2081",
+      "function": "englishToUnicodeNumber",
+      "input": "2081",
+      "expected": "२०८१"
+    },
+    {
+      "name": "ascii to nepali all digits",
+      "function": "englishToUnicodeNumber",
+      "input": "0123456789",
+      "expected": "०१२३४५६७८९"
+    },
+    {
+      "name": "ascii to nepali keeps leading zeros",
+      "function": "englishToUnicodeNumber",
+      "input": "007",
+      "expected": "००७"
+    },
+    {
+      "name": "ascii to nepali trims whitespace",
+      "function": "englishToUnicodeNumber",
+      "input": " 42\n",
+      "expected": "४२"
+    },
+    {
+      "name": "ascii to nepali long",
+      "function": "englishToUnicodeNumber",
+      "input": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "expected": "९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९"
+    },
+    {
+      "name": "ascii to nepali empty",
+      "function": "englishToUnicodeNumber",
+      "input": "",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "ascii to nepali spaces only",
+      "function": "englishToUnicodeNumber",
+      "input": "   ",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "ascii to nepali decimal",
+      "function": "englishToUnicodeNumber",
+      "input": "12.5",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "ascii to nepali negative",
+      "function": "englishToUnicodeNumber",
+      "input": "-1",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "ascii to nepali plus sign",
+      "function": "englishToUnicodeNumber",
+      "input": "+1",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "ascii to nepali exponent",
+      "function": "englishToUnicodeNumber",
+      "input": "1e3",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "ascii to nepali already nepali",
+      "function": "englishToUnicodeNumber",
+      "input": "१२",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "ascii to nepali inner space",
+      "function": "englishToUnicodeNumber",
+      "input": "1 2",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "ascii to nepali native integer",
+      "function": "englishToUnicodeNumber",
+      "input": "340282366920938463463374607431768211455",
+      "inputType": "integer",
+      "expected": "३४०२८२३६६९२०९३८४६३४६३३७४६०७४३१७६८२११४५५"
+    },
+    {
+      "name": "ascii to nepali negative integer",
+      "function": "englishToUnicodeNumber",
+      "input": "-7",
+      "inputType": "integer",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "ascii to nepali float whole",
+      "function": "englishToUnicodeNumber",
+      "input": "5",
+      "inputType": "number",
+      "expected": "५"
+    },
+    {
+      "name": "ascii to nepali float fraction",
+      "function": "englishToUnicodeNumber",
+      "input": "5.5",
+      "inputType": "number",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "ascii to nepali float 1e20",
+      "function": "englishToUnicodeNumber",
+      "input": "1e20",
+      "inputType": "number",
+      "expected": "१००००००००००००००००००००"
+    },
+    {
+      "name": "ascii to nepali float 1e21",
+      "function": "englishToUnicodeNumber",
+      "input": "1e21",
+      "inputType": "number",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "ascii to nepali float NaN",
+      "function": "englishToUnicodeNumber",
+      "input": "NaN",
+      "inputType": "number",
+      "expected": {
+        "error": "invalid_ascii_digits"
+      }
+    },
+    {
+      "name": "nepali to ascii 2081",
+      "function": "unicodeToEnglishDigits",
+      "input": "२०८१",
+      "expected": "2081"
+    },
+    {
+      "name": "nepali to ascii all digits",
+      "function": "unicodeToEnglishDigits",
+      "input": "०१२३४५६७८९",
+      "expected": "0123456789"
+    },
+    {
+      "name": "nepali to ascii leading zeros",
+      "function": "unicodeToEnglishDigits",
+      "input": "००१२",
+      "expected": "0012"
+    },
+    {
+      "name": "nepali to ascii beyond 64 bits",
+      "function": "unicodeToEnglishDigits",
+      "input": "९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९९",
+      "expected": "999999999999999999999999999999999999999999999999999999999999"
+    },
+    {
+      "name": "nepali to ascii empty",
+      "function": "unicodeToEnglishDigits",
+      "input": "",
+      "expected": {
+        "error": "empty_input"
+      }
+    },
+    {
+      "name": "nepali to ascii mixed",
+      "function": "unicodeToEnglishDigits",
+      "input": "१2",
+      "expected": {
+        "error": "invalid_nepali_digits"
+      }
+    },
+    {
+      "name": "nepali to ascii not trimmed",
+      "function": "unicodeToEnglishDigits",
+      "input": " १",
+      "expected": {
+        "error": "invalid_nepali_digits"
+      }
+    },
+    {
+      "name": "nepali to ascii devanagari danda",
+      "function": "unicodeToEnglishDigits",
+      "input": "१॥",
+      "expected": {
+        "error": "invalid_nepali_digits"
+      }
+    },
+    {
+      "name": "nepali to ascii ascii only",
+      "function": "unicodeToEnglishDigits",
+      "input": "12",
+      "expected": {
+        "error": "invalid_nepali_digits"
+      }
+    },
+    {
+      "name": "nepali to number 2081",
+      "function": "unicodeToEnglishNumber",
+      "input": "२०८१",
+      "expected": "2081"
+    },
+    {
+      "name": "nepali to number leading zeros",
+      "function": "unicodeToEnglishNumber",
+      "input": "००५",
+      "expected": "5"
+    },
+    {
+      "name": "nepali to number zero",
+      "function": "unicodeToEnglishNumber",
+      "input": "०",
+      "expected": "0"
+    },
+    {
+      "name": "nepali to number max safe integer",
+      "function": "unicodeToEnglishNumber",
+      "input": "९००७१९९२५४७४०९९१",
+      "expected": "9007199254740991"
+    },
+    {
+      "name": "nepali to number empty",
+      "function": "unicodeToEnglishNumber",
+      "input": "",
+      "expected": {
+        "error": "empty_input"
+      }
+    },
+    {
+      "name": "nepali to number invalid",
+      "function": "unicodeToEnglishNumber",
+      "input": "१२a",
+      "expected": {
+        "error": "invalid_nepali_digits"
+      }
+    }
+  ]
+}

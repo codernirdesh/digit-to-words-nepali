@@ -1,0 +1,56 @@
+{
+  "$schema": "../schema/digits.schema.json",
+  "description": "ASCII digit to Devanagari (Nepali) digit mapping. Index = ASCII digit value.",
+  "digits": [
+    {
+      "ascii": "0",
+      "nepali": "०",
+      "codepoint": "U+0966"
+    },
+    {
+      "ascii": "1",
+      "nepali": "१",
+      "codepoint": "U+0967"
+    },
+    {
+      "ascii": "2",
+      "nepali": "२",
+      "codepoint": "U+0968"
+    },
+    {
+      "ascii": "3",
+      "nepali": "३",
+      "codepoint": "U+0969"
+    },
+    {
+      "ascii": "4",
+      "nepali": "४",
+      "codepoint": "U+096A"
+    },
+    {
+      "ascii": "5",
+      "nepali": "५",
+      "codepoint": "U+096B"
+    },
+    {
+      "ascii": "6",
+      "nepali": "६",
+      "codepoint": "U+096C"
+    },
+    {
+      "ascii": "7",
+      "nepali": "७",
+      "codepoint": "U+096D"
+    },
+    {
+      "ascii": "8",
+      "nepali": "८",
+      "codepoint": "U+096E"
+    },
+    {
+      "ascii": "9",
+      "nepali": "९",
+      "codepoint": "U+096F"
+    }
+  ]
+}

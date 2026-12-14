@@ -1,0 +1,89 @@
+name: TypeScript CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/typescript/**'
+      - 'shared/**'
+      - 'scripts/**'
+      - '.github/workflows/typescript-ci.yml'
+      - '.github/workflows/publish-npm.yml'
+  pull_request:
+    paths:
+      - 'packages/typescript/**'
+      - 'shared/**'
+      - 'scripts/**'
+      - '.github/workflows/typescript-ci.yml'
+      - '.github/workflows/publish-npm.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: packages/typescript
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: packages/typescript/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test -- --coverage
+      - run: npm run build
+      - run: npm pack --dry-run
+
+  runtime-compat:
+    # package.json promises Node >= 14. The toolchain (Jest 29) needs newer
+    # Node, so build once and smoke-test the compiled output on old runtimes.
+    name: Runtime on Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [14, 16]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/typescript/package-lock.json
+      - run: npm ci
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Smoke-test dist
+        run: |
+          node -e '
+            const m = require("./dist");
+            const assert = require("assert");
+            assert.strictEqual(m.digitToNepaliWords(1234), "एक हजार दुई सय चौँतिस");
+            assert.strictEqual(m.digitToEnglishWords("1.145"), "one point one five");
+            assert.strictEqual(m.digitToNepaliWords("1.5", { isCurrency: true }), "रुपैयाँ एक पैसा पचास");
+            assert.throws(() => m.digitToNepaliWords("1e999999999"), /maximum supported value/);
+            console.log("ok on", process.version);
+          '

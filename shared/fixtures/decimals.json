@@ -1,0 +1,592 @@
+{
+  "$schema": "../schema/fixtures.schema.json",
+  "description": "Decimal parsing and rounding: half-up to two places with exact arithmetic, carries, padding, combined mode, and float inputs.",
+  "cases": [
+    {
+      "name": "spec 1.5",
+      "input": "1.5",
+      "expected": {
+        "ne": "एक दशमलव पाँच",
+        "en": "one point five"
+      }
+    },
+    {
+      "name": "spec 1.50",
+      "input": "1.50",
+      "expected": {
+        "ne": "एक दशमलव पाँच शून्य",
+        "en": "one point five zero"
+      }
+    },
+    {
+      "name": "spec 1.05",
+      "input": "1.05",
+      "expected": {
+        "ne": "एक दशमलव शून्य पाँच",
+        "en": "one point zero five"
+      }
+    },
+    {
+      "name": "spec 1.567",
+      "input": "1.567",
+      "expected": {
+        "ne": "एक दशमलव पाँच सात",
+        "en": "one point five seven"
+      }
+    },
+    {
+      "name": "spec 1.999",
+      "input": "1.999",
+      "expected": {
+        "ne": "दुई",
+        "en": "two"
+      }
+    },
+    {
+      "name": "spec 0.009",
+      "input": "0.009",
+      "expected": {
+        "ne": "शून्य दशमलव शून्य एक",
+        "en": "zero point zero one"
+      }
+    },
+    {
+      "name": "1.0 trailing zero rounds to zero",
+      "input": "1.0",
+      "expected": {
+        "ne": "एक",
+        "en": "one"
+      }
+    },
+    {
+      "name": "1.00",
+      "input": "1.00",
+      "expected": {
+        "ne": "एक",
+        "en": "one"
+      }
+    },
+    {
+      "name": "1.500",
+      "input": "1.500",
+      "expected": {
+        "ne": "एक दशमलव पाँच शून्य",
+        "en": "one point five zero"
+      }
+    },
+    {
+      "name": "1.505",
+      "input": "1.505",
+      "expected": {
+        "ne": "एक दशमलव पाँच एक",
+        "en": "one point five one"
+      }
+    },
+    {
+      "name": "0.5",
+      "input": "0.5",
+      "expected": {
+        "ne": "शून्य दशमलव पाँच",
+        "en": "zero point five"
+      }
+    },
+    {
+      "name": "0.05",
+      "input": "0.05",
+      "expected": {
+        "ne": "शून्य दशमलव शून्य पाँच",
+        "en": "zero point zero five"
+      }
+    },
+    {
+      "name": "0.001",
+      "input": "0.001",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "0.004 rounds down",
+      "input": "0.004",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "0.005 rounds up",
+      "input": "0.005",
+      "expected": {
+        "ne": "शून्य दशमलव शून्य एक",
+        "en": "zero point zero one"
+      }
+    },
+    {
+      "name": "rounding boundary 7.144",
+      "input": "7.144",
+      "expected": {
+        "ne": "सात दशमलव एक चार",
+        "en": "seven point one four"
+      }
+    },
+    {
+      "name": "rounding boundary 7.145",
+      "input": "7.145",
+      "expected": {
+        "ne": "सात दशमलव एक पाँच",
+        "en": "seven point one five"
+      }
+    },
+    {
+      "name": "rounding boundary 7.146",
+      "input": "7.146",
+      "expected": {
+        "ne": "सात दशमलव एक पाँच",
+        "en": "seven point one five"
+      }
+    },
+    {
+      "name": "rounding boundary 7.284",
+      "input": "7.284",
+      "expected": {
+        "ne": "सात दशमलव दुई आठ",
+        "en": "seven point two eight"
+      }
+    },
+    {
+      "name": "rounding boundary 7.285",
+      "input": "7.285",
+      "expected": {
+        "ne": "सात दशमलव दुई नौ",
+        "en": "seven point two nine"
+      }
+    },
+    {
+      "name": "rounding boundary 7.564",
+      "input": "7.564",
+      "expected": {
+        "ne": "सात दशमलव पाँच छ",
+        "en": "seven point five six"
+      }
+    },
+    {
+      "name": "rounding boundary 7.565",
+      "input": "7.565",
+      "expected": {
+        "ne": "सात दशमलव पाँच सात",
+        "en": "seven point five seven"
+      }
+    },
+    {
+      "name": "rounding boundary 7.574",
+      "input": "7.574",
+      "expected": {
+        "ne": "सात दशमलव पाँच सात",
+        "en": "seven point five seven"
+      }
+    },
+    {
+      "name": "rounding boundary 7.575",
+      "input": "7.575",
+      "expected": {
+        "ne": "सात दशमलव पाँच आठ",
+        "en": "seven point five eight"
+      }
+    },
+    {
+      "name": "rounding boundary 7.994",
+      "input": "7.994",
+      "expected": {
+        "ne": "सात दशमलव नौ नौ",
+        "en": "seven point nine nine"
+      }
+    },
+    {
+      "name": "rounding boundary 7.995",
+      "input": "7.995",
+      "expected": {
+        "ne": "आठ",
+        "en": "eight"
+      }
+    },
+    {
+      "name": "rounding boundary 7.999",
+      "input": "7.999",
+      "expected": {
+        "ne": "आठ",
+        "en": "eight"
+      }
+    },
+    {
+      "name": "rounding boundary 7.004",
+      "input": "7.004",
+      "expected": {
+        "ne": "सात",
+        "en": "seven"
+      }
+    },
+    {
+      "name": "rounding boundary 7.005",
+      "input": "7.005",
+      "expected": {
+        "ne": "सात दशमलव शून्य एक",
+        "en": "seven point zero one"
+      }
+    },
+    {
+      "name": "rounding boundary 7.049",
+      "input": "7.049",
+      "expected": {
+        "ne": "सात दशमलव शून्य पाँच",
+        "en": "seven point zero five"
+      }
+    },
+    {
+      "name": "rounding boundary 7.050",
+      "input": "7.050",
+      "expected": {
+        "ne": "सात दशमलव शून्य पाँच",
+        "en": "seven point zero five"
+      }
+    },
+    {
+      "name": "carry 9.999",
+      "input": "9.999",
+      "expected": {
+        "ne": "दश",
+        "en": "ten"
+      }
+    },
+    {
+      "name": "carry 99.995",
+      "input": "99.995",
+      "expected": {
+        "ne": "एक सय",
+        "en": "one hundred"
+      }
+    },
+    {
+      "name": "carry 99999.999",
+      "input": "99999.999",
+      "expected": {
+        "ne": "एक लाख",
+        "en": "one lakh"
+      }
+    },
+    {
+      "name": "carry into new scale 99999.995",
+      "input": "99999.995",
+      "expected": {
+        "ne": "एक लाख",
+        "en": "one lakh"
+      }
+    },
+    {
+      "name": "carry 0.999",
+      "input": "0.999",
+      "expected": {
+        "ne": "एक",
+        "en": "one"
+      }
+    },
+    {
+      "name": "carry 0.995",
+      "input": "0.995",
+      "expected": {
+        "ne": "एक",
+        "en": "one"
+      }
+    },
+    {
+      "name": "carry at maximum stays in range",
+      "input": "99999999999999999999999999999999999999999.994",
+      "expected": {
+        "ne": "उनान्सय अदन्त सिंघर उनान्सय महासिंघर उनान्सय सिंघर उनान्सय शिशान्त उनान्सय महाअन्त उनान्सय अन्त उनान्सय परार्ध उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय दशमलव नौ नौ",
+        "en": "ninety nine adanta singhar ninety nine maha singhar ninety nine singhar ninety nine shishant ninety nine maha ant ninety nine ant ninety nine paraardha ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine point nine nine"
+      }
+    },
+    {
+      "name": "carry past maximum",
+      "input": "99999999999999999999999999999999999999999.995",
+      "expected": {
+        "ne": {
+          "error": "out_of_range"
+        },
+        "en": {
+          "error": "out_of_range"
+        }
+      }
+    },
+    {
+      "name": "maximum with decimals",
+      "input": "99999999999999999999999999999999999999999.5",
+      "expected": {
+        "ne": "उनान्सय अदन्त सिंघर उनान्सय महासिंघर उनान्सय सिंघर उनान्सय शिशान्त उनान्सय महाअन्त उनान्सय अन्त उनान्सय परार्ध उनान्सय मध उनान्सय जल्द उनान्सय अङ्क उनान्सय उपाध उनान्सय शंख उनान्सय पद्म उनान्सय नील उनान्सय खरब उनान्सय अरब उनान्सय करोड उनान्सय लाख उनान्सय हजार नौ सय उनान्सय दशमलव पाँच",
+        "en": "ninety nine adanta singhar ninety nine maha singhar ninety nine singhar ninety nine shishant ninety nine maha ant ninety nine ant ninety nine paraardha ninety nine madh ninety nine jald ninety nine ank ninety nine udpadh ninety nine shankha ninety nine padma ninety nine neel ninety nine kharab ninety nine arab ninety nine crore ninety nine lakh ninety nine thousand nine hundred ninety nine point five"
+      }
+    },
+    {
+      "name": "long fraction",
+      "input": "3.14159265358979323846",
+      "expected": {
+        "ne": "तीन दशमलव एक चार",
+        "en": "three point one four"
+      }
+    },
+    {
+      "name": "fraction of 200 digits",
+      "input": "1.44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+      "expected": {
+        "ne": "एक दशमलव चार चार",
+        "en": "one point four four"
+      }
+    },
+    {
+      "name": "large integer with decimal",
+      "input": "1255556.33",
+      "expected": {
+        "ne": "बाह्र लाख पचपन्न हजार पाँच सय छपन्न दशमलव तीन तीन",
+        "en": "twelve lakh fifty five thousand five hundred fifty six point three three"
+      }
+    },
+    {
+      "name": "large integer with decimal 2",
+      "input": "1756000000000.07",
+      "expected": {
+        "ne": "सत्र खरब छपन्न अरब दशमलव शून्य सात",
+        "en": "seventeen kharab fifty six arab point zero seven"
+      }
+    },
+    {
+      "name": "pad 1.5",
+      "input": "1.5",
+      "config": {
+        "padDecimalDigits": true
+      },
+      "expected": {
+        "ne": "एक दशमलव पाँच शून्य",
+        "en": "one point five zero"
+      }
+    },
+    {
+      "name": "pad 1.05",
+      "input": "1.05",
+      "config": {
+        "padDecimalDigits": true
+      },
+      "expected": {
+        "ne": "एक दशमलव शून्य पाँच",
+        "en": "one point zero five"
+      }
+    },
+    {
+      "name": "pad 1.50",
+      "input": "1.50",
+      "config": {
+        "padDecimalDigits": true
+      },
+      "expected": {
+        "ne": "एक दशमलव पाँच शून्य",
+        "en": "one point five zero"
+      }
+    },
+    {
+      "name": "pad 0.1",
+      "input": "0.1",
+      "config": {
+        "padDecimalDigits": true
+      },
+      "expected": {
+        "ne": "शून्य दशमलव एक शून्य",
+        "en": "zero point one zero"
+      }
+    },
+    {
+      "name": "combined 1.5",
+      "input": "1.5",
+      "config": {
+        "individualDecimalDigits": false
+      },
+      "expected": {
+        "ne": "एक दशमलव पचास",
+        "en": "one point fifty"
+      }
+    },
+    {
+      "name": "combined 1.05",
+      "input": "1.05",
+      "config": {
+        "individualDecimalDigits": false
+      },
+      "expected": {
+        "ne": "एक दशमलव पाँच",
+        "en": "one point five"
+      }
+    },
+    {
+      "name": "combined 1.33",
+      "input": "1.33",
+      "config": {
+        "individualDecimalDigits": false
+      },
+      "expected": {
+        "ne": "एक दशमलव तेत्तिस",
+        "en": "one point thirty three"
+      }
+    },
+    {
+      "name": "combined 1.567",
+      "input": "1.567",
+      "config": {
+        "individualDecimalDigits": false
+      },
+      "expected": {
+        "ne": "एक दशमलव सन्ताउन्न",
+        "en": "one point fifty seven"
+      }
+    },
+    {
+      "name": "combined with pad is still a quantity",
+      "input": "1.5",
+      "config": {
+        "individualDecimalDigits": false,
+        "padDecimalDigits": true
+      },
+      "expected": {
+        "ne": "एक दशमलव पचास",
+        "en": "one point fifty"
+      }
+    },
+    {
+      "name": "includeDecimal false",
+      "input": "12.34",
+      "config": {
+        "includeDecimal": false
+      },
+      "expected": {
+        "ne": "बाह्र",
+        "en": "twelve"
+      }
+    },
+    {
+      "name": "includeDecimal false still carries",
+      "input": "1.999",
+      "config": {
+        "includeDecimal": false
+      },
+      "expected": {
+        "ne": "दुई",
+        "en": "two"
+      }
+    },
+    {
+      "name": "includeDecimal false at zero",
+      "input": "0.75",
+      "config": {
+        "includeDecimal": false
+      },
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "custom decimal suffix",
+      "input": "2.25",
+      "config": {
+        "decimalSuffix": "DOT"
+      },
+      "expected": {
+        "ne": "दुई DOT दुई पाँच",
+        "en": "two DOT two five"
+      }
+    },
+    {
+      "name": "empty decimal suffix",
+      "input": "2.25",
+      "config": {
+        "decimalSuffix": ""
+      },
+      "expected": {
+        "ne": "दुई दुई पाँच",
+        "en": "two two five"
+      }
+    },
+    {
+      "name": "float 1.5",
+      "input": "1.5",
+      "inputType": "number",
+      "expected": {
+        "ne": "एक दशमलव पाँच",
+        "en": "one point five"
+      }
+    },
+    {
+      "name": "float 1.50 loses its trailing zero",
+      "input": "1.50",
+      "inputType": "number",
+      "expected": {
+        "ne": "एक दशमलव पाँच",
+        "en": "one point five"
+      }
+    },
+    {
+      "name": "float 0.1 + 0.2",
+      "input": "0.30000000000000004",
+      "inputType": "number",
+      "expected": {
+        "ne": "शून्य दशमलव तीन शून्य",
+        "en": "zero point three zero"
+      }
+    },
+    {
+      "name": "float 1.145",
+      "input": "1.145",
+      "inputType": "number",
+      "expected": {
+        "ne": "एक दशमलव एक पाँच",
+        "en": "one point one five"
+      }
+    },
+    {
+      "name": "float 2.675",
+      "input": "2.675",
+      "inputType": "number",
+      "expected": {
+        "ne": "दुई दशमलव छ आठ",
+        "en": "two point six eight"
+      }
+    },
+    {
+      "name": "float 1e-7",
+      "input": "1e-7",
+      "inputType": "number",
+      "expected": {
+        "ne": "शून्य",
+        "en": "zero"
+      }
+    },
+    {
+      "name": "float 123.001",
+      "input": "123.001",
+      "inputType": "number",
+      "expected": {
+        "ne": "एक सय तेइस",
+        "en": "one hundred twenty three"
+      }
+    },
+    {
+      "name": "float shortest-digit tie picks even",
+      "input": "93960372381843.62",
+      "inputType": "number",
+      "config": {
+        "isCurrency": true
+      },
+      "expected": {
+        "ne": "रुपैयाँ नौ नील उनन्चालीस खरब साठी अरब सैँतिस करोड तेइस लाख एकासी हजार आठ सय त्रिचालीस पैसा बयसट्ठी",
+        "en": "Dollars nine neel thirty nine kharab sixty arab thirty seven crore twenty three lakh eighty one thousand eight hundred forty three cents sixty two"
+      }
+    }
+  ]
+}
