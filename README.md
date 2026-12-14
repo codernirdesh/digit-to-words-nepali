@@ -141,6 +141,189 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 The complete rules are in [`shared/specification.md`](./shared/specification.md).
 
+## Tips, tricks and best practices
+
+The examples below assume the imports shown in Usage. Rust snippets are
+intended to run inside a function returning `Result`, as in the quick start.
+
+### 1. Preserve precision with strings or BigInt
+
+JavaScript numbers lose integer precision beyond `Number.MAX_SAFE_INTEGER`.
+Rust integers also have a finite range. Use decimal strings for portable,
+lossless input, especially for financial data.
+
+```ts
+digitToNepaliWords("1000000000000000"); // "एक पद्म"
+digitToNepaliWords(BigInt("1000000000")); // "एक अरब"
+digitToNepaliWords("1" + "0".repeat(39)); // "एक अदन्त सिंघर"
+digitToNepaliWords("9".repeat(41)); // maximum supported integer
+```
+
+```rust
+let config = ConverterConfig::default();
+assert_eq!(digit_to_nepali_words("1e39", &config)?, "एक अदन्त सिंघर");
+let maximum = "9".repeat(41);
+let words = digit_to_nepali_words(maximum, &config)?;
+```
+
+Scientific notation is supported, but passing an already rounded floating-point
+value cannot recover precision lost before conversion.
+
+### 2. Control decimal pronunciation and rounding
+
+| Input | Individual digits (default) | Combined digits |
+| --- | --- | --- |
+| `"1.5"` | एक दशमलव पाँच | एक दशमलव पचास |
+| `"1.50"` | एक दशमलव पाँच शून्य | एक दशमलव पचास |
+| `"1.05"` | एक दशमलव शून्य पाँच | एक दशमलव पाँच |
+| `"1.567"` | एक दशमलव पाँच सात | एक दशमलव सन्ताउन्न |
+| `"1.999"` | दुई | दुई |
+| `"0.009"` | शून्य दशमलव शून्य एक | शून्य दशमलव एक |
+
+Decimals round half-up to two places. A zero fractional part is omitted.
+Strings preserve explicitly written trailing zeros in individual mode.
+Combined mode treats the fraction as hundredths, so `1.5` means fifty
+hundredths, not five.
+
+```ts
+digitToNepaliWords("1.5", { padDecimalDigits: true });
+// "एक दशमलव पाँच शून्य"
+digitToNepaliWords("1.33", { individualDecimalDigits: false });
+// "एक दशमलव तेत्तिस"
+```
+
+```rust
+let padded = ConverterConfig::default().with_pad_decimal_digits(true);
+assert_eq!(digit_to_nepali_words("1.5", &padded)?, "एक दशमलव पाँच शून्य");
+let combined = ConverterConfig::default().with_individual_decimal_digits(false);
+assert_eq!(digit_to_nepali_words("1.33", &combined)?, "एक दशमलव तेत्तिस");
+```
+
+### 3. Format invoices, cheques and currency amounts
+
+Currency mode defaults to combined decimal pronunciation. Nepali defaults
+are रुपैयाँ and पैसा; English defaults are Dollars and cents. Specify
+Rupees and paisa explicitly for English-language NPR amounts.
+
+```ts
+digitToEnglishWords("10.50", {
+  isCurrency: true,
+  currency: "Rupees",
+  currencyDecimalSuffix: "paisa",
+}); // "Rupees ten paisa fifty"
+```
+
+```rust
+let npr = ConverterConfig::default()
+    .with_currency_mode(true)
+    .with_currency("Rupees")
+    .with_currency_decimal_suffix("paisa");
+assert_eq!(digit_to_english_words("10.50", &npr)?, "Rupees ten paisa fifty");
+```
+
+Use an empty currency word to omit the prefix. Append any required cheque
+suffix (such as "only" or "मात्र") in application code. Keep the original
+numeric amount for accounting; the words are a presentation format.
+
+### 4. Customize number and scale words
+
+```ts
+digitToNepaliWords(1000, {
+  units: { 1: { ne: "एउटा", en: "a" } },
+  scales: { 1000: { ne: "हज्जार", en: "hazzar" } },
+}); // "एउटा हज्जार"
+```
+
+```rust
+use digit_to_words_nepali::{CustomScales, CustomUnits, Scale, WordMapping};
+
+let custom = ConverterConfig::default()
+    .with_units(CustomUnits::new().with(1, WordMapping::new("a", "एउटा"))?)
+    .with_scales(CustomScales::new().with(Scale::Lakh, WordMapping::new("lac", "लाख")));
+assert_eq!(digit_to_english_words(100_000, &custom)?, "a lac");
+```
+
+### 5. Convert Nepali digits without losing precision
+
+Transliteration changes digit characters, not the numbering system.
+For long values or identifiers with leading zeros, use the string-returning
+helper rather than converting to a numeric type.
+
+```ts
+import { unicodeToEnglishDigits } from "digit-to-words-nepali";
+
+unicodeToEnglishDigits("००१२३"); // "00123"
+digitToNepaliWords(unicodeToEnglishDigits("१२३४"));
+```
+
+```rust
+use digit_to_words_nepali::unicode_to_english_digits;
+
+let ascii = unicode_to_english_digits("००१२३")?;
+assert_eq!(ascii, "00123");
+assert_eq!(digit_to_nepali_words(&ascii, &ConverterConfig::default())?, "एक सय तेइस");
+```
+
+### 6. Handle negative values in application code
+
+The converters reject negative numbers. If your application needs signed
+amounts, convert the magnitude and add a language-appropriate prefix.
+
+```ts
+const amount = -123;
+const words = (amount < 0 ? "ऋणात्मक " : "") +
+  digitToNepaliWords(Math.abs(amount));
+// "ऋणात्मक एक सय तेइस"
+```
+
+```rust
+let amount = -123_i64;
+let magnitude = digit_to_nepali_words(amount.unsigned_abs(), &ConverterConfig::default())?;
+let words = if amount < 0 { format!("ऋणात्मक {magnitude}") } else { magnitude };
+```
+
+For exact decimal strings, separate the sign without converting to a float.
+
+### 7. Validate input and handle errors
+
+Reject or normalize formatted input (commas, currency symbols, Nepali digits)
+before passing it to the converter. Invalid text, negative numbers, NaN,
+infinity and values above the supported range are rejected. Rounding can
+also carry a value beyond the maximum.
+
+```ts
+try {
+  digitToNepaliWords("1e41");
+} catch (error) {
+  console.error(error);
+}
+```
+
+```rust
+use digit_to_words_nepali::ConversionError;
+
+match digit_to_nepali_words("1e41", &ConverterConfig::default()) {
+    Err(ConversionError::OutOfRange) => { /* show a validation message */ }
+    Err(error) => eprintln!("{error}"),
+    Ok(words) => println!("{words}"),
+}
+```
+
+### 8. Migration and compatibility
+
+- For the historical combined non-currency decimal behavior, set
+  `individualDecimalDigits: false` (TypeScript) or
+  `with_individual_decimal_digits(false)` (Rust).
+- To restore spoken padding zeros, use `padDecimalDigits: true` or
+  `with_pad_decimal_digits(true)`.
+- TypeScript uses exceptions; Rust returns typed `Result` values.
+- Both implementations share the same conversion rules, but their APIs and
+  numeric input types differ.
+
+For full configuration, API reference, performance notes and additional
+examples, see the [TypeScript guide](./packages/typescript/README.md) and
+[Rust guide](./packages/rust/README.md).
+
 ## Repository layout
 
 ```text
