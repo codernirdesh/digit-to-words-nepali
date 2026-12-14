@@ -5,7 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the crate follows [Semantic Versioning](https://semver.org/). Versions are
 independent of the npm package.
 
-## [0.1.0] - Unreleased
+## [0.1.1] - 2026-12-14
+
+### Documentation
+- Add the complete number scale reference, usage tips, crates.io installation and docs.rs links.
+
+## [0.1.0] - 2026-12-14
 
 First release: a native Rust implementation of the shared specification,
 producing the same output as the npm package `digit-to-words-nepali` 1.0.3.
