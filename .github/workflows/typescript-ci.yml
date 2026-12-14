@@ -8,12 +8,14 @@ on:
       - 'shared/**'
       - 'scripts/**'
       - '.github/workflows/typescript-ci.yml'
+      - '.github/workflows/publish-npm.yml'
   pull_request:
     paths:
       - 'packages/typescript/**'
       - 'shared/**'
       - 'scripts/**'
       - '.github/workflows/typescript-ci.yml'
+      - '.github/workflows/publish-npm.yml'
   workflow_dispatch:
 
 permissions:
@@ -36,11 +38,11 @@ jobs:
       matrix:
         node: [18, 20, 22, 24]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -62,16 +64,16 @@ jobs:
       matrix:
         node: [14, 16]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: packages/typescript/package-lock.json
       - run: npm ci
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ matrix.node }}
       - name: Smoke-test dist
