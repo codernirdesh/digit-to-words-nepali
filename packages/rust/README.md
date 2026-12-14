@@ -320,18 +320,20 @@ Both implementations support non-negative integers up to `10^41 - 1` (41 digits)
 
 ## Tips, tricks and best practices
 
-### 1. Preserve precision with strings or BigInt
+### 1. Preserve precision with decimal strings
 
-JavaScript numbers lose integer precision beyond `Number.MAX_SAFE_INTEGER`.
-Rust integers also have a finite range. Use decimal strings for portable,
+Rust integer primitives have a finite range, even `u128`. Use decimal strings for portable,
 lossless input, especially for financial data.
 
-
 ```rust
+use digit_to_words_nepali::{ConverterConfig, digit_to_nepali_words};
+
 let config = ConverterConfig::default();
 assert_eq!(digit_to_nepali_words("1e39", &config)?, "एक अदन्त सिंघर");
 let maximum = "9".repeat(41);
 let words = digit_to_nepali_words(maximum, &config)?;
+assert!(words.starts_with("उनान्सय अदन्त सिंघर"));
+# Ok::<(), digit_to_words_nepali::ConversionError>(())
 ```
 
 Scientific notation is supported, but passing an already rounded floating-point
@@ -353,12 +355,14 @@ Strings preserve explicitly written trailing zeros in individual mode.
 Combined mode treats the fraction as hundredths, so `1.5` means fifty
 hundredths, not five.
 
-
 ```rust
+use digit_to_words_nepali::{ConverterConfig, digit_to_nepali_words};
+
 let padded = ConverterConfig::default().with_pad_decimal_digits(true);
 assert_eq!(digit_to_nepali_words("1.5", &padded)?, "एक दशमलव पाँच शून्य");
 let combined = ConverterConfig::default().with_individual_decimal_digits(false);
 assert_eq!(digit_to_nepali_words("1.33", &combined)?, "एक दशमलव तेत्तिस");
+# Ok::<(), digit_to_words_nepali::ConversionError>(())
 ```
 
 ### 3. Format invoices, cheques and currency amounts
@@ -367,13 +371,15 @@ Currency mode defaults to combined decimal pronunciation. Nepali defaults
 are रुपैयाँ and पैसा; English defaults are Dollars and cents. Specify
 Rupees and paisa explicitly for English-language NPR amounts.
 
-
 ```rust
+use digit_to_words_nepali::{ConverterConfig, digit_to_english_words};
+
 let npr = ConverterConfig::default()
     .with_currency_mode(true)
     .with_currency("Rupees")
     .with_currency_decimal_suffix("paisa");
 assert_eq!(digit_to_english_words("10.50", &npr)?, "Rupees ten paisa fifty");
+# Ok::<(), digit_to_words_nepali::ConversionError>(())
 ```
 
 Use an empty currency word to omit the prefix. Append any required cheque
@@ -382,14 +388,14 @@ numeric amount for accounting; the words are a presentation format.
 
 ### 4. Customize number and scale words
 
-
 ```rust
-use digit_to_words_nepali::{CustomScales, CustomUnits, Scale, WordMapping};
+use digit_to_words_nepali::{ConverterConfig, digit_to_english_words, CustomScales, CustomUnits, Scale, WordMapping};
 
 let custom = ConverterConfig::default()
     .with_units(CustomUnits::new().with(1, WordMapping::new("a", "एउटा"))?)
     .with_scales(CustomScales::new().with(Scale::Lakh, WordMapping::new("lac", "लाख")));
 assert_eq!(digit_to_english_words(100_000, &custom)?, "a lac");
+# Ok::<(), digit_to_words_nepali::ConversionError>(())
 ```
 
 ### 5. Convert Nepali digits without losing precision
@@ -398,13 +404,13 @@ Transliteration changes digit characters, not the numbering system.
 For long values or identifiers with leading zeros, use the string-returning
 helper rather than converting to a numeric type.
 
-
 ```rust
-use digit_to_words_nepali::unicode_to_english_digits;
+use digit_to_words_nepali::{ConverterConfig, digit_to_nepali_words, unicode_to_english_digits};
 
 let ascii = unicode_to_english_digits("००१२३")?;
 assert_eq!(ascii, "00123");
 assert_eq!(digit_to_nepali_words(&ascii, &ConverterConfig::default())?, "एक सय तेइस");
+# Ok::<(), digit_to_words_nepali::ConversionError>(())
 ```
 
 ### 6. Handle negative values in application code
@@ -412,11 +418,14 @@ assert_eq!(digit_to_nepali_words(&ascii, &ConverterConfig::default())?, "एक 
 The converters reject negative numbers. If your application needs signed
 amounts, convert the magnitude and add a language-appropriate prefix.
 
-
 ```rust
+use digit_to_words_nepali::{ConverterConfig, digit_to_nepali_words};
+
 let amount = -123_i64;
 let magnitude = digit_to_nepali_words(amount.unsigned_abs(), &ConverterConfig::default())?;
 let words = if amount < 0 { format!("ऋणात्मक {magnitude}") } else { magnitude };
+assert_eq!(words, "ऋणात्मक एक सय तेइस");
+# Ok::<(), digit_to_words_nepali::ConversionError>(())
 ```
 
 For exact decimal strings, separate the sign without converting to a float.
@@ -428,9 +437,8 @@ before passing it to the converter. Invalid text, negative numbers, NaN,
 infinity and values above the supported range are rejected. Rounding can
 also carry a value beyond the maximum.
 
-
 ```rust
-use digit_to_words_nepali::ConversionError;
+use digit_to_words_nepali::{ConverterConfig, digit_to_nepali_words, ConversionError};
 
 match digit_to_nepali_words("1e41", &ConverterConfig::default()) {
     Err(ConversionError::OutOfRange) => { /* show a validation message */ }
@@ -449,7 +457,6 @@ match digit_to_nepali_words("1e41", &ConverterConfig::default()) {
 - TypeScript uses exceptions; Rust returns typed `Result` values.
 - Both implementations share the same conversion rules, but their APIs and
   numeric input types differ.
-
 
 Both implementations share the same conversion specification. See the [project README](https://github.com/codernirdesh/digit-to-words-nepali#readme) for cross-language examples.
 
