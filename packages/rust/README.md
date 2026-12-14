@@ -291,6 +291,168 @@ The API differs only where Rust allows a stronger guarantee:
 - `unicode_to_english_number` returns a `u64`.
 - There is no result cache and no converter singleton.
 
+## Number Scale Support
+
+Both implementations support non-negative integers up to `10^41 - 1` (41 digits). The complete South Asian number scale is listed below, using the canonical English and Nepali names.
+
+| Power | English | Nepali | Example |
+| --- | --- | --- | --- |
+| 10^2 | hundred | सय | 100 |
+| 10^3 | thousand | हजार | 1,000 |
+| 10^5 | lakh | लाख | 1,00,000 |
+| 10^7 | crore | करोड | 1,00,00,000 |
+| 10^9 | arab | अरब | 1,00,00,00,000 |
+| 10^11 | kharab | खरब | 1,00,00,00,00,000 |
+| 10^13 | neel | नील | 1,00,00,00,00,00,000 |
+| 10^15 | padma | पद्म | 1,00,00,00,00,00,00,000 |
+| 10^17 | shankha | शंख | 1,00,00,00,00,00,00,00,000 |
+| 10^19 | udpadh | उपाध | 1,00,00,00,00,00,00,00,00,000 |
+| 10^21 | ank | अङ्क | 1,00,00,00,00,00,00,00,00,00,000 |
+| 10^23 | jald | जल्द | 1,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^25 | madh | मध | 1,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^27 | paraardha | परार्ध | 1,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^29 | ant | अन्त | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^31 | maha ant | महाअन्त | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^33 | shishant | शिशान्त | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^35 | singhar | सिंघर | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^37 | maha singhar | महासिंघर | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+| 10^39 | adanta singhar | अदन्त सिंघर | 1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000 |
+
+## Tips, tricks and best practices
+
+### 1. Preserve precision with strings or BigInt
+
+JavaScript numbers lose integer precision beyond `Number.MAX_SAFE_INTEGER`.
+Rust integers also have a finite range. Use decimal strings for portable,
+lossless input, especially for financial data.
+
+
+```rust
+let config = ConverterConfig::default();
+assert_eq!(digit_to_nepali_words("1e39", &config)?, "एक अदन्त सिंघर");
+let maximum = "9".repeat(41);
+let words = digit_to_nepali_words(maximum, &config)?;
+```
+
+Scientific notation is supported, but passing an already rounded floating-point
+value cannot recover precision lost before conversion.
+
+### 2. Control decimal pronunciation and rounding
+
+| Input | Individual digits (default) | Combined digits |
+| --- | --- | --- |
+| `"1.5"` | एक दशमलव पाँच | एक दशमलव पचास |
+| `"1.50"` | एक दशमलव पाँच शून्य | एक दशमलव पचास |
+| `"1.05"` | एक दशमलव शून्य पाँच | एक दशमलव पाँच |
+| `"1.567"` | एक दशमलव पाँच सात | एक दशमलव सन्ताउन्न |
+| `"1.999"` | दुई | दुई |
+| `"0.009"` | शून्य दशमलव शून्य एक | शून्य दशमलव एक |
+
+Decimals round half-up to two places. A zero fractional part is omitted.
+Strings preserve explicitly written trailing zeros in individual mode.
+Combined mode treats the fraction as hundredths, so `1.5` means fifty
+hundredths, not five.
+
+
+```rust
+let padded = ConverterConfig::default().with_pad_decimal_digits(true);
+assert_eq!(digit_to_nepali_words("1.5", &padded)?, "एक दशमलव पाँच शून्य");
+let combined = ConverterConfig::default().with_individual_decimal_digits(false);
+assert_eq!(digit_to_nepali_words("1.33", &combined)?, "एक दशमलव तेत्तिस");
+```
+
+### 3. Format invoices, cheques and currency amounts
+
+Currency mode defaults to combined decimal pronunciation. Nepali defaults
+are रुपैयाँ and पैसा; English defaults are Dollars and cents. Specify
+Rupees and paisa explicitly for English-language NPR amounts.
+
+
+```rust
+let npr = ConverterConfig::default()
+    .with_currency_mode(true)
+    .with_currency("Rupees")
+    .with_currency_decimal_suffix("paisa");
+assert_eq!(digit_to_english_words("10.50", &npr)?, "Rupees ten paisa fifty");
+```
+
+Use an empty currency word to omit the prefix. Append any required cheque
+suffix (such as "only" or "मात्र") in application code. Keep the original
+numeric amount for accounting; the words are a presentation format.
+
+### 4. Customize number and scale words
+
+
+```rust
+use digit_to_words_nepali::{CustomScales, CustomUnits, Scale, WordMapping};
+
+let custom = ConverterConfig::default()
+    .with_units(CustomUnits::new().with(1, WordMapping::new("a", "एउटा"))?)
+    .with_scales(CustomScales::new().with(Scale::Lakh, WordMapping::new("lac", "लाख")));
+assert_eq!(digit_to_english_words(100_000, &custom)?, "a lac");
+```
+
+### 5. Convert Nepali digits without losing precision
+
+Transliteration changes digit characters, not the numbering system.
+For long values or identifiers with leading zeros, use the string-returning
+helper rather than converting to a numeric type.
+
+
+```rust
+use digit_to_words_nepali::unicode_to_english_digits;
+
+let ascii = unicode_to_english_digits("००१२३")?;
+assert_eq!(ascii, "00123");
+assert_eq!(digit_to_nepali_words(&ascii, &ConverterConfig::default())?, "एक सय तेइस");
+```
+
+### 6. Handle negative values in application code
+
+The converters reject negative numbers. If your application needs signed
+amounts, convert the magnitude and add a language-appropriate prefix.
+
+
+```rust
+let amount = -123_i64;
+let magnitude = digit_to_nepali_words(amount.unsigned_abs(), &ConverterConfig::default())?;
+let words = if amount < 0 { format!("ऋणात्मक {magnitude}") } else { magnitude };
+```
+
+For exact decimal strings, separate the sign without converting to a float.
+
+### 7. Validate input and handle errors
+
+Reject or normalize formatted input (commas, currency symbols, Nepali digits)
+before passing it to the converter. Invalid text, negative numbers, NaN,
+infinity and values above the supported range are rejected. Rounding can
+also carry a value beyond the maximum.
+
+
+```rust
+use digit_to_words_nepali::ConversionError;
+
+match digit_to_nepali_words("1e41", &ConverterConfig::default()) {
+    Err(ConversionError::OutOfRange) => { /* show a validation message */ }
+    Err(error) => eprintln!("{error}"),
+    Ok(words) => println!("{words}"),
+}
+```
+
+### 8. Migration and compatibility
+
+- For the historical combined non-currency decimal behavior, set
+  `individualDecimalDigits: false` (TypeScript) or
+  `with_individual_decimal_digits(false)` (Rust).
+- To restore spoken padding zeros, use `padDecimalDigits: true` or
+  `with_pad_decimal_digits(true)`.
+- TypeScript uses exceptions; Rust returns typed `Result` values.
+- Both implementations share the same conversion rules, but their APIs and
+  numeric input types differ.
+
+
+Both implementations share the same conversion specification. See the [project README](https://github.com/codernirdesh/digit-to-words-nepali#readme) for cross-language examples.
+
 ## License
 
 BSD-3-Clause. See [LICENSE](./LICENSE).
